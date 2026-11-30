@@ -1,0 +1,956 @@
+{
+ "name": "airline",
+ "version": 2,
+ "seed_table": "users",
+ "rules": [],
+ "tables": [
+  {
+   "name": "users",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "email",
+     "type": "text"
+    },
+    {
+     "name": "full_name",
+     "type": "text"
+    },
+    {
+     "name": "loyalty_tier",
+     "type": "text"
+    },
+    {
+     "name": "home_airport",
+     "type": "text"
+    },
+    {
+     "name": "phone",
+     "type": "text"
+    },
+    {
+     "name": "customer_issue",
+     "type": "text"
+    },
+    {
+     "name": "customer_requested_passengers",
+     "type": "text"
+    },
+    {
+     "name": "customer_certificate_note",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "user_id": "u-100",
+     "email": "maya.chen@example.com",
+     "full_name": "Maya Chen",
+     "loyalty_tier": "gold",
+     "home_airport": "JFK",
+     "phone": "212-555-0100",
+     "customer_issue": "needs to change the return after a work meeting moved",
+     "customer_requested_passengers": "Maya Chen; Leo Chen",
+     "customer_certificate_note": "medical certificate from City Clinic dated 2025-02-12"
+    },
+    {
+     "user_id": "u-101",
+     "email": "owen.patel@example.com",
+     "full_name": "Owen Patel",
+     "loyalty_tier": "silver",
+     "home_airport": "SFO",
+     "phone": "415-555-0101",
+     "customer_issue": "wants to add baggage for ski equipment",
+     "customer_requested_passengers": "Owen Patel",
+     "customer_certificate_note": "injury certificate from Bay Health dated 2025-02-18"
+    },
+    {
+     "user_id": "u-102",
+     "email": "sofia.ramirez@example.com",
+     "full_name": "Sofia Ramirez",
+     "loyalty_tier": "platinum",
+     "home_airport": "MIA",
+     "phone": "305-555-0102",
+     "customer_issue": "requesting status because of a tight connection",
+     "customer_requested_passengers": "Sofia Ramirez; Elena Ramirez",
+     "customer_certificate_note": "family emergency certificate filed by hospital desk"
+    },
+    {
+     "user_id": "u-103",
+     "email": "liam.johnson@example.com",
+     "full_name": "Liam Johnson",
+     "loyalty_tier": "basic",
+     "home_airport": "ORD",
+     "phone": "312-555-0103",
+     "customer_issue": "needs to cancel because the conference was cancelled",
+     "customer_requested_passengers": "Liam Johnson",
+     "customer_certificate_note": "doctor note for flu symptoms"
+    },
+    {
+     "user_id": "u-104",
+     "email": "ava.nguyen@example.com",
+     "full_name": "Ava Nguyen",
+     "loyalty_tier": "gold",
+     "home_airport": "SEA",
+     "phone": "206-555-0104",
+     "customer_issue": "looking for a one stop itinerary under budget",
+     "customer_requested_passengers": "Ava Nguyen; Minh Nguyen; Linh Nguyen",
+     "customer_certificate_note": "travel waiver certificate uploaded by customer"
+    },
+    {
+     "user_id": "u-105",
+     "email": "noah.kim@example.com",
+     "full_name": "Noah Kim",
+     "loyalty_tier": "silver",
+     "home_airport": "LAX",
+     "phone": "310-555-0105",
+     "customer_issue": "needs passenger names corrected",
+     "customer_requested_passengers": "Noah Kim; Grace Kim",
+     "customer_certificate_note": "clinic certificate for delayed travel"
+    },
+    {
+     "user_id": "u-106",
+     "email": "emma.wilson@example.com",
+     "full_name": "Emma Wilson",
+     "loyalty_tier": "basic",
+     "home_airport": "BOS",
+     "phone": "617-555-0106",
+     "customer_issue": "asks to speak to a human agent about an involuntary change",
+     "customer_requested_passengers": "Emma Wilson",
+     "customer_certificate_note": "certificate for jury duty conflict"
+    },
+    {
+     "user_id": "u-107",
+     "email": "ethan.brown@example.com",
+     "full_name": "Ethan Brown",
+     "loyalty_tier": "platinum",
+     "home_airport": "DEN",
+     "phone": "720-555-0107",
+     "customer_issue": "booking a direct flight for a same week trip",
+     "customer_requested_passengers": "Ethan Brown; Harper Brown",
+     "customer_certificate_note": "veterinary certificate for service animal"
+    },
+    {
+     "user_id": "u-108",
+     "email": "olivia.davis@example.com",
+     "full_name": "Olivia Davis",
+     "loyalty_tier": "gold",
+     "home_airport": "ATL",
+     "phone": "404-555-0108",
+     "customer_issue": "checking whether a delayed flight still departs today",
+     "customer_requested_passengers": "Olivia Davis",
+     "customer_certificate_note": "medical waiver certificate for pregnancy"
+    },
+    {
+     "user_id": "u-109",
+     "email": "ben.miller@example.com",
+     "full_name": "Ben Miller",
+     "loyalty_tier": "basic",
+     "home_airport": "PHX",
+     "phone": "602-555-0109",
+     "customer_issue": "comparing airports before searching for a flight",
+     "customer_requested_passengers": "Ben Miller; Nora Miller",
+     "customer_certificate_note": "bereavement certificate from county office"
+    }
+   ]
+  },
+  {
+   "name": "airports",
+   "columns": [
+    {
+     "name": "airport_code",
+     "type": "text"
+    },
+    {
+     "name": "airport_name",
+     "type": "text"
+    },
+    {
+     "name": "city",
+     "type": "text"
+    },
+    {
+     "name": "country",
+     "type": "text"
+    },
+    {
+     "name": "region",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "airport_code": "JFK",
+     "airport_name": "John F. Kennedy International Airport",
+     "city": "New York",
+     "country": "USA",
+     "region": "Northeast"
+    },
+    {
+     "airport_code": "LAX",
+     "airport_name": "Los Angeles International Airport",
+     "city": "Los Angeles",
+     "country": "USA",
+     "region": "West"
+    },
+    {
+     "airport_code": "SFO",
+     "airport_name": "San Francisco International Airport",
+     "city": "San Francisco",
+     "country": "USA",
+     "region": "West"
+    },
+    {
+     "airport_code": "ORD",
+     "airport_name": "O'Hare International Airport",
+     "city": "Chicago",
+     "country": "USA",
+     "region": "Midwest"
+    },
+    {
+     "airport_code": "MIA",
+     "airport_name": "Miami International Airport",
+     "city": "Miami",
+     "country": "USA",
+     "region": "Southeast"
+    },
+    {
+     "airport_code": "SEA",
+     "airport_name": "Seattle-Tacoma International Airport",
+     "city": "Seattle",
+     "country": "USA",
+     "region": "West"
+    },
+    {
+     "airport_code": "BOS",
+     "airport_name": "Boston Logan International Airport",
+     "city": "Boston",
+     "country": "USA",
+     "region": "Northeast"
+    },
+    {
+     "airport_code": "DEN",
+     "airport_name": "Denver International Airport",
+     "city": "Denver",
+     "country": "USA",
+     "region": "Mountain"
+    },
+    {
+     "airport_code": "ATL",
+     "airport_name": "Hartsfield-Jackson Atlanta International Airport",
+     "city": "Atlanta",
+     "country": "USA",
+     "region": "Southeast"
+    },
+    {
+     "airport_code": "PHX",
+     "airport_name": "Phoenix Sky Harbor International Airport",
+     "city": "Phoenix",
+     "country": "USA",
+     "region": "Southwest"
+    }
+   ]
+  },
+  {
+   "name": "flights",
+   "columns": [
+    {
+     "name": "flight_id",
+     "type": "text"
+    },
+    {
+     "name": "airline",
+     "type": "text"
+    },
+    {
+     "name": "origin_airport",
+     "type": "text"
+    },
+    {
+     "name": "destination_airport",
+     "type": "text"
+    },
+    {
+     "name": "travel_date",
+     "type": "text"
+    },
+    {
+     "name": "departure_time",
+     "type": "text"
+    },
+    {
+     "name": "arrival_time",
+     "type": "text"
+    },
+    {
+     "name": "gate",
+     "type": "text"
+    },
+    {
+     "name": "flight_status",
+     "type": "text"
+    },
+    {
+     "name": "available_seats",
+     "type": "int"
+    },
+    {
+     "name": "fare",
+     "type": "real"
+    }
+   ],
+   "rows": [
+    {
+     "flight_id": "fl-100",
+     "airline": "Contoso Air",
+     "origin_airport": "JFK",
+     "destination_airport": "LAX",
+     "travel_date": "2025-03-01",
+     "departure_time": "08:20",
+     "arrival_time": "11:35",
+     "gate": "B12",
+     "flight_status": "on time",
+     "available_seats": 24,
+     "fare": 329.0
+    },
+    {
+     "flight_id": "fl-101",
+     "airline": "Fabrikam Airways",
+     "origin_airport": "SFO",
+     "destination_airport": "JFK",
+     "travel_date": "2025-03-01",
+     "departure_time": "09:15",
+     "arrival_time": "17:40",
+     "gate": "A8",
+     "flight_status": "delayed",
+     "available_seats": 11,
+     "fare": 352.5
+    },
+    {
+     "flight_id": "fl-102",
+     "airline": "Northwind Jet",
+     "origin_airport": "MIA",
+     "destination_airport": "ORD",
+     "travel_date": "2025-03-02",
+     "departure_time": "12:10",
+     "arrival_time": "14:35",
+     "gate": "C4",
+     "flight_status": "boarding",
+     "available_seats": 8,
+     "fare": 218.0
+    },
+    {
+     "flight_id": "fl-103",
+     "airline": "Contoso Air",
+     "origin_airport": "ORD",
+     "destination_airport": "SEA",
+     "travel_date": "2025-03-02",
+     "departure_time": "15:25",
+     "arrival_time": "17:55",
+     "gate": "E16",
+     "flight_status": "on time",
+     "available_seats": 19,
+     "fare": 241.0
+    },
+    {
+     "flight_id": "fl-104",
+     "airline": "Fabrikam Airways",
+     "origin_airport": "SEA",
+     "destination_airport": "BOS",
+     "travel_date": "2025-03-03",
+     "departure_time": "07:05",
+     "arrival_time": "15:20",
+     "gate": "D2",
+     "flight_status": "on time",
+     "available_seats": 6,
+     "fare": 287.0
+    },
+    {
+     "flight_id": "fl-105",
+     "airline": "Northwind Jet",
+     "origin_airport": "LAX",
+     "destination_airport": "DEN",
+     "travel_date": "2025-03-03",
+     "departure_time": "13:45",
+     "arrival_time": "16:55",
+     "gate": "F9",
+     "flight_status": "cancelled",
+     "available_seats": 0,
+     "fare": 180.0
+    },
+    {
+     "flight_id": "fl-106",
+     "airline": "Contoso Air",
+     "origin_airport": "DEN",
+     "destination_airport": "ATL",
+     "travel_date": "2025-03-04",
+     "departure_time": "10:30",
+     "arrival_time": "15:25",
+     "gate": "B3",
+     "flight_status": "on time",
+     "available_seats": 31,
+     "fare": 199.0
+    },
+    {
+     "flight_id": "fl-107",
+     "airline": "Fabrikam Airways",
+     "origin_airport": "ATL",
+     "destination_airport": "PHX",
+     "travel_date": "2025-03-04",
+     "departure_time": "16:10",
+     "arrival_time": "18:25",
+     "gate": "T7",
+     "flight_status": "delayed",
+     "available_seats": 14,
+     "fare": 226.0
+    },
+    {
+     "flight_id": "fl-108",
+     "airline": "Northwind Jet",
+     "origin_airport": "PHX",
+     "destination_airport": "SFO",
+     "travel_date": "2025-03-05",
+     "departure_time": "06:55",
+     "arrival_time": "08:50",
+     "gate": "A14",
+     "flight_status": "on time",
+     "available_seats": 21,
+     "fare": 154.5
+    },
+    {
+     "flight_id": "fl-109",
+     "airline": "Contoso Air",
+     "origin_airport": "BOS",
+     "destination_airport": "MIA",
+     "travel_date": "2025-03-05",
+     "departure_time": "18:40",
+     "arrival_time": "22:05",
+     "gate": "C21",
+     "flight_status": "boarding",
+     "available_seats": 9,
+     "fare": 205.0
+    }
+   ]
+  },
+  {
+   "name": "itineraries",
+   "columns": [
+    {
+     "name": "itinerary_id",
+     "type": "text"
+    },
+    {
+     "name": "origin_airport",
+     "type": "text"
+    },
+    {
+     "name": "connection_airport",
+     "type": "text"
+    },
+    {
+     "name": "destination_airport",
+     "type": "text"
+    },
+    {
+     "name": "travel_date",
+     "type": "text"
+    },
+    {
+     "name": "first_flight_id",
+     "type": "text"
+    },
+    {
+     "name": "second_flight_id",
+     "type": "text"
+    },
+    {
+     "name": "layover_minutes",
+     "type": "int"
+    },
+    {
+     "name": "total_fare",
+     "type": "real"
+    }
+   ],
+   "rows": [
+    {
+     "itinerary_id": "it-200",
+     "origin_airport": "JFK",
+     "connection_airport": "ORD",
+     "destination_airport": "SEA",
+     "travel_date": "2025-03-02",
+     "first_flight_id": "fl-100",
+     "second_flight_id": "fl-103",
+     "layover_minutes": 95,
+     "total_fare": 421.0
+    },
+    {
+     "itinerary_id": "it-201",
+     "origin_airport": "SFO",
+     "connection_airport": "PHX",
+     "destination_airport": "ATL",
+     "travel_date": "2025-03-05",
+     "first_flight_id": "fl-108",
+     "second_flight_id": "fl-107",
+     "layover_minutes": 115,
+     "total_fare": 377.0
+    },
+    {
+     "itinerary_id": "it-202",
+     "origin_airport": "MIA",
+     "connection_airport": "ORD",
+     "destination_airport": "SEA",
+     "travel_date": "2025-03-02",
+     "first_flight_id": "fl-102",
+     "second_flight_id": "fl-103",
+     "layover_minutes": 50,
+     "total_fare": 459.0
+    },
+    {
+     "itinerary_id": "it-203",
+     "origin_airport": "BOS",
+     "connection_airport": "MIA",
+     "destination_airport": "ORD",
+     "travel_date": "2025-03-05",
+     "first_flight_id": "fl-109",
+     "second_flight_id": "fl-102",
+     "layover_minutes": 80,
+     "total_fare": 398.0
+    }
+   ]
+  },
+  {
+   "name": "reservations",
+   "columns": [
+    {
+     "name": "reservation_id",
+     "type": "text"
+    },
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "flight_id",
+     "type": "text"
+    },
+    {
+     "name": "reservation_status",
+     "type": "text"
+    },
+    {
+     "name": "passenger_names",
+     "type": "text"
+    },
+    {
+     "name": "passenger_count",
+     "type": "int"
+    },
+    {
+     "name": "checked_bags",
+     "type": "int"
+    },
+    {
+     "name": "baggage_status",
+     "type": "text"
+    },
+    {
+     "name": "cabin",
+     "type": "text"
+    },
+    {
+     "name": "flight_change_status",
+     "type": "text"
+    },
+    {
+     "name": "passenger_update_status",
+     "type": "text"
+    },
+    {
+     "name": "certificate_status",
+     "type": "text"
+    },
+    {
+     "name": "escalation_status",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "reservation_id": "res-300",
+     "user_id": "u-100",
+     "flight_id": "fl-100",
+     "reservation_status": "confirmed",
+     "passenger_names": "Maya Chen",
+     "passenger_count": 1,
+     "checked_bags": 1,
+     "baggage_status": "standard",
+     "cabin": "economy",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-301",
+     "user_id": "u-101",
+     "flight_id": "fl-101",
+     "reservation_status": "confirmed",
+     "passenger_names": "Owen Patel",
+     "passenger_count": 1,
+     "checked_bags": 0,
+     "baggage_status": "standard",
+     "cabin": "premium economy",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-302",
+     "user_id": "u-102",
+     "flight_id": "fl-102",
+     "reservation_status": "confirmed",
+     "passenger_names": "Sofia Ramirez; Elena Ramirez",
+     "passenger_count": 2,
+     "checked_bags": 2,
+     "baggage_status": "standard",
+     "cabin": "business",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-303",
+     "user_id": "u-103",
+     "flight_id": "fl-103",
+     "reservation_status": "confirmed",
+     "passenger_names": "Liam Johnson",
+     "passenger_count": 1,
+     "checked_bags": 1,
+     "baggage_status": "standard",
+     "cabin": "economy",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-304",
+     "user_id": "u-104",
+     "flight_id": "fl-104",
+     "reservation_status": "confirmed",
+     "passenger_names": "Ava Nguyen; Minh Nguyen",
+     "passenger_count": 2,
+     "checked_bags": 3,
+     "baggage_status": "standard",
+     "cabin": "economy",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-305",
+     "user_id": "u-105",
+     "flight_id": "fl-108",
+     "reservation_status": "confirmed",
+     "passenger_names": "Noah K.; Grace Kim",
+     "passenger_count": 2,
+     "checked_bags": 1,
+     "baggage_status": "standard",
+     "cabin": "first",
+     "flight_change_status": "none",
+     "passenger_update_status": "needs correction",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-306",
+     "user_id": "u-106",
+     "flight_id": "fl-109",
+     "reservation_status": "confirmed",
+     "passenger_names": "Emma Wilson",
+     "passenger_count": 1,
+     "checked_bags": 0,
+     "baggage_status": "standard",
+     "cabin": "economy",
+     "flight_change_status": "involuntary change",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    },
+    {
+     "reservation_id": "res-307",
+     "user_id": "u-107",
+     "flight_id": "fl-106",
+     "reservation_status": "confirmed",
+     "passenger_names": "Ethan Brown; Harper Brown",
+     "passenger_count": 2,
+     "checked_bags": 2,
+     "baggage_status": "standard",
+     "cabin": "premium economy",
+     "flight_change_status": "none",
+     "passenger_update_status": "none",
+     "certificate_status": "not received",
+     "escalation_status": "none"
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "get_user_details",
+   "desc": "Look up a traveler profile by the email address the customer can provide.",
+   "params": {
+    "properties": {
+     "email": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "code": "def run(conn, email):\n    row = conn.execute('SELECT user_id, full_name, loyalty_tier, home_airport, phone FROM users WHERE email = ?', (email,)).fetchone()\n    if not row:\n        return {'error': 'no such user'}\n    return dict(row)\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "list_all_airports",
+   "desc": "List airports available in the airline network after identifying the customer by email.",
+   "params": {
+    "properties": {
+     "email": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "code": "def run(conn, email):\n    user = conn.execute('SELECT user_id FROM users WHERE email = ?', (email,)).fetchone()\n    if not user:\n        return {'error': 'no such user'}\n    rows = conn.execute('SELECT airport_code, airport_name, city, country, region FROM airports ORDER BY airport_code').fetchall()\n    airports = [dict(r) for r in rows]\n    if len(airports) < 2:\n        return {'error': 'not enough airports'}\n    return {'airports': airports, 'origin_airport': airports[0]['airport_code'], 'destination_airport': airports[1]['airport_code']}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "search_direct_flight",
+   "desc": "Search for a nonstop flight on a route and date.",
+   "params": {
+    "properties": {
+     "origin_airport": {
+      "type": "string"
+     },
+     "destination_airport": {
+      "type": "string"
+     },
+     "travel_date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin_airport",
+     "destination_airport",
+     "travel_date"
+    ]
+   },
+   "code": "def run(conn, origin_airport, destination_airport, travel_date):\n    row = conn.execute('SELECT flight_id, airline, departure_time, arrival_time, available_seats, fare FROM flights WHERE origin_airport = ? AND destination_airport = ? AND travel_date = ? AND available_seats > 0 ORDER BY fare LIMIT 1', (origin_airport, destination_airport, travel_date)).fetchone()\n    if not row:\n        return {'error': 'no direct flight found'}\n    return dict(row)\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "search_onestop_flight",
+   "desc": "Search for a one-stop itinerary on a route and date.",
+   "params": {
+    "properties": {
+     "origin_airport": {
+      "type": "string"
+     },
+     "destination_airport": {
+      "type": "string"
+     },
+     "travel_date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin_airport",
+     "destination_airport",
+     "travel_date"
+    ]
+   },
+   "code": "def run(conn, origin_airport, destination_airport, travel_date):\n    row = conn.execute('SELECT itinerary_id, connection_airport, first_flight_id, second_flight_id, layover_minutes, total_fare FROM itineraries WHERE origin_airport = ? AND destination_airport = ? AND travel_date = ? ORDER BY total_fare LIMIT 1', (origin_airport, destination_airport, travel_date)).fetchone()\n    if not row:\n        return {'error': 'no one-stop flight found'}\n    return dict(row)\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_flight_status",
+   "desc": "Get the current operating status, gate, and timing for a flight.",
+   "params": {
+    "properties": {
+     "flight_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "flight_id"
+    ]
+   },
+   "code": "def run(conn, flight_id):\n    row = conn.execute('SELECT flight_id, airline, origin_airport, destination_airport, travel_date, gate, flight_status, departure_time, arrival_time FROM flights WHERE flight_id = ?', (flight_id,)).fetchone()\n    if not row:\n        return {'error': 'no such flight'}\n    return dict(row)\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_reservation_details",
+   "desc": "Fetch the most recent reservation for a user.",
+   "params": {
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    row = conn.execute('SELECT r.reservation_id, r.flight_id, r.reservation_status, r.passenger_names, r.passenger_count, r.checked_bags, r.baggage_status, r.cabin, r.flight_change_status, r.passenger_update_status, r.certificate_status, r.escalation_status FROM reservations r WHERE r.user_id = ? ORDER BY r.reservation_id LIMIT 1', (user_id,)).fetchone()\n    if not row:\n        return {'error': 'no reservation for user'}\n    return dict(row)\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "book_reservation",
+   "desc": "Book a new reservation for an identified customer on a selected direct flight.",
+   "params": {
+    "properties": {
+     "email": {
+      "type": "string"
+     },
+     "flight_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "flight_id"
+    ]
+   },
+   "code": "def run(conn, email, flight_id):\n    user = conn.execute('SELECT user_id, full_name FROM users WHERE email = ?', (email,)).fetchone()\n    if not user:\n        return {'error': 'no such user'}\n    flight = conn.execute('SELECT available_seats, flight_status FROM flights WHERE flight_id = ?', (flight_id,)).fetchone()\n    if not flight:\n        return {'error': 'no such flight'}\n    if flight['available_seats'] <= 0 or flight['flight_status'] == 'cancelled':\n        return {'error': 'flight not bookable'}\n    local = email.split('@')[0].replace('.', '').replace('-', '')\n    reservation_id = 'res-new-' + local + '-' + flight_id\n    conn.execute('INSERT OR REPLACE INTO reservations (reservation_id, user_id, flight_id, reservation_status, passenger_names, passenger_count, checked_bags, baggage_status, cabin, flight_change_status, passenger_update_status, certificate_status, escalation_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', (reservation_id, user['user_id'], flight_id, 'booked', user['full_name'], 1, 0, 'standard', 'economy', 'none', 'none', 'not received', 'none'))\n    conn.execute('UPDATE flights SET available_seats = available_seats - 1 WHERE flight_id = ?', (flight_id,))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'reservation_status': 'booked', 'flight_id': flight_id}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "cancel_reservation",
+   "desc": "Cancel an existing reservation.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "def run(conn, reservation_id):\n    row = conn.execute('SELECT reservation_status FROM reservations WHERE reservation_id = ?', (reservation_id,)).fetchone()\n    if not row:\n        return {'error': 'no such reservation'}\n    if row['reservation_status'] == 'cancelled':\n        return {'error': 'reservation already cancelled'}\n    conn.execute('UPDATE reservations SET reservation_status = ? WHERE reservation_id = ?', ('cancelled', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'reservation_status': 'cancelled'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_baggages",
+   "desc": "Change the checked bag count on a reservation and mark the booking updated.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     },
+     "checked_bags": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "reservation_id",
+     "checked_bags"
+    ]
+   },
+   "code": "def run(conn, reservation_id, checked_bags):\n    row = conn.execute('SELECT reservation_id FROM reservations WHERE reservation_id = ?', (reservation_id,)).fetchone()\n    if not row:\n        return {'error': 'no such reservation'}\n    if checked_bags < 0 or checked_bags > 5:\n        return {'error': 'checked bag count must be between 0 and 5'}\n    conn.execute('UPDATE reservations SET checked_bags = ?, baggage_status = ? WHERE reservation_id = ?', (checked_bags, 'updated', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'checked_bags': checked_bags, 'baggage_status': 'updated'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_flights",
+   "desc": "Change the flight on a reservation to another available direct flight.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     },
+     "flight_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id",
+     "flight_id"
+    ]
+   },
+   "code": "def run(conn, reservation_id, flight_id):\n    reservation = conn.execute('SELECT reservation_id FROM reservations WHERE reservation_id = ?', (reservation_id,)).fetchone()\n    if not reservation:\n        return {'error': 'no such reservation'}\n    flight = conn.execute('SELECT available_seats, flight_status FROM flights WHERE flight_id = ?', (flight_id,)).fetchone()\n    if not flight:\n        return {'error': 'no such flight'}\n    if flight['available_seats'] <= 0 or flight['flight_status'] == 'cancelled':\n        return {'error': 'flight not available'}\n    conn.execute('UPDATE reservations SET flight_id = ?, flight_change_status = ? WHERE reservation_id = ?', (flight_id, 'changed', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'flight_id': flight_id, 'flight_change_status': 'changed'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_passengers",
+   "desc": "Ask the customer for the corrected passenger names and apply them to the reservation.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "def run(conn, reservation_id):\n    row = conn.execute('SELECT r.reservation_id, r.user_id, u.customer_requested_passengers FROM reservations r JOIN users u ON r.user_id = u.user_id WHERE r.reservation_id = ?', (reservation_id,)).fetchone()\n    if not row:\n        return {'error': 'no such reservation'}\n    names = row['customer_requested_passengers']\n    if not names:\n        return {'error': 'customer did not provide passenger names'}\n    count = len([p for p in names.split(';') if p.strip()])\n    conn.execute('UPDATE reservations SET passenger_names = ?, passenger_count = ?, passenger_update_status = ? WHERE reservation_id = ?', (names, count, 'updated', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'passenger_names': names, 'passenger_count': count, 'passenger_update_status': 'updated'}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "send_certificate",
+   "desc": "Ask the customer to send the certificate they hold and mark it received for the reservation.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "def run(conn, reservation_id):\n    row = conn.execute('SELECT r.reservation_id, u.customer_certificate_note FROM reservations r JOIN users u ON r.user_id = u.user_id WHERE r.reservation_id = ?', (reservation_id,)).fetchone()\n    if not row:\n        return {'error': 'no such reservation'}\n    if not row['customer_certificate_note']:\n        return {'error': 'customer has no certificate to send'}\n    conn.execute('UPDATE reservations SET certificate_status = ? WHERE reservation_id = ?', ('received', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'certificate_status': 'received'}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "transfer_to_human_agents",
+   "desc": "Transfer a reservation case to a human airline agent.",
+   "params": {
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "def run(conn, reservation_id):\n    row = conn.execute('SELECT reservation_id FROM reservations WHERE reservation_id = ?', (reservation_id,)).fetchone()\n    if not row:\n        return {'error': 'no such reservation'}\n    conn.execute('UPDATE reservations SET escalation_status = ? WHERE reservation_id = ?', ('transferred', reservation_id))\n    conn.commit()\n    return {'reservation_id': reservation_id, 'escalation_status': 'transferred'}\n",
+   "holder": "agent",
+   "writes": true
+  }
+ ]
+}

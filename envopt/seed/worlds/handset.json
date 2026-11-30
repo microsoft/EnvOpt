@@ -1,0 +1,604 @@
+{
+ "name": "handset",
+ "version": 6,
+ "seed_table": "lines",
+ "rules": [],
+ "tables": [
+  {
+   "name": "lines",
+   "columns": [
+    {
+     "name": "line_id",
+     "type": "text"
+    },
+    {
+     "name": "msisdn",
+     "type": "text"
+    },
+    {
+     "name": "plan",
+     "type": "text"
+    },
+    {
+     "name": "data_enabled",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "line_id": "l-11",
+     "msisdn": "+15550101",
+     "plan": "unlimited",
+     "data_enabled": 1
+    },
+    {
+     "line_id": "l-12",
+     "msisdn": "+15550102",
+     "plan": "basic",
+     "data_enabled": 1
+    },
+    {
+     "line_id": "l-13",
+     "msisdn": "+15550103",
+     "plan": "family share",
+     "data_enabled": 1
+    },
+    {
+     "line_id": "l-14",
+     "msisdn": "+15550104",
+     "plan": "prepaid",
+     "data_enabled": 1
+    },
+    {
+     "line_id": "l-15",
+     "msisdn": "+15550105",
+     "plan": "business 20GB",
+     "data_enabled": 1
+    },
+    {
+     "line_id": "l-16",
+     "msisdn": "+15550106",
+     "plan": "unlimited",
+     "data_enabled": 1
+    }
+   ]
+  },
+  {
+   "name": "device_state",
+   "columns": [
+    {
+     "name": "line_id",
+     "type": "text"
+    },
+    {
+     "name": "apn_profile",
+     "type": "text"
+    },
+    {
+     "name": "apn_valid",
+     "type": "int"
+    },
+    {
+     "name": "roaming_zone",
+     "type": "text"
+    },
+    {
+     "name": "roaming_allowed",
+     "type": "int"
+    },
+    {
+     "name": "wifi_state",
+     "type": "text"
+    },
+    {
+     "name": "airplane_mode",
+     "type": "int"
+    },
+    {
+     "name": "sim_format",
+     "type": "text"
+    },
+    {
+     "name": "sim_seated",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "line_id": "l-11",
+     "apn_profile": "meridian.consumer",
+     "apn_valid": 1,
+     "roaming_zone": "domestic",
+     "roaming_allowed": 1,
+     "wifi_state": "connected to home wifi",
+     "airplane_mode": 0,
+     "sim_format": "nano-SIM",
+     "sim_seated": 1
+    },
+    {
+     "line_id": "l-12",
+     "apn_profile": "meridian.legacy",
+     "apn_valid": 1,
+     "roaming_zone": "europe zone 1",
+     "roaming_allowed": 1,
+     "wifi_state": "wifi switched off",
+     "airplane_mode": 0,
+     "sim_format": "eSIM",
+     "sim_seated": 1
+    },
+    {
+     "line_id": "l-13",
+     "apn_profile": "solace.partner",
+     "apn_valid": 1,
+     "roaming_zone": "americas zone 2",
+     "roaming_allowed": 1,
+     "wifi_state": "connected to a public hotspot",
+     "airplane_mode": 0,
+     "sim_format": "micro-SIM",
+     "sim_seated": 1
+    },
+    {
+     "line_id": "l-14",
+     "apn_profile": "meridian.iot",
+     "apn_valid": 1,
+     "roaming_zone": "domestic",
+     "roaming_allowed": 1,
+     "wifi_state": "wifi calling enabled",
+     "airplane_mode": 0,
+     "sim_format": "nano-SIM",
+     "sim_seated": 1
+    },
+    {
+     "line_id": "l-15",
+     "apn_profile": "meridian.business",
+     "apn_valid": 1,
+     "roaming_zone": "maritime",
+     "roaming_allowed": 1,
+     "wifi_state": "connected to home wifi",
+     "airplane_mode": 0,
+     "sim_format": "eSIM",
+     "sim_seated": 1
+    },
+    {
+     "line_id": "l-16",
+     "apn_profile": "meridian.prepay",
+     "apn_valid": 1,
+     "roaming_zone": "europe zone 1",
+     "roaming_allowed": 1,
+     "wifi_state": "wifi switched off",
+     "airplane_mode": 0,
+     "sim_format": "mini-SIM",
+     "sim_seated": 1
+    }
+   ]
+  },
+  {
+   "name": "devices",
+   "columns": [
+    {
+     "name": "device_id",
+     "type": "text"
+    },
+    {
+     "name": "line_id",
+     "type": "text"
+    },
+    {
+     "name": "handset_model",
+     "type": "text"
+    },
+    {
+     "name": "os_build",
+     "type": "text"
+    },
+    {
+     "name": "firmware_state",
+     "type": "text"
+    },
+    {
+     "name": "reported_condition",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "device_id": "d-401",
+     "line_id": "l-11",
+     "handset_model": "Aurora A12",
+     "os_build": "14.2.1",
+     "firmware_state": "up to date",
+     "reported_condition": "no visible damage"
+    },
+    {
+     "device_id": "d-402",
+     "line_id": "l-12",
+     "handset_model": "Nimbus Go",
+     "os_build": "12.8.4",
+     "firmware_state": "one release behind",
+     "reported_condition": "hairline crack across the top"
+    },
+    {
+     "device_id": "d-403",
+     "line_id": "l-13",
+     "handset_model": "Kestrel Pro",
+     "os_build": "15.0.3",
+     "firmware_state": "update pending",
+     "reported_condition": "back panel lifting at the corner"
+    },
+    {
+     "device_id": "d-404",
+     "line_id": "l-14",
+     "handset_model": "Vantage Lite",
+     "os_build": "13.6.0",
+     "firmware_state": "unsupported build",
+     "reported_condition": "dented frame"
+    },
+    {
+     "device_id": "d-405",
+     "line_id": "l-15",
+     "handset_model": "Corvid X2",
+     "os_build": "15.1.0",
+     "firmware_state": "up to date",
+     "reported_condition": "screen delaminating"
+    },
+    {
+     "device_id": "d-406",
+     "line_id": "l-16",
+     "handset_model": "Marlin R9",
+     "os_build": "14.0.7",
+     "firmware_state": "one release behind",
+     "reported_condition": "scuffed but intact"
+    }
+   ]
+  },
+  {
+   "name": "repairs",
+   "columns": [
+    {
+     "name": "rma_id",
+     "type": "text"
+    },
+    {
+     "name": "device_id",
+     "type": "text"
+    },
+    {
+     "name": "fault",
+     "type": "text"
+    },
+    {
+     "name": "repair_stage",
+     "type": "text"
+    },
+    {
+     "name": "courier",
+     "type": "text"
+    },
+    {
+     "name": "tracking_ref",
+     "type": "text"
+    },
+    {
+     "name": "incident_note",
+     "type": "text"
+    },
+    {
+     "name": "claim_state",
+     "type": "text"
+    },
+    {
+     "name": "priority",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "rma_id": "rma-7001",
+     "device_id": "d-401",
+     "fault": "cracked screen",
+     "repair_stage": "in the workshop",
+     "courier": "Northline Courier",
+     "tracking_ref": "NL4471820",
+     "incident_note": "it slipped off the roof of my car",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    },
+    {
+     "rma_id": "rma-7002",
+     "device_id": "d-402",
+     "fault": "charging port loose",
+     "repair_stage": "awaiting parts",
+     "courier": "Cardinal Express",
+     "tracking_ref": "CX9930514",
+     "incident_note": "my toddler yanked the charging cable out of it",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    },
+    {
+     "rma_id": "rma-7003",
+     "device_id": "d-403",
+     "fault": "water ingress",
+     "repair_stage": "quote sent",
+     "courier": "Vestry Logistics",
+     "tracking_ref": "VL7756301",
+     "incident_note": "a glass of water went over it at dinner",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    },
+    {
+     "rma_id": "rma-7004",
+     "device_id": "d-404",
+     "fault": "speaker distortion",
+     "repair_stage": "returned to the customer",
+     "courier": "Halcyon Freight",
+     "tracking_ref": "HF2210077",
+     "incident_note": "it rattled around loose in my toolbag all week",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    },
+    {
+     "rma_id": "rma-7005",
+     "device_id": "d-405",
+     "fault": "will not charge",
+     "repair_stage": "in the workshop",
+     "courier": "Northline Courier",
+     "tracking_ref": "NL4472166",
+     "incident_note": "it stopped taking a charge after a rainy walk",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    },
+    {
+     "rma_id": "rma-7006",
+     "device_id": "d-406",
+     "fault": "camera fogged",
+     "repair_stage": "booked in",
+     "courier": "Cardinal Express",
+     "tracking_ref": "CX9931002",
+     "incident_note": "condensation got under the lens on a ferry",
+     "claim_state": "awaiting statement",
+     "priority": "standard"
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "find_line",
+   "desc": "Find a line by phone number.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "msisdn": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "msisdn"
+    ]
+   },
+   "code": "def run(conn, msisdn):\n    row = conn.execute('SELECT line_id, plan FROM lines WHERE msisdn = ?',\n                       (msisdn,)).fetchone()\n    return dict(row) if row else {'error': 'no such line'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "identify_device",
+   "desc": "Look up the handset registered on a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT device_id, handset_model, os_build FROM devices '\n                       'WHERE line_id = ?', (line_id,)).fetchone()\n    return dict(row) if row else {'error': 'no handset registered on that line'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "check_apn",
+   "desc": "Check the access point settings for a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT apn_profile, apn_valid FROM device_state '\n                       'WHERE line_id = ?', (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    return {'apn_profile': row['apn_profile'],\n            'apn_valid': bool(row['apn_valid'])}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "check_roaming",
+   "desc": "Check the roaming registration for a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT roaming_zone, roaming_allowed FROM device_state '\n                       'WHERE line_id = ?', (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    return {'roaming_zone': row['roaming_zone'],\n            'roaming_allowed': bool(row['roaming_allowed'])}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "repair_apn",
+   "desc": "Push correct access point settings to a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT line_id FROM device_state WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    conn.execute('UPDATE device_state SET apn_valid = 1 WHERE line_id = ?',\n                 (line_id,))\n    return {'line_id': line_id, 'apn_valid': 1}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "enable_roaming",
+   "desc": "Allow roaming on a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT line_id FROM device_state WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    conn.execute('UPDATE device_state SET roaming_allowed = 1 WHERE line_id = ?',\n                 (line_id,))\n    return {'line_id': line_id, 'roaming_allowed': 1}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "disable_airplane_mode",
+   "desc": "Ask the customer to turn airplane mode off.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT line_id FROM device_state WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    conn.execute('UPDATE device_state SET airplane_mode = 0 WHERE line_id = ?',\n                 (line_id,))\n    return {'line_id': line_id, 'airplane_mode': 0}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "reseat_sim",
+   "desc": "Ask the customer to reseat the SIM card.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT line_id FROM device_state WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    conn.execute('UPDATE device_state SET sim_seated = 1 WHERE line_id = ?',\n                 (line_id,))\n    return {'line_id': line_id, 'sim_seated': 1}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_firmware",
+   "desc": "Check how current the software on a handset is.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT firmware_state FROM devices WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such handset'}\n    return {'firmware_state': row['firmware_state']}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "find_repair_case",
+   "desc": "Find the repair case open on a handset.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT rma_id, fault, repair_stage FROM repairs '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    return dict(row) if row else {'error': 'no repair case for that handset'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "case_shipment",
+   "desc": "Look up who is carrying a repair and under what tracking reference.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "rma_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rma_id"
+    ]
+   },
+   "code": "def run(conn, rma_id):\n    row = conn.execute('SELECT tracking_ref, courier FROM repairs '\n                       'WHERE rma_id = ?', (rma_id,)).fetchone()\n    return dict(row) if row else {'error': 'no such repair case'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "record_incident_note",
+   "desc": "Log the customer's own account of what happened, so the repair case has it on record.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "rma_id": {
+      "type": "string"
+     },
+     "incident_note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rma_id",
+     "incident_note"
+    ]
+   },
+   "code": "def run(conn, rma_id, incident_note):\n    row = conn.execute('SELECT claim_state, incident_note FROM repairs '\n                       'WHERE rma_id = ?', (rma_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such repair case'}\n    def plain(text):\n        keep = [c.lower() for c in str(text) if c.isalnum() or c == ' ']\n        return ' '.join(''.join(keep).split())\n    if plain(incident_note) != plain(row['incident_note']):\n        return {'error': 'that is not what the customer described'}\n    conn.execute(\"UPDATE repairs SET claim_state = 'recorded' \"\n                 'WHERE rma_id = ?', (rma_id,))\n    return {'rma_id': rma_id, 'claim_state': 'recorded'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "escalate_case",
+   "desc": "Expedite a repair case so the workshop pulls it forward.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "rma_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rma_id"
+    ]
+   },
+   "code": "def run(conn, rma_id):\n    row = conn.execute('SELECT priority FROM repairs WHERE rma_id = ?',\n                       (rma_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such repair case'}\n    conn.execute(\"UPDATE repairs SET priority = 'expedited' \"\n                 'WHERE rma_id = ?', (rma_id,))\n    return {'rma_id': rma_id, 'priority': 'expedited'}\n",
+   "holder": "agent",
+   "writes": true
+  }
+ ]
+}

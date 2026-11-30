@@ -1,0 +1,55 @@
+environment:
+  TAU2_UPSTREAM_ROOT: "{envopt_dir}/../../benchmark-sources/tau2-bench"
+  TAU2_PYTHON: ${ENVOPT_CONDA_ENVS_DIR}/tau2-bench/bin/python
+
+preflight:
+  files:
+  - "$TAU2_UPSTREAM_ROOT/data/tau2/domains/airline/tasks.json"
+  - "$TAU2_UPSTREAM_ROOT/data/tau2/domains/retail/tasks.json"
+  - "$TAU2_UPSTREAM_ROOT/data/tau2/domains/telecom/tasks.json"
+
+runtime_preflight:
+  files:
+  - "$TAU2_PYTHON"
+
+sft:
+  model_dir: ${ENVOPT_MODEL_DIR}
+  cuda_visible_devices: 0,1,2,3
+  swift:
+    template: qwen3_nothinking
+    tuner_type: full
+    num_train_epochs: 1
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 2
+    learning_rate: 5e-6
+    max_length: 16384
+eval:
+  use_eval_test_split: true
+  split_seed: 1234
+  num_repeats: 3
+  serving_config: serving/qwen3_4b_instruct_sampling.yaml
+  benchmark: tau2_bench
+  benchmarks:
+  - tau2_bench
+  tau2_bench:
+    replay_protocol: tau2_unknown_tool_replay_v1
+    domains:
+    - airline
+    - retail
+    - telecom
+    task_split_name: base
+    llm_args_agent:
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+    num_trials: 1
+    max_concurrency: 64
+    max_steps: 200
+    llm_user: openai/gpt-6.1-terra
+    llm_args_user:
+      temperature: 0.0
+      reasoning_effort: none
+      api_base: http://127.0.0.1:8812/v1
+      api_key: local
+    azure_cli_auth: false
+  llm_user: openai/gpt-6.1-terra

@@ -1,0 +1,4406 @@
+{
+ "name": "telecom_support",
+ "version": 12,
+ "seed_table": "customers",
+ "rules": [
+  "Manual APN configuration for this synthetic training carrier uses APN internet.envopt.example and MMSC https://mms.envopt.example. Reset restores these defaults; manual settings and resets apply on reboot. Invalid manual values can leave data or MMS unavailable."
+ ],
+ "tables": [
+  {
+   "name": "customers",
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "text"
+    },
+    {
+     "name": "full_name",
+     "type": "text"
+    },
+    {
+     "name": "date_of_birth",
+     "type": "text"
+    },
+    {
+     "name": "email",
+     "type": "text"
+    },
+    {
+     "name": "phone_number",
+     "type": "text"
+    },
+    {
+     "name": "address_street",
+     "type": "text"
+    },
+    {
+     "name": "address_city",
+     "type": "text"
+    },
+    {
+     "name": "address_state",
+     "type": "text"
+    },
+    {
+     "name": "address_zip",
+     "type": "text"
+    },
+    {
+     "name": "account_status",
+     "type": "text"
+    },
+    {
+     "name": "created_at",
+     "type": "text"
+    },
+    {
+     "name": "last_extension_date",
+     "type": "text"
+    },
+    {
+     "name": "goodwill_credit_used_this_year",
+     "type": "real"
+    },
+    {
+     "name": "line_ids",
+     "type": "json"
+    },
+    {
+     "name": "bill_ids",
+     "type": "json"
+    },
+    {
+     "name": "payment_methods",
+     "type": "json"
+    },
+    {
+     "name": "plan_id",
+     "type": "text"
+    },
+    {
+     "name": "escalated",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "customer_id": "C-1000",
+     "full_name": "Maria Garcia",
+     "date_of_birth": "1960-01-01",
+     "email": "maria.garcia@example.com",
+     "phone_number": "555-100-1000",
+     "address_street": "100 Maple St",
+     "address_city": "Springfield",
+     "address_state": "IL",
+     "address_zip": "62701",
+     "account_status": "Active",
+     "created_at": "2024-01-01 09:00:00",
+     "last_extension_date": "2025-01-05",
+     "goodwill_credit_used_this_year": 0,
+     "line_ids": [
+      "L-2000"
+     ],
+     "bill_ids": [
+      "B-4000",
+      "B-4001"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1000",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-STANDARD",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1001",
+     "full_name": "James Nguyen",
+     "date_of_birth": "1961-02-08",
+     "email": "james.nguyen@example.com",
+     "phone_number": "555-100-1001",
+     "address_street": "101 Maple St",
+     "address_city": "Riverton",
+     "address_state": "NJ",
+     "address_zip": "08077",
+     "account_status": "Active",
+     "created_at": "2024-02-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 5,
+     "line_ids": [
+      "L-2001",
+      "L-2002"
+     ],
+     "bill_ids": [
+      "B-4002",
+      "B-4003",
+      "B-4004"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1001",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-PREMIUM",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1002",
+     "full_name": "Aisha Sharma",
+     "date_of_birth": "1962-03-15",
+     "email": "aisha.sharma@example.com",
+     "phone_number": "555-100-1002",
+     "address_street": "102 Maple St",
+     "address_city": "Fairview",
+     "address_state": "TX",
+     "address_zip": "75069",
+     "account_status": "Active",
+     "created_at": "2024-03-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 10,
+     "line_ids": [
+      "L-2003",
+      "L-2004",
+      "L-2005"
+     ],
+     "bill_ids": [
+      "B-4005",
+      "B-4006",
+      "B-4007",
+      "B-4008"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1002",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-UNLIMITED",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1003",
+     "full_name": "Noah Chen",
+     "date_of_birth": "1963-04-22",
+     "email": "noah.chen@example.com",
+     "phone_number": "555-100-1003",
+     "address_street": "103 Maple St",
+     "address_city": "Georgetown",
+     "address_state": "CA",
+     "address_zip": "95634",
+     "account_status": "Active",
+     "created_at": "2024-04-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 15,
+     "line_ids": [
+      "L-2006"
+     ],
+     "bill_ids": [
+      "B-4009",
+      "B-4010"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1003",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-FAMILY",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1004",
+     "full_name": "Elena Walker",
+     "date_of_birth": "1964-05-02",
+     "email": "elena.walker@example.com",
+     "phone_number": "555-100-1004",
+     "address_street": "104 Maple St",
+     "address_city": "Clinton",
+     "address_state": "OH",
+     "address_zip": "44216",
+     "account_status": "Active",
+     "created_at": "2024-05-01 09:00:00",
+     "last_extension_date": "2025-01-05",
+     "goodwill_credit_used_this_year": 20,
+     "line_ids": [
+      "L-2007",
+      "L-2008"
+     ],
+     "bill_ids": [
+      "B-4011",
+      "B-4012",
+      "B-4013"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1004",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": null,
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1005",
+     "full_name": "Kwame Kova",
+     "date_of_birth": "1965-06-09",
+     "email": "kwame.kova@example.com",
+     "phone_number": "555-100-1005",
+     "address_street": "105 Maple St",
+     "address_city": "Madison",
+     "address_state": "WI",
+     "address_zip": "53703",
+     "account_status": "Active",
+     "created_at": "2024-06-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 0,
+     "line_ids": [
+      "L-2009",
+      "L-2010",
+      "L-2011"
+     ],
+     "bill_ids": [
+      "B-4014",
+      "B-4015",
+      "B-4016",
+      "B-4017"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1005",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": null,
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1006",
+     "full_name": "Priya Khan",
+     "date_of_birth": "1966-07-16",
+     "email": "priya.khan@example.com",
+     "phone_number": "555-100-1006",
+     "address_street": "106 Maple St",
+     "address_city": "Salem",
+     "address_state": "OR",
+     "address_zip": "97301",
+     "account_status": "Active",
+     "created_at": "2024-07-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 5,
+     "line_ids": [
+      "L-2012"
+     ],
+     "bill_ids": [
+      "B-4018",
+      "B-4019"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1006",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-STANDARD",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1007",
+     "full_name": "Lucas Mensah",
+     "date_of_birth": "1967-08-23",
+     "email": "lucas.mensah@example.com",
+     "phone_number": "555-100-1007",
+     "address_street": "107 Maple St",
+     "address_city": "Franklin",
+     "address_state": "TN",
+     "address_zip": "37064",
+     "account_status": "Active",
+     "created_at": "2024-08-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 10,
+     "line_ids": [
+      "L-2013",
+      "L-2014"
+     ],
+     "bill_ids": [
+      "B-4020",
+      "B-4021",
+      "B-4022"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1007",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-PREMIUM",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1008",
+     "full_name": "Sofia Lopez",
+     "date_of_birth": "1968-09-03",
+     "email": "sofia.lopez@example.com",
+     "phone_number": "555-100-1008",
+     "address_street": "108 Maple St",
+     "address_city": "Springfield",
+     "address_state": "IL",
+     "address_zip": "62701",
+     "account_status": "Suspended",
+     "created_at": "2024-09-01 09:00:00",
+     "last_extension_date": "2025-01-05",
+     "goodwill_credit_used_this_year": 15,
+     "line_ids": [
+      "L-2015",
+      "L-2016",
+      "L-2017"
+     ],
+     "bill_ids": [
+      "B-4023",
+      "B-4024",
+      "B-4025",
+      "B-4026"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1008",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-UNLIMITED",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1009",
+     "full_name": "Daniel Haddad",
+     "date_of_birth": "1969-10-10",
+     "email": "daniel.haddad@example.com",
+     "phone_number": "555-100-1009",
+     "address_street": "109 Maple St",
+     "address_city": "Riverton",
+     "address_state": "NJ",
+     "address_zip": "08077",
+     "account_status": "Active",
+     "created_at": "2024-10-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 20,
+     "line_ids": [
+      "L-2018"
+     ],
+     "bill_ids": [
+      "B-4027",
+      "B-4028"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1009",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-FAMILY",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1010",
+     "full_name": "Yuki Diallo",
+     "date_of_birth": "1970-11-17",
+     "email": "yuki.diallo@example.com",
+     "phone_number": "555-100-1010",
+     "address_street": "110 Maple St",
+     "address_city": "Fairview",
+     "address_state": "TX",
+     "address_zip": "75069",
+     "account_status": "Active",
+     "created_at": "2024-11-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 0,
+     "line_ids": [
+      "L-2019",
+      "L-2020"
+     ],
+     "bill_ids": [
+      "B-4029",
+      "B-4030",
+      "B-4031"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1010",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": null,
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1011",
+     "full_name": "Omar Smith",
+     "date_of_birth": "1971-12-24",
+     "email": "omar.smith@example.com",
+     "phone_number": "555-100-1011",
+     "address_street": "111 Maple St",
+     "address_city": "Georgetown",
+     "address_state": "CA",
+     "address_zip": "95634",
+     "account_status": "Active",
+     "created_at": "2024-12-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 5,
+     "line_ids": [
+      "L-2021",
+      "L-2022",
+      "L-2023"
+     ],
+     "bill_ids": [
+      "B-4032",
+      "B-4033",
+      "B-4034",
+      "B-4035"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1011",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": null,
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1012",
+     "full_name": "Grace Petrov",
+     "date_of_birth": "1972-01-04",
+     "email": "grace.petrov@example.com",
+     "phone_number": "555-100-1012",
+     "address_street": "112 Maple St",
+     "address_city": "Clinton",
+     "address_state": "OH",
+     "address_zip": "44216",
+     "account_status": "Active",
+     "created_at": "2024-01-01 09:00:00",
+     "last_extension_date": "2025-01-05",
+     "goodwill_credit_used_this_year": 10,
+     "line_ids": [
+      "L-2024"
+     ],
+     "bill_ids": [
+      "B-4036",
+      "B-4037"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1012",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-STANDARD",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1013",
+     "full_name": "Tomas Rossi",
+     "date_of_birth": "1973-02-11",
+     "email": "tomas.rossi@example.com",
+     "phone_number": "555-100-1013",
+     "address_street": "113 Maple St",
+     "address_city": "Madison",
+     "address_state": "WI",
+     "address_zip": "53703",
+     "account_status": "Active",
+     "created_at": "2024-02-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 15,
+     "line_ids": [
+      "L-2025",
+      "L-2026"
+     ],
+     "bill_ids": [
+      "B-4038",
+      "B-4039",
+      "B-4040"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1013",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-PREMIUM",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1014",
+     "full_name": "Fatima Tanaka",
+     "date_of_birth": "1974-03-18",
+     "email": "fatima.tanaka@example.com",
+     "phone_number": "555-100-1014",
+     "address_street": "114 Maple St",
+     "address_city": "Salem",
+     "address_state": "OR",
+     "address_zip": "97301",
+     "account_status": "Active",
+     "created_at": "2024-03-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 20,
+     "line_ids": [
+      "L-2027",
+      "L-2028",
+      "L-2029"
+     ],
+     "bill_ids": [
+      "B-4041",
+      "B-4042",
+      "B-4043",
+      "B-4044"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1014",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-UNLIMITED",
+     "escalated": 0
+    },
+    {
+     "customer_id": "C-1015",
+     "full_name": "Ivan Novak",
+     "date_of_birth": "1975-04-25",
+     "email": "ivan.novak@example.com",
+     "phone_number": "555-100-1015",
+     "address_street": "115 Maple St",
+     "address_city": "Franklin",
+     "address_state": "TN",
+     "address_zip": "37064",
+     "account_status": "Active",
+     "created_at": "2024-04-01 09:00:00",
+     "last_extension_date": null,
+     "goodwill_credit_used_this_year": 0,
+     "line_ids": [
+      "L-2030"
+     ],
+     "bill_ids": [
+      "B-4045",
+      "B-4046"
+     ],
+     "payment_methods": [
+      {
+       "method_type": "Credit Card",
+       "account_number_last_4": "1015",
+       "expiration_date": "12/2027"
+      }
+     ],
+     "plan_id": "P-FAMILY",
+     "escalated": 0
+    }
+   ]
+  },
+  {
+   "name": "lines",
+   "columns": [
+    {
+     "name": "line_id",
+     "type": "text"
+    },
+    {
+     "name": "customer_id",
+     "type": "text"
+    },
+    {
+     "name": "phone_number",
+     "type": "text"
+    },
+    {
+     "name": "status",
+     "type": "text"
+    },
+    {
+     "name": "plan_id",
+     "type": "text"
+    },
+    {
+     "name": "device_id",
+     "type": "text"
+    },
+    {
+     "name": "data_used_gb",
+     "type": "real"
+    },
+    {
+     "name": "data_refueling_gb",
+     "type": "real"
+    },
+    {
+     "name": "roaming_enabled",
+     "type": "int"
+    },
+    {
+     "name": "contract_end_date",
+     "type": "text"
+    },
+    {
+     "name": "last_plan_change_date",
+     "type": "text"
+    },
+    {
+     "name": "last_sim_replacement_date",
+     "type": "text"
+    },
+    {
+     "name": "suspension_start_date",
+     "type": "text"
+    },
+    {
+     "name": "suspension_reason",
+     "type": "text"
+    },
+    {
+     "name": "suspended_for_bill_id",
+     "type": "text"
+    },
+    {
+     "name": "currently_abroad",
+     "type": "int"
+    },
+    {
+     "name": "refueled_flag",
+     "type": "int"
+    },
+    {
+     "name": "plan_changed_flag",
+     "type": "int"
+    },
+    {
+     "name": "gb",
+     "type": "real"
+    }
+   ],
+   "rows": [
+    {
+     "line_id": "L-2000",
+     "customer_id": "C-1000",
+     "phone_number": "555-102-1200",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3000",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-12-31",
+     "last_plan_change_date": "2024-01-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2001",
+     "customer_id": "C-1001",
+     "phone_number": "555-102-1201",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3001",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-02-28",
+     "last_plan_change_date": "2024-02-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2002",
+     "customer_id": "C-1001",
+     "phone_number": "555-102-1202",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3002",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-05-31",
+     "last_plan_change_date": "2024-03-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2003",
+     "customer_id": "C-1002",
+     "phone_number": "555-102-1203",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3003",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2024-11-30",
+     "last_plan_change_date": "2024-04-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2004",
+     "customer_id": "C-1002",
+     "phone_number": "555-102-1204",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3004",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-08-31",
+     "last_plan_change_date": "2024-05-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2005",
+     "customer_id": "C-1002",
+     "phone_number": "555-102-1205",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3005",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-06-28",
+     "last_plan_change_date": "2024-06-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2006",
+     "customer_id": "C-1003",
+     "phone_number": "555-102-1206",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3006",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-07-28",
+     "last_plan_change_date": "2024-07-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2007",
+     "customer_id": "C-1004",
+     "phone_number": "555-102-1207",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3007",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-06-30",
+     "last_plan_change_date": "2024-08-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2008",
+     "customer_id": "C-1004",
+     "phone_number": "555-102-1208",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3008",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-09-28",
+     "last_plan_change_date": "2024-09-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2009",
+     "customer_id": "C-1005",
+     "phone_number": "555-102-1209",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3009",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-10-28",
+     "last_plan_change_date": "2024-10-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2010",
+     "customer_id": "C-1005",
+     "phone_number": "555-102-1210",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3010",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-11-28",
+     "last_plan_change_date": "2024-11-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2011",
+     "customer_id": "C-1005",
+     "phone_number": "555-102-1211",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3011",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-08-31",
+     "last_plan_change_date": "2024-12-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2012",
+     "customer_id": "C-1006",
+     "phone_number": "555-102-1212",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3012",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-01-28",
+     "last_plan_change_date": "2024-01-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2013",
+     "customer_id": "C-1007",
+     "phone_number": "555-102-1213",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3013",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-02-28",
+     "last_plan_change_date": "2024-02-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2014",
+     "customer_id": "C-1007",
+     "phone_number": "555-102-1214",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3014",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2024-11-30",
+     "last_plan_change_date": "2024-03-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2015",
+     "customer_id": "C-1008",
+     "phone_number": "555-102-1215",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3015",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-05-31",
+     "last_plan_change_date": "2024-04-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2016",
+     "customer_id": "C-1008",
+     "phone_number": "555-102-1216",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3016",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-05-28",
+     "last_plan_change_date": "2024-05-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1.5
+    },
+    {
+     "line_id": "L-2017",
+     "customer_id": "C-1008",
+     "phone_number": "555-102-1217",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3017",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-06-28",
+     "last_plan_change_date": "2024-06-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2018",
+     "customer_id": "C-1009",
+     "phone_number": "555-102-1218",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3018",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-06-30",
+     "last_plan_change_date": "2024-07-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2019",
+     "customer_id": "C-1010",
+     "phone_number": "555-102-1219",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3019",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-08-28",
+     "last_plan_change_date": "2024-08-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2020",
+     "customer_id": "C-1010",
+     "phone_number": "555-102-1220",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3020",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-09-28",
+     "last_plan_change_date": "2024-09-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2021",
+     "customer_id": "C-1011",
+     "phone_number": "555-102-1221",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3021",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-10-28",
+     "last_plan_change_date": "2024-10-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1.5
+    },
+    {
+     "line_id": "L-2022",
+     "customer_id": "C-1011",
+     "phone_number": "555-102-1222",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3022",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-11-28",
+     "last_plan_change_date": "2024-11-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2023",
+     "customer_id": "C-1011",
+     "phone_number": "555-102-1223",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3023",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-12-28",
+     "last_plan_change_date": "2024-12-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2024",
+     "customer_id": "C-1012",
+     "phone_number": "555-102-1224",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3024",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-01-28",
+     "last_plan_change_date": "2024-01-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2025",
+     "customer_id": "C-1013",
+     "phone_number": "555-102-1225",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3025",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2024-11-30",
+     "last_plan_change_date": "2024-02-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    },
+    {
+     "line_id": "L-2026",
+     "customer_id": "C-1013",
+     "phone_number": "555-102-1226",
+     "status": "Active",
+     "plan_id": "P-LITE",
+     "device_id": "D-3026",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2028-03-28",
+     "last_plan_change_date": "2024-03-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1.5
+    },
+    {
+     "line_id": "L-2027",
+     "customer_id": "C-1014",
+     "phone_number": "555-102-1227",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3027",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-04-28",
+     "last_plan_change_date": "2024-04-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 2
+    },
+    {
+     "line_id": "L-2028",
+     "customer_id": "C-1014",
+     "phone_number": "555-102-1228",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3028",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-05-31",
+     "last_plan_change_date": "2024-05-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2029",
+     "customer_id": "C-1014",
+     "phone_number": "555-102-1229",
+     "status": "Active",
+     "plan_id": "P-UNLIMITED",
+     "device_id": "D-3029",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2027-06-30",
+     "last_plan_change_date": "2024-06-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": null
+    },
+    {
+     "line_id": "L-2030",
+     "customer_id": "C-1015",
+     "phone_number": "555-102-1230",
+     "status": "Active",
+     "plan_id": "P-BASIC",
+     "device_id": "D-3030",
+     "data_used_gb": 0,
+     "data_refueling_gb": 0,
+     "roaming_enabled": 1,
+     "contract_end_date": "2026-07-28",
+     "last_plan_change_date": "2024-07-10",
+     "last_sim_replacement_date": null,
+     "suspension_start_date": null,
+     "suspension_reason": null,
+     "suspended_for_bill_id": null,
+     "currently_abroad": 0,
+     "refueled_flag": 0,
+     "plan_changed_flag": 0,
+     "gb": 1
+    }
+   ]
+  },
+  {
+   "name": "plans",
+   "columns": [
+    {
+     "name": "plan_id",
+     "type": "text"
+    },
+    {
+     "name": "name",
+     "type": "text"
+    },
+    {
+     "name": "data_limit_gb",
+     "type": "real"
+    },
+    {
+     "name": "monthly_price",
+     "type": "real"
+    },
+    {
+     "name": "refuel_price_per_gb",
+     "type": "real"
+    }
+   ],
+   "rows": [
+    {
+     "plan_id": "P-BASIC",
+     "name": "Basic 5GB",
+     "data_limit_gb": 5,
+     "monthly_price": 35,
+     "refuel_price_per_gb": 6
+    },
+    {
+     "plan_id": "P-STANDARD",
+     "name": "Standard 15GB",
+     "data_limit_gb": 15,
+     "monthly_price": 55,
+     "refuel_price_per_gb": 5
+    },
+    {
+     "plan_id": "P-PREMIUM",
+     "name": "Premium 30GB",
+     "data_limit_gb": 30,
+     "monthly_price": 75,
+     "refuel_price_per_gb": 4
+    },
+    {
+     "plan_id": "P-UNLIMITED",
+     "name": "Unlimited",
+     "data_limit_gb": 100,
+     "monthly_price": 95,
+     "refuel_price_per_gb": 3
+    },
+    {
+     "plan_id": "P-FAMILY",
+     "name": "Family 20GB",
+     "data_limit_gb": 20,
+     "monthly_price": 65,
+     "refuel_price_per_gb": 4.5
+    },
+    {
+     "plan_id": "P-LITE",
+     "name": "Lite 2GB",
+     "data_limit_gb": 2,
+     "monthly_price": 20,
+     "refuel_price_per_gb": 7
+    }
+   ]
+  },
+  {
+   "name": "devices",
+   "columns": [
+    {
+     "name": "device_id",
+     "type": "text"
+    },
+    {
+     "name": "device_type",
+     "type": "text"
+    },
+    {
+     "name": "model",
+     "type": "text"
+    },
+    {
+     "name": "imei",
+     "type": "text"
+    },
+    {
+     "name": "esim_capable",
+     "type": "int"
+    },
+    {
+     "name": "activation_status",
+     "type": "text"
+    },
+    {
+     "name": "activation_date",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "device_id": "D-3000",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000000",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-01-15"
+    },
+    {
+     "device_id": "D-3001",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000001",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-02-15"
+    },
+    {
+     "device_id": "D-3002",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000002",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-03-15"
+    },
+    {
+     "device_id": "D-3003",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000003",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-04-15"
+    },
+    {
+     "device_id": "D-3004",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000004",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-05-15"
+    },
+    {
+     "device_id": "D-3005",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000005",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-06-15"
+    },
+    {
+     "device_id": "D-3006",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000006",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-07-15"
+    },
+    {
+     "device_id": "D-3007",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000007",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-08-15"
+    },
+    {
+     "device_id": "D-3008",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000008",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-09-15"
+    },
+    {
+     "device_id": "D-3009",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000009",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-10-15"
+    },
+    {
+     "device_id": "D-3010",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000010",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-11-15"
+    },
+    {
+     "device_id": "D-3011",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000011",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-12-15"
+    },
+    {
+     "device_id": "D-3012",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000012",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-01-15"
+    },
+    {
+     "device_id": "D-3013",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000013",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-02-15"
+    },
+    {
+     "device_id": "D-3014",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000014",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-03-15"
+    },
+    {
+     "device_id": "D-3015",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000015",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-04-15"
+    },
+    {
+     "device_id": "D-3016",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000016",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-05-15"
+    },
+    {
+     "device_id": "D-3017",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000017",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-06-15"
+    },
+    {
+     "device_id": "D-3018",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000018",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-07-15"
+    },
+    {
+     "device_id": "D-3019",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000019",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-08-15"
+    },
+    {
+     "device_id": "D-3020",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000020",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-09-15"
+    },
+    {
+     "device_id": "D-3021",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000021",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-10-15"
+    },
+    {
+     "device_id": "D-3022",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000022",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-11-15"
+    },
+    {
+     "device_id": "D-3023",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000023",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-12-15"
+    },
+    {
+     "device_id": "D-3024",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000024",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-01-15"
+    },
+    {
+     "device_id": "D-3025",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000025",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-02-15"
+    },
+    {
+     "device_id": "D-3026",
+     "device_type": "phone",
+     "model": "Corvid 9",
+     "imei": "99000000026",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-03-15"
+    },
+    {
+     "device_id": "D-3027",
+     "device_type": "phone",
+     "model": "Halcyon S",
+     "imei": "99000000027",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-04-15"
+    },
+    {
+     "device_id": "D-3028",
+     "device_type": "phone",
+     "model": "Bramble Mini",
+     "imei": "99000000028",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-05-15"
+    },
+    {
+     "device_id": "D-3029",
+     "device_type": "tablet",
+     "model": "Solari Tab 8",
+     "imei": "99000000029",
+     "esim_capable": 1,
+     "activation_status": "activated",
+     "activation_date": "2024-06-15"
+    },
+    {
+     "device_id": "D-3030",
+     "device_type": "phone",
+     "model": "Solari X12",
+     "imei": "99000000030",
+     "esim_capable": 0,
+     "activation_status": "activated",
+     "activation_date": "2024-07-15"
+    }
+   ]
+  },
+  {
+   "name": "device_settings",
+   "columns": [
+    {
+     "name": "device_id",
+     "type": "text"
+    },
+    {
+     "name": "airplane_mode",
+     "type": "int"
+    },
+    {
+     "name": "sim_status",
+     "type": "text"
+    },
+    {
+     "name": "mobile_data_enabled",
+     "type": "int"
+    },
+    {
+     "name": "data_saver_enabled",
+     "type": "int"
+    },
+    {
+     "name": "network_mode_preference",
+     "type": "text"
+    },
+    {
+     "name": "apn_valid",
+     "type": "int"
+    },
+    {
+     "name": "mmsc_url_set",
+     "type": "int"
+    },
+    {
+     "name": "apn_reset_pending",
+     "type": "int"
+    },
+    {
+     "name": "vpn_connected",
+     "type": "int"
+    },
+    {
+     "name": "wifi_calling_enabled",
+     "type": "int"
+    },
+    {
+     "name": "messaging_storage_permission",
+     "type": "int"
+    },
+    {
+     "name": "messaging_sms_permission",
+     "type": "int"
+    },
+    {
+     "name": "messaging_permission_ok",
+     "type": "int"
+    },
+    {
+     "name": "roaming_enabled_device",
+     "type": "int"
+    },
+    {
+     "name": "battery_pct",
+     "type": "int"
+    },
+    {
+     "name": "status_bar_checked",
+     "type": "int"
+    },
+    {
+     "name": "network_checked",
+     "type": "int"
+    },
+    {
+     "name": "sim_checked",
+     "type": "int"
+    },
+    {
+     "name": "apn_checked",
+     "type": "int"
+    },
+    {
+     "name": "wifi_enabled",
+     "type": "INTEGER"
+    },
+    {
+     "name": "pending_apn_valid",
+     "type": "integer"
+    },
+    {
+     "name": "pending_mmsc_set",
+     "type": "integer"
+    },
+    {
+     "name": "service_restart_pending",
+     "type": "INTEGER"
+    }
+   ],
+   "rows": [
+    {
+     "device_id": "D-3000",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 40,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3001",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 47,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3002",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 54,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3003",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 61,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3004",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 68,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3005",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 75,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3006",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 82,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3007",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 89,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3008",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 96,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3009",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 43,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3010",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 50,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3011",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 57,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3012",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 64,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3013",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 71,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3014",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 78,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3015",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 85,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3016",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 92,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3017",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 99,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3018",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 46,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3019",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 53,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3020",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 60,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3021",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 67,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3022",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 74,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3023",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 81,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3024",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 88,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3025",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 95,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3026",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 42,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3027",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 49,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3028",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 56,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3029",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 63,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    },
+    {
+     "device_id": "D-3030",
+     "airplane_mode": 0,
+     "sim_status": "active",
+     "mobile_data_enabled": 1,
+     "data_saver_enabled": 0,
+     "network_mode_preference": "4g_5g_preferred",
+     "apn_valid": 1,
+     "mmsc_url_set": 1,
+     "apn_reset_pending": 0,
+     "vpn_connected": 0,
+     "wifi_calling_enabled": 0,
+     "messaging_storage_permission": 1,
+     "messaging_sms_permission": 1,
+     "messaging_permission_ok": 1,
+     "roaming_enabled_device": 1,
+     "battery_pct": 70,
+     "status_bar_checked": 0,
+     "network_checked": 0,
+     "sim_checked": 0,
+     "apn_checked": 0,
+     "wifi_enabled": 1,
+     "pending_apn_valid": null,
+     "pending_mmsc_set": null,
+     "service_restart_pending": 0
+    }
+   ]
+  },
+  {
+   "name": "bills",
+   "columns": [
+    {
+     "name": "bill_id",
+     "type": "text"
+    },
+    {
+     "name": "customer_id",
+     "type": "text"
+    },
+    {
+     "name": "period_start",
+     "type": "text"
+    },
+    {
+     "name": "period_end",
+     "type": "text"
+    },
+    {
+     "name": "issue_date",
+     "type": "text"
+    },
+    {
+     "name": "total_due",
+     "type": "real"
+    },
+    {
+     "name": "due_date",
+     "type": "text"
+    },
+    {
+     "name": "line_items",
+     "type": "json"
+    },
+    {
+     "name": "status",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "bill_id": "B-4000",
+     "customer_id": "C-1000",
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-28",
+     "issue_date": "2025-01-01",
+     "total_due": 30,
+     "due_date": "2025-01-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2000",
+       "amount": 30,
+       "date": "2025-01-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4001",
+     "customer_id": "C-1000",
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "issue_date": "2025-02-01",
+     "total_due": 37,
+     "due_date": "2025-02-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2000",
+       "amount": 37,
+       "date": "2025-02-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4002",
+     "customer_id": "C-1001",
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-28",
+     "issue_date": "2025-03-01",
+     "total_due": 44,
+     "due_date": "2025-03-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2001",
+       "amount": 44,
+       "date": "2025-03-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4003",
+     "customer_id": "C-1001",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-28",
+     "issue_date": "2025-04-01",
+     "total_due": 51,
+     "due_date": "2025-04-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2002",
+       "amount": 51,
+       "date": "2025-04-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4004",
+     "customer_id": "C-1001",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-28",
+     "issue_date": "2025-05-01",
+     "total_due": 58,
+     "due_date": "2025-05-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2001",
+       "amount": 58,
+       "date": "2025-05-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4005",
+     "customer_id": "C-1002",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-28",
+     "issue_date": "2025-06-01",
+     "total_due": 65,
+     "due_date": "2025-06-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2003",
+       "amount": 65,
+       "date": "2025-06-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4006",
+     "customer_id": "C-1002",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-28",
+     "issue_date": "2025-07-01",
+     "total_due": 72,
+     "due_date": "2025-07-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2004",
+       "amount": 72,
+       "date": "2025-07-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4007",
+     "customer_id": "C-1002",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-28",
+     "issue_date": "2025-08-01",
+     "total_due": 79,
+     "due_date": "2025-08-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2005",
+       "amount": 79,
+       "date": "2025-08-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4008",
+     "customer_id": "C-1002",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-28",
+     "issue_date": "2025-09-01",
+     "total_due": 86,
+     "due_date": "2025-09-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2003",
+       "amount": 86,
+       "date": "2025-09-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4009",
+     "customer_id": "C-1003",
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-28",
+     "issue_date": "2025-10-01",
+     "total_due": 93,
+     "due_date": "2025-10-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2006",
+       "amount": 93,
+       "date": "2025-10-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4010",
+     "customer_id": "C-1003",
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-28",
+     "issue_date": "2025-11-01",
+     "total_due": 100,
+     "due_date": "2025-11-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2006",
+       "amount": 100,
+       "date": "2025-11-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4011",
+     "customer_id": "C-1004",
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-28",
+     "issue_date": "2025-12-01",
+     "total_due": 107,
+     "due_date": "2025-12-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2007",
+       "amount": 107,
+       "date": "2025-12-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4012",
+     "customer_id": "C-1004",
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-28",
+     "issue_date": "2025-01-01",
+     "total_due": 114,
+     "due_date": "2025-01-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2008",
+       "amount": 114,
+       "date": "2025-01-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4013",
+     "customer_id": "C-1004",
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "issue_date": "2025-02-01",
+     "total_due": 31,
+     "due_date": "2025-02-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2007",
+       "amount": 31,
+       "date": "2025-02-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4014",
+     "customer_id": "C-1005",
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-28",
+     "issue_date": "2025-03-01",
+     "total_due": 38,
+     "due_date": "2025-03-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2009",
+       "amount": 38,
+       "date": "2025-03-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4015",
+     "customer_id": "C-1005",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-28",
+     "issue_date": "2025-04-01",
+     "total_due": 45,
+     "due_date": "2025-04-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2010",
+       "amount": 45,
+       "date": "2025-04-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4016",
+     "customer_id": "C-1005",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-28",
+     "issue_date": "2025-05-01",
+     "total_due": 52,
+     "due_date": "2025-05-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2011",
+       "amount": 52,
+       "date": "2025-05-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4017",
+     "customer_id": "C-1005",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-28",
+     "issue_date": "2025-06-01",
+     "total_due": 59,
+     "due_date": "2025-06-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2009",
+       "amount": 59,
+       "date": "2025-06-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4018",
+     "customer_id": "C-1006",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-28",
+     "issue_date": "2025-07-01",
+     "total_due": 66,
+     "due_date": "2025-07-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2012",
+       "amount": 66,
+       "date": "2025-07-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4019",
+     "customer_id": "C-1006",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-28",
+     "issue_date": "2025-08-01",
+     "total_due": 73,
+     "due_date": "2025-08-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2012",
+       "amount": 73,
+       "date": "2025-08-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4020",
+     "customer_id": "C-1007",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-28",
+     "issue_date": "2025-09-01",
+     "total_due": 80,
+     "due_date": "2025-09-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2013",
+       "amount": 80,
+       "date": "2025-09-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4021",
+     "customer_id": "C-1007",
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-28",
+     "issue_date": "2025-10-01",
+     "total_due": 87,
+     "due_date": "2025-10-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2014",
+       "amount": 87,
+       "date": "2025-10-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4022",
+     "customer_id": "C-1007",
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-28",
+     "issue_date": "2025-11-01",
+     "total_due": 94,
+     "due_date": "2025-11-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2013",
+       "amount": 94,
+       "date": "2025-11-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4023",
+     "customer_id": "C-1008",
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-28",
+     "issue_date": "2025-12-01",
+     "total_due": 101,
+     "due_date": "2025-12-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2015",
+       "amount": 101,
+       "date": "2025-12-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4024",
+     "customer_id": "C-1008",
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-28",
+     "issue_date": "2025-01-01",
+     "total_due": 108,
+     "due_date": "2025-01-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2016",
+       "amount": 108,
+       "date": "2025-01-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4025",
+     "customer_id": "C-1008",
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "issue_date": "2025-02-01",
+     "total_due": 115,
+     "due_date": "2025-02-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2017",
+       "amount": 115,
+       "date": "2025-02-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4026",
+     "customer_id": "C-1008",
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-28",
+     "issue_date": "2025-03-01",
+     "total_due": 32,
+     "due_date": "2025-03-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2015",
+       "amount": 32,
+       "date": "2025-03-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4027",
+     "customer_id": "C-1009",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-28",
+     "issue_date": "2025-04-01",
+     "total_due": 39,
+     "due_date": "2025-04-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2018",
+       "amount": 39,
+       "date": "2025-04-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4028",
+     "customer_id": "C-1009",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-28",
+     "issue_date": "2025-05-01",
+     "total_due": 46,
+     "due_date": "2025-05-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2018",
+       "amount": 46,
+       "date": "2025-05-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4029",
+     "customer_id": "C-1010",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-28",
+     "issue_date": "2025-06-01",
+     "total_due": 53,
+     "due_date": "2025-06-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2019",
+       "amount": 53,
+       "date": "2025-06-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4030",
+     "customer_id": "C-1010",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-28",
+     "issue_date": "2025-07-01",
+     "total_due": 60,
+     "due_date": "2025-07-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2020",
+       "amount": 60,
+       "date": "2025-07-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4031",
+     "customer_id": "C-1010",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-28",
+     "issue_date": "2025-08-01",
+     "total_due": 67,
+     "due_date": "2025-08-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2019",
+       "amount": 67,
+       "date": "2025-08-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4032",
+     "customer_id": "C-1011",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-28",
+     "issue_date": "2025-09-01",
+     "total_due": 74,
+     "due_date": "2025-09-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2021",
+       "amount": 74,
+       "date": "2025-09-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4033",
+     "customer_id": "C-1011",
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-28",
+     "issue_date": "2025-10-01",
+     "total_due": 81,
+     "due_date": "2025-10-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2022",
+       "amount": 81,
+       "date": "2025-10-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4034",
+     "customer_id": "C-1011",
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-28",
+     "issue_date": "2025-11-01",
+     "total_due": 88,
+     "due_date": "2025-11-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2023",
+       "amount": 88,
+       "date": "2025-11-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4035",
+     "customer_id": "C-1011",
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-28",
+     "issue_date": "2025-12-01",
+     "total_due": 95,
+     "due_date": "2025-12-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2021",
+       "amount": 95,
+       "date": "2025-12-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4036",
+     "customer_id": "C-1012",
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-28",
+     "issue_date": "2025-01-01",
+     "total_due": 102,
+     "due_date": "2025-01-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2024",
+       "amount": 102,
+       "date": "2025-01-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4037",
+     "customer_id": "C-1012",
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "issue_date": "2025-02-01",
+     "total_due": 109,
+     "due_date": "2025-02-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2024",
+       "amount": 109,
+       "date": "2025-02-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4038",
+     "customer_id": "C-1013",
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-28",
+     "issue_date": "2025-03-01",
+     "total_due": 116,
+     "due_date": "2025-03-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2025",
+       "amount": 116,
+       "date": "2025-03-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4039",
+     "customer_id": "C-1013",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-28",
+     "issue_date": "2025-04-01",
+     "total_due": 33,
+     "due_date": "2025-04-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2026",
+       "amount": 33,
+       "date": "2025-04-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4040",
+     "customer_id": "C-1013",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-28",
+     "issue_date": "2025-05-01",
+     "total_due": 40,
+     "due_date": "2025-05-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2025",
+       "amount": 40,
+       "date": "2025-05-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4041",
+     "customer_id": "C-1014",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-28",
+     "issue_date": "2025-06-01",
+     "total_due": 47,
+     "due_date": "2025-06-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2027",
+       "amount": 47,
+       "date": "2025-06-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4042",
+     "customer_id": "C-1014",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-28",
+     "issue_date": "2025-07-01",
+     "total_due": 54,
+     "due_date": "2025-07-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2028",
+       "amount": 54,
+       "date": "2025-07-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4043",
+     "customer_id": "C-1014",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-28",
+     "issue_date": "2025-08-01",
+     "total_due": 61,
+     "due_date": "2025-08-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2029",
+       "amount": 61,
+       "date": "2025-08-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4044",
+     "customer_id": "C-1014",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-28",
+     "issue_date": "2025-09-01",
+     "total_due": 68,
+     "due_date": "2025-09-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2027",
+       "amount": 68,
+       "date": "2025-09-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4045",
+     "customer_id": "C-1015",
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-28",
+     "issue_date": "2025-10-01",
+     "total_due": 75,
+     "due_date": "2025-10-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2030",
+       "amount": 75,
+       "date": "2025-10-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    },
+    {
+     "bill_id": "B-4046",
+     "customer_id": "C-1015",
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-28",
+     "issue_date": "2025-11-01",
+     "total_due": 82,
+     "due_date": "2025-11-15",
+     "line_items": [
+      {
+       "description": "Plan charge for L-2030",
+       "amount": 82,
+       "date": "2025-11-01",
+       "item_type": "Plan Charge"
+      }
+     ],
+     "status": "Paid"
+    }
+   ]
+  },
+  {
+   "name": "diagnostics",
+   "columns": [
+    {
+     "name": "diagnostic_id",
+     "type": "text"
+    },
+    {
+     "name": "line_id",
+     "type": "text"
+    },
+    {
+     "name": "speed_test_done",
+     "type": "int"
+    },
+    {
+     "name": "latest_speed_category",
+     "type": "text"
+    },
+    {
+     "name": "latest_speed_mbps",
+     "type": "real"
+    },
+    {
+     "name": "mms_test_done",
+     "type": "int"
+    },
+    {
+     "name": "latest_mms_result",
+     "type": "text"
+    }
+   ],
+   "rows": []
+  }
+ ],
+ "tools": [
+  {
+   "name": "get_customer_by_phone",
+   "desc": "Look up a customer by their contact phone number. Returns their customer id and profile, plus account status, contact email, and city on file.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "phone_number": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "phone_number"
+    ]
+   },
+   "code": "def run(conn, phone_number):\n    row = conn.execute('SELECT * FROM customers WHERE phone_number = ?',\n                       (phone_number,)).fetchone()\n    if row is None:\n        return {'error': 'Customer with phone number ' + str(phone_number) + ' not found'}\n    d = dict(row)\n    for field in ('line_ids', 'bill_ids', 'payment_methods'):\n        if isinstance(d.get(field), str):\n            d[field] = json.loads(d[field])\n    return d\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_bills_for_customer",
+   "desc": "List a customer's bills. Returns each bill's id and status (issued, overdue, paid, disputed, draft, or awaiting payment).",
+   "params": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   },
+   "code": "def run(conn, customer_id):\n    rows = conn.execute('SELECT * FROM bills WHERE customer_id = ?', (customer_id,)).fetchall()\n    return {'bills': [dict(r) for r in rows]}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "send_payment_request",
+   "desc": "Send the customer a request to pay a specific bill.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "bill_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill_id"
+    ]
+   },
+   "code": "def run(conn, bill_id):\n    row = conn.execute('SELECT status FROM bills WHERE bill_id = ?', (bill_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such bill'}\n    conn.execute(\"UPDATE bills SET status = 'Awaiting Payment' WHERE bill_id = ?\", (bill_id,))\n    return {'message': 'Payment request sent to the customer for bill ' + str(bill_id)}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "make_payment",
+   "desc": "Ask the subscriber to pay a bill they have been asked to pay.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "bill_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill_id"
+    ]
+   },
+   "code": "def run(conn, bill_id):\n    row = conn.execute('SELECT status, total_due FROM bills WHERE bill_id = ?',\n                       (bill_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such bill'}\n    if row['status'] != 'Awaiting Payment':\n        return {'error': 'there is no pending payment request for this bill'}\n    conn.execute(\"UPDATE bills SET status = 'Paid' WHERE bill_id = ?\", (bill_id,))\n    return {'message': 'Payment of ' + str(row['total_due']) + ' USD has been made for '\n            'bill ' + str(bill_id) + '.', 'status': 'Paid'}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "resume_line",
+   "desc": "Lift a suspension and restore service on a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT status, suspension_reason, suspended_for_bill_id '\n                       'FROM lines WHERE line_id = ?', (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    if row['status'] != 'Suspended':\n        return {'error': 'line is not suspended'}\n    bill_id = row['suspended_for_bill_id']\n    if bill_id:\n        bill = conn.execute('SELECT status FROM bills WHERE bill_id = ?', (bill_id,)).fetchone()\n        if bill is None or bill['status'] != 'Paid':\n            return {'error': 'the bill this line was suspended for has not been paid'}\n    conn.execute(\"UPDATE lines SET status = 'Active', suspension_reason = NULL, \"\n                 'suspended_for_bill_id = NULL, suspension_start_date = NULL '\n                 'WHERE line_id = ?', (line_id,))\n    conn.execute('UPDATE device_settings SET service_restart_pending=1 WHERE device_id=(SELECT device_id FROM lines WHERE line_id=?)', (line_id,))\n    return {'message': 'Line resumed successfully; reboot the handset to reconnect', 'line_id': line_id, 'status': 'Active'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "get_customer_by_id",
+   "desc": "Look up a customer by their internal customer id. Returns their profile, account status, payment extension history, and how much goodwill credit they have used this year.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   },
+   "code": "def run(conn, customer_id):\n    row = conn.execute('SELECT * FROM customers WHERE customer_id = ?',\n                       (customer_id,)).fetchone()\n    if row is None:\n        return {'error': 'Customer with ID ' + str(customer_id) + ' not found'}\n    d = dict(row)\n    for field in ('line_ids', 'bill_ids', 'payment_methods'):\n        if isinstance(d.get(field), str):\n            d[field] = json.loads(d[field])\n    return d\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_data_usage",
+   "desc": "Get current-cycle data usage for a line. Returns data used so far, any extra refueled data, and the plan's data limit.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT data_used_gb, data_refueling_gb, plan_id FROM lines '\n                       'WHERE line_id = ?', (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    plan = conn.execute('SELECT data_limit_gb FROM plans WHERE plan_id = ?',\n                        (row['plan_id'],)).fetchone()\n    limit = plan['data_limit_gb'] if plan else None\n    return {'line_id': line_id, 'data_used_gb': row['data_used_gb'],\n            'data_refueling_gb': row['data_refueling_gb'], 'data_limit_gb': limit}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "enable_roaming",
+   "desc": "Enable data roaming on a line, at no cost.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    row = conn.execute('SELECT roaming_enabled FROM lines WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    conn.execute('UPDATE lines SET roaming_enabled = 1 WHERE line_id = ?', (line_id,))\n    return {'line_id': line_id, 'roaming_enabled': True}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "refuel_data",
+   "desc": "Add extra data to a line for the rest of the cycle (capped at 2GB per request).",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     },
+     "gb": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "line_id",
+     "gb"
+    ]
+   },
+   "code": "def run(conn, line_id, gb):\n    row = conn.execute('SELECT data_refueling_gb FROM lines WHERE line_id = ?',\n                       (line_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such line'}\n    try:\n        amount = float(gb)\n    except (TypeError, ValueError):\n        return {'error': 'gb must be a number'}\n    if amount <= 0 or amount > 2:\n        return {'error': 'a single refuel request is capped at 2GB'}\n    new_total = float(row['data_refueling_gb'] or 0) + amount\n    conn.execute('UPDATE lines SET data_refueling_gb = ?, refueled_flag = 1 '\n                 'WHERE line_id = ?', (new_total, line_id))\n    return {'line_id': line_id, 'added_gb': amount, 'new_data_refueling_gb': new_total}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "transfer_to_human_agents",
+   "desc": "Escalate this conversation to a human agent.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   },
+   "code": "def run(conn, customer_id, summary=''):\n    row = conn.execute('SELECT customer_id FROM customers WHERE customer_id = ?',\n                       (customer_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such customer'}\n    conn.execute('UPDATE customers SET escalated = 1 WHERE customer_id = ?', (customer_id,))\n    return {'message': 'Transfer successful'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "check_status_bar",
+   "desc": "Ask the subscriber to look at their phone's status bar. Returns the airplane mode state, signal strength, network type, mobile data status, data saver status, VPN status, and battery level shown on screen.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT * FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    line = conn.execute('SELECT status FROM lines WHERE device_id=?', (device_id,)).fetchone()\n    disconnected = (row['airplane_mode'] or row['sim_status'] != 'active' or not row['apn_valid'] or row['service_restart_pending'] or line is None or line['status'] != 'Active')\n    if disconnected:\n        signal = 'No Signal'\n    elif row['network_mode_preference'] == '2g':\n        signal = 'Poor'\n    elif row['network_mode_preference'] == '3g_only':\n        signal = 'Fair'\n    else:\n        signal = 'Excellent'\n    conn.execute('UPDATE device_settings SET status_bar_checked = 1 '\n                 'WHERE device_id = ?', (device_id,))\n    icons = []\n    if row['airplane_mode']:\n        icons.append('\\u2708\\ufe0f Airplane Mode')\n    elif disconnected:\n        icons.append('No Signal')\n    else:\n        icons.append('\\U0001F4F6 ' + signal + ' ('\n                     + row['network_mode_preference'].upper() + ')')\n    icons.append('\\U0001F4F1 Data Enabled' if row['mobile_data_enabled']\n                 else '\\U0001F4F5 Data Disabled')\n    if row['data_saver_enabled']:\n        icons.append('\\U0001F53D Data Saver')\n    if row['vpn_connected']:\n        icons.append('\\U0001F512 VPN Connected')\n    icons.append('\\U0001F50B ' + str(row['battery_pct']) + '%')\n    bar = ' | '.join(icons)\n    return {'message': 'Here is what my status bar shows.',\n            'status_bar': 'Status Bar: ' + bar, 'signal_strength': signal.lower().replace('no signal', 'none'), 'cellular_connected': not disconnected,\n            'airplane_mode': row['airplane_mode'],\n            'mobile_data_enabled': row['mobile_data_enabled'],\n            'data_saver_enabled': row['data_saver_enabled'],\n            'network_mode_preference': row['network_mode_preference'],\n            'vpn_connected': row['vpn_connected'],\n            'battery_pct': row['battery_pct']}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_network_status",
+   "desc": "Ask the subscriber to check their phone's network status. Returns whether airplane mode is on, signal strength, network type, whether mobile data is enabled, and whether data roaming is enabled.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT * FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    line = conn.execute('SELECT status FROM lines WHERE device_id=?', (device_id,)).fetchone()\n    disconnected = (row['airplane_mode'] or row['sim_status'] != 'active' or not row['apn_valid'] or row['service_restart_pending'] or line is None or line['status'] != 'Active')\n    if disconnected:\n        signal = 'none'\n    elif row['network_mode_preference'] == '2g':\n        signal = 'poor'\n    elif row['network_mode_preference'] == '3g_only':\n        signal = 'fair'\n    else:\n        signal = 'excellent'\n    conn.execute('UPDATE device_settings SET network_checked = 1 '\n                 'WHERE device_id = ?', (device_id,))\n    message = ('Airplane Mode is ' + ('ON' if row['airplane_mode'] else 'OFF')\n               + '. Signal is ' + signal + ' on '\n               + row['network_mode_preference'] + '. Mobile Data is '\n               + ('ON' if row['mobile_data_enabled'] else 'OFF')\n               + '. Data Roaming is '\n               + ('ON' if row['roaming_enabled_device'] else 'OFF') + '.')\n    return {'message': message, 'airplane_mode': row['airplane_mode'],\n            'signal_strength': signal, 'cellular_connected': not disconnected, 'sim_status': row['sim_status'],\n            'network_mode_preference': row['network_mode_preference'],\n            'mobile_data_enabled': row['mobile_data_enabled'],\n            'roaming_enabled_device': row['roaming_enabled_device']}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_sim_status",
+   "desc": "Ask the subscriber to check their SIM card status. Returns whether a SIM is detected and its state (active, missing, or locked with a PIN).",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT sim_status FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    conn.execute('UPDATE device_settings SET sim_checked = 1 '\n                 'WHERE device_id = ?', (device_id,))\n    status = row['sim_status']\n    if status == 'active':\n        message = 'My SIM card is active and working.'\n    elif status == 'missing':\n        message = 'No SIM card detected in the phone.'\n    elif status == 'locked_pin':\n        message = 'My SIM card is locked with a PIN code.'\n    else:\n        message = 'My SIM card status is ' + str(status) + '.'\n    return {'message': message, 'sim_status': status}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_apn_settings",
+   "desc": "Ask the subscriber to check their phone's APN settings. Returns whether the APN is valid and whether the MMSC URL needed for picture messaging is set.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT apn_valid, mmsc_url_set FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    conn.execute('UPDATE device_settings SET apn_checked = 1 '\n                 'WHERE device_id = ?', (device_id,))\n    apn_ok = bool(row['apn_valid'])\n    mmsc_ok = bool(row['mmsc_url_set'])\n    if apn_ok and mmsc_ok:\n        message = 'APN settings look correct and the MMSC URL is set.'\n    elif not apn_ok:\n        message = 'My APN settings look incorrect.'\n    else:\n        message = 'My APN settings are fine but the MMSC URL is not set.'\n    return {'message': message, 'apn_valid': row['apn_valid'],\n            'mmsc_url_set': row['mmsc_url_set']}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "toggle_airplane_mode",
+   "desc": "Ask the subscriber to toggle airplane mode on their handset. The person will not notice any effect unless they have run check_status_bar first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT airplane_mode, status_bar_checked, network_checked FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if not (row['status_bar_checked'] or row['network_checked']):\n        return {'error': \"Nothing happened. Maybe I should check my status bar or network status first?\"}\n    new_val = 0 if row['airplane_mode'] else 1\n    conn.execute('UPDATE device_settings SET airplane_mode = ? WHERE device_id = ?',\n                 (new_val, device_id))\n    s = dict(conn.execute('SELECT * FROM device_settings WHERE device_id = ?',\n                          (device_id,)).fetchone())\n    bar = ('Airplane Mode: ' + ('ON' if s[\"airplane_mode\"] else 'OFF')\n           + ' | SIM: ' + s['sim_status']\n           + ' | Mobile Data: ' + ('ON' if s['mobile_data_enabled'] else 'OFF')\n           + ' | Data Saver: ' + ('ON' if s['data_saver_enabled'] else 'OFF')\n           + ' | Network Mode: ' + s['network_mode_preference']\n           + ' | Battery: ' + str(s['battery_pct']) + '%')\n    return {'message': 'Airplane Mode is now ' + ('ON' if new_val else 'OFF') + '.',\n            'status_bar': bar, 'airplane_mode': new_val,\n            'sim_status': s['sim_status'], 'mobile_data_enabled': s['mobile_data_enabled']}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "reset_apn_settings",
+   "desc": "Ask the subscriber to reset their APN settings (applies on next reboot). The person will not notice any effect unless they have run check_apn_settings first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT apn_checked FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if not row['apn_checked']:\n        return {'error': \"Nothing happened. Maybe I should check my APN settings first?\"}\n    conn.execute('UPDATE device_settings SET apn_reset_pending = 1, pending_apn_valid = 1, pending_mmsc_set = 1 WHERE device_id = ?',\n                 (device_id,))\n    return {'message': 'APN settings will reset at reboot.', 'apn_reset_pending': 1}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "reboot_device",
+   "desc": "Ask the subscriber to reboot their handset, applying any pending settings.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row=conn.execute(\"SELECT * FROM device_settings WHERE device_id=?\",(device_id,)).fetchone()\n    if row is None:\n        return {\"error\":\"no such device\"}\n    conn.execute(\"UPDATE device_settings SET service_restart_pending=0 WHERE device_id=?\", (device_id,))\n    if row[\"apn_reset_pending\"]:\n        apn=1 if row[\"pending_apn_valid\"] is None else row[\"pending_apn_valid\"]\n        mmsc=1 if row[\"pending_mmsc_set\"] is None else row[\"pending_mmsc_set\"]\n        conn.execute(\"UPDATE device_settings SET apn_valid=?,mmsc_url_set=?,apn_reset_pending=0,pending_apn_valid=NULL,pending_mmsc_set=NULL WHERE device_id=?\",(apn,mmsc,device_id))\n        return {\"message\":\"Pending APN settings applied. Network services restarted.\",\"apn_valid\":apn,\"mmsc_url_set\":mmsc}\n    return {\"message\":\"Network services restarted.\"}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "reseat_sim_card",
+   "desc": "Ask the subscriber to remove and reseat their SIM card. The person will not notice any effect unless they have run check_sim_status first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT sim_status, sim_checked FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if not row['sim_checked']:\n        return {'error': \"Nothing happened. Maybe I should check my SIM status first?\"}\n    if row['sim_status'] == 'locked_pin':\n        return {'error': 'The SIM card is locked with a PIN code. This cannot be fixed '\n                'by reseating it and needs a human agent.'}\n    conn.execute(\"UPDATE device_settings SET sim_status = 'active' WHERE device_id = ?\",\n                 (device_id,))\n    return {'message': 'SIM card re-seated successfully.', 'sim_status': 'active'}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "toggle_data_saver_mode",
+   "desc": "Ask the subscriber to toggle Data Saver mode on their handset. Both restriction-check and status-bar diagnosis routes are supported; the toggle itself has no hidden diagnostic prerequisite.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT data_saver_enabled FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    new_val = 0 if row['data_saver_enabled'] else 1\n    conn.execute('UPDATE device_settings SET data_saver_enabled = ? WHERE device_id = ?',\n                 (new_val, device_id))\n    return {'message': 'Data Saver Mode is now ' + ('ON' if new_val else 'OFF') + '.',\n            'data_saver_enabled': new_val}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "set_network_mode_preference",
+   "desc": "Ask the subscriber to set the network mode preference on their handset. The person will not notice any effect unless they have run check_network_status first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id, mode='4g_5g_preferred'):\n    row=conn.execute(\"SELECT network_checked FROM device_settings WHERE device_id=?\",(device_id,)).fetchone()\n    if row is None:\n        return {\"error\":\"no such device\"}\n    if not row[\"network_checked\"]:\n        return {\"error\":\"Check network status before changing network mode.\"}\n    aliases={\"2g\":\"2g\",\"2g only\":\"2g\",\"3g\":\"3g_only\",\"3g_only\":\"3g_only\",\"3g only\":\"3g_only\",\n             \"4g_5g_preferred\":\"4g_5g_preferred\",\"4g/5g preferred\":\"4g_5g_preferred\",\n             \"lte\":\"4g_5g_preferred\",\"4g\":\"4g_5g_preferred\",\"5g\":\"4g_5g_preferred\",\n             \"4g/5g\":\"4g_5g_preferred\",\"4g_only\":\"4g_only\"}\n    canonical=aliases.get(str(mode).strip().lower())\n    if canonical is None:\n        return {\"error\":\"Supported modes: 2g, 3g_only, 4g_only, 4g_5g_preferred (LTE/4G/5G aliases accepted).\"}\n    conn.execute(\"UPDATE device_settings SET network_mode_preference=? WHERE device_id=?\",(canonical,device_id))\n    return {\"message\":\"Preferred Network Mode set to: \"+canonical,\"network_mode_preference\":canonical}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "disconnect_vpn",
+   "desc": "Ask the subscriber to disconnect any active VPN on their handset. The person will not notice any effect unless they have run check_network_status first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT network_checked FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if not row['network_checked']:\n        return {'error': \"Nothing happened. Maybe I should check my VPN or network status first?\"}\n    conn.execute('UPDATE device_settings SET vpn_connected = 0 WHERE device_id = ?',\n                 (device_id,))\n    return {'message': 'VPN disconnected successfully.', 'vpn_connected': 0}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "toggle_wifi_calling",
+   "desc": "Ask the subscriber to toggle Wi-Fi Calling.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT wifi_calling_enabled FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    new_val = 0 if row['wifi_calling_enabled'] else 1\n    conn.execute('UPDATE device_settings SET wifi_calling_enabled = ? WHERE device_id = ?',\n                 (new_val, device_id))\n    return {'message': 'Wi-Fi Calling is now ' + ('ON' if new_val else 'OFF') + '.',\n            'wifi_calling_enabled': new_val}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "grant_app_permission",
+   "desc": "Ask the subscriber to grant the messaging app the permissions it needs.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     },
+     "app_name": {
+      "type": "string"
+     },
+     "permission": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id, app_name='messaging', permission='storage'):\n    row = conn.execute(\"SELECT * FROM device_settings WHERE device_id=?\", (device_id,)).fetchone()\n    if row is None:\n        return {\"error\": \"no such device\"}\n    if str(app_name).strip().lower() not in (\"messaging\", \"messages\", \"sms\"):\n        return {\"error\": \"permission changes are supported for the Messaging app only\"}\n    name = str(permission).strip().lower()\n    if name not in (\"sms\", \"storage\"):\n        return {\"error\": \"supported Messaging permissions are sms and storage\"}\n    column = \"messaging_\" + name + \"_permission\"\n    conn.execute('UPDATE device_settings SET \"'+column+'\"=1 WHERE device_id=?', (device_id,))\n    conn.execute(\"UPDATE device_settings SET messaging_permission_ok=(messaging_sms_permission AND messaging_storage_permission) WHERE device_id=?\", (device_id,))\n    current = conn.execute(\"SELECT * FROM device_settings WHERE device_id=?\", (device_id,)).fetchone()\n    return {\"message\": \"Permission granted to Messaging: \"+name+\".\",\n            \"permissions\": {\"sms\": current[\"messaging_sms_permission\"], \"storage\": current[\"messaging_storage_permission\"]},\n            \"messaging_permission_ok\": current[\"messaging_permission_ok\"]}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "toggle_roaming",
+   "desc": "Ask the subscriber to toggle data roaming on their handset. The person will not notice any effect unless they have run check_network_status first.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT roaming_enabled_device, network_checked FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if not row['network_checked']:\n        return {'error': \"Nothing happened. Maybe I should check my network status first?\"}\n    new_val = 0 if row['roaming_enabled_device'] else 1\n    conn.execute('UPDATE device_settings SET roaming_enabled_device = ? WHERE device_id = ?',\n                 (new_val, device_id))\n    return {'message': 'Data Roaming is now ' + ('ON' if new_val else 'OFF') + '.',\n            'roaming_enabled_device': new_val}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "run_speed_test",
+   "desc": "Ask the subscriber to run a speed test on their line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, line_id):\n    line = conn.execute('SELECT device_id, data_used_gb, data_refueling_gb, plan_id, '\n                        'roaming_enabled, currently_abroad, status FROM lines WHERE line_id = ?',\n                        (line_id,)).fetchone()\n    if line is None:\n        return {'error': 'no such line'}\n    dev = conn.execute('SELECT * FROM device_settings WHERE device_id = ?',\n                       (line['device_id'],)).fetchone()\n    plan = conn.execute('SELECT data_limit_gb FROM plans WHERE plan_id = ?',\n                        (line['plan_id'],)).fetchone()\n    allowance = (plan['data_limit_gb'] if plan else 0) + (line['data_refueling_gb'] or 0)\n    if (dev is None or line['status'] != 'Active' or dev['sim_status'] != 'active'\\\n            or dev['service_restart_pending'] or not dev['apn_valid'] or dev['airplane_mode'] or not dev['mobile_data_enabled']):\n        category, mbps = 'no_connection', 0.0\n    elif line['data_used_gb'] > allowance:\n        category, mbps = 'no_connection', 0.0\n    elif line['currently_abroad'] and not (line['roaming_enabled'] and dev['roaming_enabled_device']):\n        category, mbps = 'no_connection', 0.0\n    elif dev['vpn_connected'] and dev['data_saver_enabled']:\n        category, mbps = 'poor', 3.5\n    elif dev['vpn_connected'] or dev['data_saver_enabled']:\n        category, mbps = 'fair', 22.0\n    elif dev['network_mode_preference'] in ('2g', '3g_only'):\n        category, mbps = 'poor', 1.2\n    else:\n        category, mbps = 'excellent', 275.0\n    existing = conn.execute('SELECT diagnostic_id FROM diagnostics WHERE line_id = ?',\n                            (line_id,)).fetchone()\n    if existing:\n        conn.execute('UPDATE diagnostics SET speed_test_done = 1, latest_speed_category = ?, '\n                     'latest_speed_mbps = ? WHERE line_id = ?', (category, mbps, line_id))\n    else:\n        did = 'DIAG-' + str(line_id)\n        conn.execute('INSERT INTO diagnostics (diagnostic_id, line_id, speed_test_done, '\n                     'latest_speed_category, latest_speed_mbps, mms_test_done, '\n                     'latest_mms_result) VALUES (?, ?, 1, ?, ?, 0, NULL)',\n                     (did, line_id, category, mbps))\n    return {'message': 'Speed Test Result: ' + str(mbps) + ' Mbps (' + category + ').',\n            'latest_speed_category': category, 'latest_speed_mbps': mbps}\n",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "get_details_by_id",
+   "desc": "Retrieves the details for a given ID. The ID must be a valid ID for a Customer, Line, Device, Bill, or Plan.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "code": "def run(conn, id):\n    table = {'C': 'customers', 'L': 'lines', 'D': 'devices',\n             'B': 'bills', 'P': 'plans'}.get(str(id)[:1].upper())\n    if table is None:\n        return {'error': 'Unknown ID format or type: ' + str(id)}\n    key = {'customers': 'customer_id', 'lines': 'line_id', 'devices': 'device_id',\n           'bills': 'bill_id', 'plans': 'plan_id'}[table]\n    row = conn.execute('SELECT * FROM ' + table + ' WHERE ' + key + ' = ?',\n                       (id,)).fetchone()\n    if row is None:\n        return {'error': 'No record found for ID ' + str(id)}\n    d = dict(row)\n    for k in ('line_ids', 'bill_ids', 'payment_methods', 'line_items'):\n        if isinstance(d.get(k), str):\n            try:\n                d[k] = json.loads(d[k])\n            except Exception:\n                pass\n    return d",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_customer_by_name",
+   "desc": "Searches for customers by name and date of birth. May return multiple matches if several customers share a name.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "full_name": {
+      "type": "string"
+     },
+     "dob": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "full_name",
+     "dob"
+    ]
+   },
+   "code": "def run(conn, full_name, dob):\n    rows = conn.execute('SELECT * FROM customers WHERE full_name = ? '\n                        'AND date_of_birth = ?', (full_name, dob)).fetchall()\n    if not rows:\n        return {'error': 'No customer matches that name and date of birth'}\n    out = []\n    for row in rows:\n        d = dict(row)\n        for field in ('line_ids', 'bill_ids', 'payment_methods'):\n            if isinstance(d.get(field), str):\n                d[field] = json.loads(d[field])\n        out.append(d)\n    return {'customers': out}",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "suspend_line",
+   "desc": "Suspends an active line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "line_id": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "line_id",
+     "reason"
+    ]
+   },
+   "code": "def run(conn, customer_id, line_id, reason):\n    row = conn.execute('SELECT * FROM lines WHERE line_id = ? AND customer_id = ?',\n                       (line_id, customer_id)).fetchone()\n    if row is None:\n        return {'error': 'no such line for that customer'}\n    if str(row['status']) == 'Suspended':\n        return {'error': 'Line is already suspended'}\n    conn.execute('UPDATE lines SET status = ?, suspension_reason = ? '\n                 'WHERE line_id = ?', ('Suspended', reason, line_id))\n    return {'message': 'Line ' + str(line_id) + ' is now suspended.',\n            'line_id': line_id, 'status': 'Suspended'}",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "disable_roaming",
+   "desc": "Disables international roaming on a line.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "line_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "line_id"
+    ]
+   },
+   "code": "def run(conn, customer_id, line_id):\n    row = conn.execute('SELECT * FROM lines WHERE line_id = ? AND customer_id = ?',\n                       (line_id, customer_id)).fetchone()\n    if row is None:\n        return {'error': 'no such line for that customer'}\n    conn.execute('UPDATE lines SET roaming_enabled = 0 WHERE line_id = ?', (line_id,))\n    return {'message': 'Roaming is now disabled on line ' + str(line_id) + '.',\n            'line_id': line_id, 'roaming_enabled': 0}",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "toggle_data",
+   "desc": "Ask the subscriber to toggle their phone's mobile data connection ON or OFF. The person will not notice any effect on their own.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT mobile_data_enabled FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    new = 0 if row['mobile_data_enabled'] else 1\n    conn.execute('UPDATE device_settings SET mobile_data_enabled = ? '\n                 'WHERE device_id = ?', (new, device_id))\n    return {'message': 'I turned mobile data ' + ('on' if new else 'off') + '.',\n            'mobile_data_enabled': new}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_network_mode_preference",
+   "desc": "Ask the subscriber to read back the current network mode preference on their handset.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT network_mode_preference FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    conn.execute('UPDATE device_settings SET network_checked = 1 WHERE device_id = ?',\n                 (device_id,))\n    return {'message': 'My network mode is set to '\n                       + str(row['network_mode_preference']).upper() + '.',\n            'network_mode_preference': row['network_mode_preference']}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "check_vpn_status",
+   "desc": "Ask the subscriber whether a VPN is connected on their handset.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT vpn_connected FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    conn.execute('UPDATE device_settings SET network_checked=1 WHERE device_id=?', (device_id,))\n    on = bool(row['vpn_connected'])\n    return {'message': 'My VPN is ' + ('connected' if on else 'not connected') + '.',\n            'vpn_connected': int(on), 'performance': 'poor' if on else 'not applicable'}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "connect_vpn",
+   "desc": "Ask the subscriber to connect their VPN.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT vpn_connected FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    conn.execute('UPDATE device_settings SET vpn_connected = 1 WHERE device_id = ?',\n                 (device_id,))\n    return {'message': 'VPN is now connected.', 'vpn_connected': 1}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_wifi_calling_status",
+   "desc": "Ask the subscriber whether Wi-Fi Calling is switched on.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT wifi_calling_enabled FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    on = bool(row['wifi_calling_enabled'])\n    return {'message': 'Wi-Fi Calling is ' + ('ON' if on else 'OFF') + ' on my phone.',\n            'wifi_calling_enabled': int(on)}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "check_wifi_status",
+   "desc": "Ask the subscriber about their Wi-Fi connection.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT wifi_enabled FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    on = bool(row['wifi_enabled'])\n    return {'message': 'My Wi-Fi is turned ' + ('on' if on else 'off') + '.',\n            'wifi_enabled': int(on)}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "toggle_wifi",
+   "desc": "Ask the subscriber to toggle their Wi-Fi radio.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT wifi_enabled FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    new = 0 if row['wifi_enabled'] else 1\n    conn.execute('UPDATE device_settings SET wifi_enabled = ? WHERE device_id = ?',\n                 (new, device_id))\n    return {'message': 'Wi-Fi is now ' + ('on' if new else 'off') + '.',\n            'wifi_enabled': new}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_data_restriction_status",
+   "desc": "Ask the subscriber whether anything on the handset is limiting data -- data saver, or the data allowance being used up.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT data_saver_enabled, mobile_data_enabled '\n                       'FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    saver = bool(row['data_saver_enabled'])\n    return {'message': 'Data Saver is ' + ('ON' if saver else 'OFF')\n                       + ' and mobile data is '\n                       + ('enabled' if row['mobile_data_enabled'] else 'disabled') + '.',\n            'data_saver_enabled': int(saver),\n            'mobile_data_enabled': row['mobile_data_enabled']}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "check_installed_apps",
+   "desc": "Ask the subscriber which apps are installed on their handset.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT device_id FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    return {'message': 'These are the apps on my phone.',\n            'apps': ['Messaging', 'Phone', 'Browser', 'Camera', 'Settings']}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "check_app_status",
+   "desc": "Ask the subscriber about one app on their handset -- whether it is the default for its job, and what permissions it holds.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     },
+     "app_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id",
+     "app_name"
+    ]
+   },
+   "code": "def run(conn, device_id, app_name):\n    row = conn.execute('SELECT messaging_permission_ok, messaging_sms_permission, '\n                       'messaging_storage_permission FROM device_settings '\n                       'WHERE device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if str(app_name).strip().lower() not in ('messaging', 'messages', 'sms'):\n        return {'message': app_name + ' looks normal to me.', 'app_name': app_name}\n    return {'message': 'Here is what the Messaging app looks like.',\n            'app_name': app_name, 'is_default_messaging_app': 1,\n            'permissions': {'sms': row['messaging_sms_permission'],\n                            'storage': row['messaging_storage_permission']},\n            'permissions_ok': int(bool(row['messaging_sms_permission'] and row['messaging_storage_permission']))}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "check_app_permissions",
+   "desc": "Ask the subscriber which permissions one app currently holds.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     },
+     "app_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id",
+     "app_name"
+    ]
+   },
+   "code": "def run(conn, device_id, app_name):\n    row = conn.execute('SELECT messaging_sms_permission, messaging_storage_permission '\n                       'FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    if str(app_name).strip().lower() not in ('messaging', 'messages', 'sms'):\n        return {'message': app_name + ' has the permissions it needs.',\n                'app_name': app_name}\n    return {'message': 'Messaging permissions: SMS ' + ('granted' if row['messaging_sms_permission'] else 'not granted') + '; Storage ' + ('granted' if row['messaging_storage_permission'] else 'not granted') + '.',\n            'app_name': app_name,\n            'sms': row['messaging_sms_permission'],\n            'storage': row['messaging_storage_permission']}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "can_send_mms",
+   "desc": "Ask the subscriber to check whether their messaging app is able to send picture messages at all.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT * FROM device_settings WHERE device_id = ?',\n                       (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    line = conn.execute(\"SELECT * FROM lines WHERE device_id=?\", (device_id,)).fetchone()\n    plan = conn.execute(\"SELECT data_limit_gb FROM plans WHERE plan_id=?\", (line[\"plan_id\"],)).fetchone() if line else None\n    blockers = []\n    if line is None or line[\"status\"] != \"Active\":\n        blockers.append(\"the line is not active\")\n    if row[\"sim_status\"] != \"active\":\n        blockers.append(\"the SIM is not active\")\n    if line and plan and line[\"data_used_gb\"] > plan[\"data_limit_gb\"] + (line[\"data_refueling_gb\"] or 0):\n        blockers.append(\"the data allowance is exhausted\")\n    if line and line[\"currently_abroad\"] and not (line[\"roaming_enabled\"] and row[\"roaming_enabled_device\"]):\n        blockers.append(\"roaming is not enabled on both the line and handset\")\n    if row['airplane_mode']:\n        blockers.append('airplane mode is on')\n    if not row['mobile_data_enabled']:\n        blockers.append('mobile data is off')\n    if not row['apn_valid'] or not row['mmsc_url_set']:\n        blockers.append('the APN settings are not right')\n    if not (row['messaging_sms_permission'] and row['messaging_storage_permission']):\n        blockers.append('the messaging app is missing a permission')\n    if row['network_mode_preference'] == '2g':\n        blockers.append('2G cannot carry MMS')\n    if row['wifi_calling_enabled']:\n        blockers.append('Wi-Fi calling interferes with MMS')\n    if row['service_restart_pending']:\n        blockers.append('the handset needs a restart')\n    ok = not blockers\n    return {'message': ('I can send picture messages.' if ok\n                        else 'I cannot send picture messages.'),\n            'can_send_mms': int(ok)}",
+   "holder": "user",
+   "writes": false
+  },
+  {
+   "name": "set_apn_settings",
+   "desc": "Ask the subscriber to enter APN settings you give them. Takes effect after a reboot. The training carrier profile is internet.envopt.example with MMSC https://mms.envopt.example; settings apply on reboot.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     },
+     "apn": {
+      "type": "string"
+     },
+     "mmsc": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id",
+     "apn"
+    ]
+   },
+   "code": "def run(conn, device_id, apn, mmsc=None):\n    row=conn.execute(\"SELECT mmsc_url_set FROM device_settings WHERE device_id=?\",(device_id,)).fetchone()\n    if row is None:\n        return {\"error\":\"no such device\"}\n    valid_apn=int(str(apn).strip().lower()==\"internet.envopt.example\")\n    valid_mmsc=row[\"mmsc_url_set\"] if mmsc is None else int(str(mmsc).strip().lower()==\"https://mms.envopt.example\")\n    conn.execute(\"UPDATE device_settings SET apn_reset_pending=1,pending_apn_valid=?,pending_mmsc_set=? WHERE device_id=?\",(valid_apn,valid_mmsc,device_id))\n    return {\"message\":\"Entered APN settings; they apply only after reboot.\",\"apn_reset_pending\":1}",
+   "holder": "user",
+   "writes": true
+  },
+  {
+   "name": "check_payment_request",
+   "desc": "Ask the subscriber whether they have received a payment request from you.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id"
+    ]
+   },
+   "code": "def run(conn, device_id):\n    row = conn.execute('SELECT d.device_id, l.customer_id FROM device_settings d '\n                       'LEFT JOIN lines l ON l.device_id = d.device_id '\n                       'WHERE d.device_id = ?', (device_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such device'}\n    cid = row['customer_id']\n    bills = conn.execute(\"SELECT bill_id, total_due, status FROM bills \"\n                         \"WHERE customer_id = ? AND status IN \"\n                         \"('Awaiting Payment')\", (cid,)).fetchall()\n    if not bills:\n        return {'message': 'No, I have not received a payment request.',\n                'payment_request': 0}\n    b = dict(bills[0])\n    return {'message': 'Yes, I have a request for bill ' + str(b['bill_id']) + ' for $' + '{:.2f}'.format(b['total_due']) + '.',\n            'payment_request': 1, 'bill_id': b['bill_id'], 'total_due': b['total_due']}",
+   "holder": "user",
+   "writes": false
+  }
+ ],
+ "identifies": [
+  "get_customer_by_phone",
+  "get_customer_by_name",
+  "get_customer_by_id",
+  "get_details_by_id"
+ ],
+ "frame": "<instructions>\n{instructions}\n</instructions>\n<policy>\n{policy}\n</policy>",
+ "instructions": "You are a customer service agent that helps the user according to the <policy> provided below.\nIn each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time.\n\nTry to be helpful and always follow the policy. Use the provided tool-call interface for tools and natural language when speaking to the user.",
+ "hidden": [
+  "status_bar_checked",
+  "network_checked",
+  "sim_checked",
+  "apn_checked",
+  "apn_reset_pending",
+  "refueled_flag",
+  "plan_changed_flag",
+  "pending_apn_valid",
+  "pending_mmsc_set"
+ ]
+}

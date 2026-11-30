@@ -1,0 +1,25 @@
+served_model_name: qwen3-8b-nothinking
+port: 10199
+host: 127.0.0.1
+dtype: bfloat16
+gpu_memory_utilization: 0.9
+max_model_len: 131072
+tp: 4
+dp: 1
+cuda_visible_devices: "0,1,2,3"
+enable_prefix_caching: true
+enable_auto_tool_choice: true
+tool_call_parser: hermes
+rope_scaling:
+  rope_type: yarn
+  rope_theta: 1000000.0
+  factor: 4.0
+  original_max_position_embeddings: 32768
+conda_env: envopt-lab
+healthcheck_url_path: /v1/models
+healthcheck_interval_sec: 2
+healthcheck_total_timeout_sec: 900
+teardown_sigterm_grace_sec: 30
+teardown_sigkill_grace_sec: 10
+preflight_release_timeout_sec: 30
+verify_release_max_vram_mib: 1024

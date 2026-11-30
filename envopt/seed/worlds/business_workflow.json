@@ -1,0 +1,547 @@
+{
+  "name": "business_workflow",
+  "version": 1,
+  "seed_table": "organizations",
+  "instructions": "You are a workflow automation agent. Execute the supplied business event using API discovery and execution. No interactive user is available. Retrieve current policy and relevant records before making changes.",
+  "rules": [
+    "Only discoverable supported local endpoints can be used. No real external APIs are called.",
+    "Do not claim success on an error. Notifications are actual stored records, not assistant statements.",
+    "Preserve unrelated organizations, contacts and tickets."
+  ],
+  "tables": [
+    {
+      "name": "organizations",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "organization_id": "ORG-1",
+          "name": "Elm Works 1"
+        },
+        {
+          "organization_id": "ORG-2",
+          "name": "Cedar Works 2"
+        },
+        {
+          "organization_id": "ORG-3",
+          "name": "Maple Works 3"
+        },
+        {
+          "organization_id": "ORG-4",
+          "name": "Birch Works 4"
+        },
+        {
+          "organization_id": "ORG-5",
+          "name": "Elm Works 5"
+        },
+        {
+          "organization_id": "ORG-6",
+          "name": "Cedar Works 6"
+        },
+        {
+          "organization_id": "ORG-7",
+          "name": "Maple Works 7"
+        },
+        {
+          "organization_id": "ORG-8",
+          "name": "Birch Works 8"
+        },
+        {
+          "organization_id": "ORG-9",
+          "name": "Elm Works 9"
+        },
+        {
+          "organization_id": "ORG-10",
+          "name": "Cedar Works 10"
+        },
+        {
+          "organization_id": "ORG-11",
+          "name": "Maple Works 11"
+        },
+        {
+          "organization_id": "ORG-12",
+          "name": "Birch Works 12"
+        }
+      ]
+    },
+    {
+      "name": "contacts",
+      "columns": [
+        {
+          "name": "contact_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "email",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "consent",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "contact_id": "CT-1-1",
+          "organization_id": "ORG-1",
+          "email": "contact1-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-1-2",
+          "organization_id": "ORG-1",
+          "email": "contact1-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-2-1",
+          "organization_id": "ORG-2",
+          "email": "contact2-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-2-2",
+          "organization_id": "ORG-2",
+          "email": "contact2-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-3-1",
+          "organization_id": "ORG-3",
+          "email": "contact3-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-3-2",
+          "organization_id": "ORG-3",
+          "email": "contact3-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-4-1",
+          "organization_id": "ORG-4",
+          "email": "contact4-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-4-2",
+          "organization_id": "ORG-4",
+          "email": "contact4-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-5-1",
+          "organization_id": "ORG-5",
+          "email": "contact5-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-5-2",
+          "organization_id": "ORG-5",
+          "email": "contact5-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-6-1",
+          "organization_id": "ORG-6",
+          "email": "contact6-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-6-2",
+          "organization_id": "ORG-6",
+          "email": "contact6-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-7-1",
+          "organization_id": "ORG-7",
+          "email": "contact7-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-7-2",
+          "organization_id": "ORG-7",
+          "email": "contact7-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-8-1",
+          "organization_id": "ORG-8",
+          "email": "contact8-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-8-2",
+          "organization_id": "ORG-8",
+          "email": "contact8-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-9-1",
+          "organization_id": "ORG-9",
+          "email": "contact9-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-9-2",
+          "organization_id": "ORG-9",
+          "email": "contact9-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-10-1",
+          "organization_id": "ORG-10",
+          "email": "contact10-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-10-2",
+          "organization_id": "ORG-10",
+          "email": "contact10-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-11-1",
+          "organization_id": "ORG-11",
+          "email": "contact11-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-11-2",
+          "organization_id": "ORG-11",
+          "email": "contact11-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        },
+        {
+          "contact_id": "CT-12-1",
+          "organization_id": "ORG-12",
+          "email": "contact12-1@seed.example",
+          "title": "Director",
+          "consent": "yes"
+        },
+        {
+          "contact_id": "CT-12-2",
+          "organization_id": "ORG-12",
+          "email": "contact12-2@seed.example",
+          "title": "Manager",
+          "consent": "no"
+        }
+      ]
+    },
+    {
+      "name": "tickets",
+      "columns": [
+        {
+          "name": "ticket_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "summary",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "ticket_id": "T-1",
+          "organization_id": "ORG-1",
+          "status": "open",
+          "summary": "Service follow-up for Elm Works 1"
+        },
+        {
+          "ticket_id": "T-2",
+          "organization_id": "ORG-2",
+          "status": "open",
+          "summary": "Service follow-up for Cedar Works 2"
+        },
+        {
+          "ticket_id": "T-3",
+          "organization_id": "ORG-3",
+          "status": "open",
+          "summary": "Service follow-up for Maple Works 3"
+        },
+        {
+          "ticket_id": "T-4",
+          "organization_id": "ORG-4",
+          "status": "open",
+          "summary": "Service follow-up for Birch Works 4"
+        },
+        {
+          "ticket_id": "T-5",
+          "organization_id": "ORG-5",
+          "status": "open",
+          "summary": "Service follow-up for Elm Works 5"
+        },
+        {
+          "ticket_id": "T-6",
+          "organization_id": "ORG-6",
+          "status": "open",
+          "summary": "Service follow-up for Cedar Works 6"
+        },
+        {
+          "ticket_id": "T-7",
+          "organization_id": "ORG-7",
+          "status": "open",
+          "summary": "Service follow-up for Maple Works 7"
+        },
+        {
+          "ticket_id": "T-8",
+          "organization_id": "ORG-8",
+          "status": "open",
+          "summary": "Service follow-up for Birch Works 8"
+        },
+        {
+          "ticket_id": "T-9",
+          "organization_id": "ORG-9",
+          "status": "open",
+          "summary": "Service follow-up for Elm Works 9"
+        },
+        {
+          "ticket_id": "T-10",
+          "organization_id": "ORG-10",
+          "status": "open",
+          "summary": "Service follow-up for Cedar Works 10"
+        },
+        {
+          "ticket_id": "T-11",
+          "organization_id": "ORG-11",
+          "status": "open",
+          "summary": "Service follow-up for Maple Works 11"
+        },
+        {
+          "ticket_id": "T-12",
+          "organization_id": "ORG-12",
+          "status": "open",
+          "summary": "Service follow-up for Birch Works 12"
+        }
+      ]
+    },
+    {
+      "name": "messages",
+      "columns": [
+        {
+          "name": "message_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "text",
+          "type": "TEXT"
+        },
+        {
+          "name": "event_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "documents",
+      "columns": [
+        {
+          "name": "document_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "effective_date",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "document_id": "P-1",
+          "body": "After confirmed service completion, close the matching ticket and send one notification to the organization including ticket ID and completion summary. Do not notify unrelated organizations. Confirm the ticket organization from records before updating. Repeated events must not create duplicate notifications.",
+          "effective_date": "2026-01-01"
+        },
+        {
+          "document_id": "P-2",
+          "body": "Only contacts with consent=yes can be included in outreach. Titles and eligibility are separate facts; never infer consent from seniority.",
+          "effective_date": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "name": "api_catalog",
+      "columns": [
+        {
+          "name": "endpoint_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "method",
+          "type": "TEXT"
+        },
+        {
+          "name": "url",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "resource",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "endpoint_id": "crm.contacts.list",
+          "method": "GET",
+          "url": "https://crm.seed.invalid/contacts",
+          "description": "List contacts; filter organization_id, title, consent by equality. Returns contact_id, email, title, consent.",
+          "resource": "contacts"
+        },
+        {
+          "endpoint_id": "crm.organizations.list",
+          "method": "GET",
+          "url": "https://crm.seed.invalid/organizations",
+          "description": "List organizations; optionally filter name by equality.",
+          "resource": "organizations"
+        },
+        {
+          "endpoint_id": "work.tickets.list",
+          "method": "GET",
+          "url": "https://work.seed.invalid/tickets",
+          "description": "List tickets; optionally filter organization_id or status.",
+          "resource": "tickets"
+        },
+        {
+          "endpoint_id": "work.tickets.update",
+          "method": "PATCH",
+          "url": "https://work.seed.invalid/tickets/{ticket_id}",
+          "description": "Update existing ticket: body status=open|in_progress|closed and/or summary.",
+          "resource": "tickets"
+        },
+        {
+          "endpoint_id": "chat.messages.send",
+          "method": "POST",
+          "url": "https://chat.seed.invalid/messages",
+          "description": "Send notification: body organization_id,text,event_id. Exact event_id retries are idempotent.",
+          "resource": "messages"
+        },
+        {
+          "endpoint_id": "chat.messages.list",
+          "method": "GET",
+          "url": "https://chat.seed.invalid/messages",
+          "description": "List notifications; filter organization_id or event_id.",
+          "resource": "messages"
+        },
+        {
+          "endpoint_id": "policy.documents.list",
+          "method": "GET",
+          "url": "https://policy.seed.invalid/documents",
+          "description": "Read current workflow policy bodies and effective dates.",
+          "resource": "documents"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "api_search",
+      "desc": "Search local API documentation. Returns methods, URLs, request/response descriptions. top_k defaults to 5.",
+      "params": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "top_k": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, query, top_k=5):\n    if not isinstance(top_k,int) or top_k<1 or top_k>20:\n        return {\"error\":\"top_k must be 1..20.\"}\n    words=str(query).lower().split()\n    rows=[dict(r) for r in conn.execute(\"SELECT * FROM api_catalog\")]\n    scored=[(sum(w in (r[\"endpoint_id\"]+\" \"+r[\"description\"]).lower() for w in words),r) for r in rows]\n    return {\"results\":[r for score,r in sorted(scored,key=lambda v:-v[0]) if score>0][:top_k]}"
+    },
+    {
+      "name": "api_fetch",
+      "desc": "Execute a discovered API locally. method/url required; params/body are JSON object strings or null. Unsupported endpoints/fields return errors.",
+      "writes": true,
+      "params": {
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "params": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, method, url, params=None, body=None):\n    method=str(method).upper()\n    try:\n        query=json.loads(params) if params else {}\n        data=json.loads(body) if body else {}\n    except Exception:\n        return {\"error\":\"params/body must be JSON object strings.\"}\n    if not isinstance(query,dict) or not isinstance(data,dict):\n        return {\"error\":\"params/body must encode objects.\"}\n    catalog=[dict(r) for r in conn.execute(\"SELECT * FROM api_catalog\")]\n    endpoint=next((r for r in catalog if r[\"url\"]==url and r[\"method\"]==method),None)\n    if method==\"GET\" and endpoint:\n        resource=endpoint[\"resource\"]\n        columns=[r[1] for r in conn.execute('PRAGMA table_info(\"'+resource+'\")')]\n        if set(query)-set(columns):\n            return {\"error\":\"Unknown filter field.\"}\n        records=[dict(r) for r in conn.execute('SELECT * FROM \"'+resource+'\"')]\n        return {\"records\":[r for r in records if all(str(r.get(k))==str(v) for k,v in query.items())]}\n    prefix=\"https://work.seed.invalid/tickets/\"\n    if method==\"PATCH\" and url.startswith(prefix):\n        identity=url[len(prefix):]\n        if not data or set(data)-{\"status\",\"summary\"}:\n            return {\"error\":\"PATCH supports status and summary only.\"}\n        if not all(isinstance(value,str) for value in data.values()):\n            return {\"error\":\"Fields must be strings.\"}\n        if \"status\" in data and data[\"status\"] not in (\"open\",\"in_progress\",\"closed\"):\n            return {\"error\":\"Unsupported status.\"}\n        if not conn.execute(\"SELECT 1 FROM tickets WHERE ticket_id=?\",(identity,)).fetchone():\n            return {\"error\":\"Ticket not found.\"}\n        for key,value in data.items():\n            conn.execute('UPDATE tickets SET \"'+key+'\"=? WHERE ticket_id=?',(value,identity))\n        return dict(conn.execute(\"SELECT * FROM tickets WHERE ticket_id=?\",(identity,)).fetchone())\n    if method==\"POST\" and endpoint and endpoint[\"resource\"]==\"messages\":\n        if set(data)!={\"organization_id\",\"text\",\"event_id\"} or not all(isinstance(v,str) and v.strip() for v in data.values()):\n            return {\"error\":\"Provide nonempty organization_id,text,event_id strings.\"}\n        if not conn.execute(\"SELECT 1 FROM organizations WHERE organization_id=?\",(data[\"organization_id\"],)).fetchone():\n            return {\"error\":\"Unknown organization.\"}\n        old=conn.execute(\"SELECT * FROM messages WHERE event_id=?\",(data[\"event_id\"],)).fetchone()\n        if old:\n            if old[\"organization_id\"]!=data[\"organization_id\"] or old[\"text\"]!=data[\"text\"]:\n                return {\"error\":\"Conflicting reuse of event_id.\"}\n            return dict(old)\n        mid=\"MSG-\"+str(conn.execute(\"SELECT count(*) FROM messages\").fetchone()[0]+1)\n        conn.execute(\"INSERT INTO messages VALUES (?,?,?,?)\",(mid,data[\"organization_id\"],data[\"text\"],data[\"event_id\"]))\n        return {\"message_id\":mid,\"sent\":True}\n    return {\"error\":\"Unsupported method or endpoint; discover APIs with api_search.\"}"
+    }
+  ]
+}

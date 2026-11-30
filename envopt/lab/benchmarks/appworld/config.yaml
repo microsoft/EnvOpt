@@ -1,0 +1,39 @@
+environment:
+  APPWORLD_HOME: "{envopt_dir}/../../benchmark-sources/appworld"
+  APPWORLD_PYTHON: ${ENVOPT_CONDA_ENVS_DIR}/appworld/bin/python
+
+preflight:
+  files:
+  - "$APPWORLD_HOME/data/datasets/train.txt"
+  - "$APPWORLD_HOME/data/datasets/test_normal.txt"
+  - "$APPWORLD_HOME/src/appworld/apps/supervisor/apis.py"
+
+runtime_preflight:
+  files:
+  - "$APPWORLD_PYTHON"
+
+eval:
+  use_eval_test_split: true
+  split_seed: 1234
+  num_repeats: 3
+  overall_aggregation: task_weighted
+  remote_pool: true
+  serving_config: serving/qwen3_4b_instruct_sampling.yaml
+  benchmark: appworld
+  benchmarks: [appworld]
+  appworld:
+    protocol: official_function_calling_v1
+    retain_raw_api_requests: false
+    max_concurrent: 32
+    max_steps: 50
+    max_predicted_apis: 20
+    max_output_tokens_per_task: 100000
+    max_tokens: 8192
+    temperature: 0.0
+    top_p: 1.0
+    seed: 100
+    request_timeout: 180
+    max_retries: 3
+    request_protocol: single_retry_layer_v1
+    reuse_completed_cases: true
+    timeout: 21600

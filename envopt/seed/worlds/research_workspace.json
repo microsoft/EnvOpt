@@ -1,0 +1,293 @@
+{
+  "name": "research_workspace",
+  "version": 1,
+  "seed_table": "sources",
+  "instructions": "Use the supplied research sources to answer the request. Cite document IDs for factual claims. Search and read before drawing conclusions; do not invent sources.",
+  "rules": [
+    "Local controlled sources only; no live web or external MCP servers.",
+    "Search returns candidates, not answers. Read full documents and values to verify conditions.",
+    "Numeric values are observations in the units stated by each document; distinguish sum, mean and maximum."
+  ],
+  "tables": [
+    {
+      "name": "sources",
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "kind",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "source_id": "S-N",
+          "name": "Northfield Lab",
+          "kind": "research"
+        },
+        {
+          "source_id": "S-R",
+          "name": "River Observatory",
+          "kind": "research"
+        },
+        {
+          "source_id": "S-C",
+          "name": "City archive",
+          "kind": "public records"
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "columns": [
+        {
+          "name": "doc_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "year",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "values",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "doc_id": "D-1",
+          "source_id": "S-N",
+          "title": "Rainfall study 2021",
+          "year": "2021",
+          "body": "Study site Oak. Units: mm. Values cover three monthly observations. Method: audited counts. Related methods document: M-1.",
+          "values": "[30,42,39]"
+        },
+        {
+          "doc_id": "D-2",
+          "source_id": "S-R",
+          "title": "Solar yield study 2021",
+          "year": "2021",
+          "body": "Study site Oak. Units: kWh. Values cover three monthly observations. Method: sensor series. Related methods document: M-2.",
+          "values": "[33,44,43]"
+        },
+        {
+          "doc_id": "D-3",
+          "source_id": "S-C",
+          "title": "Transit usage study 2021",
+          "year": "2021",
+          "body": "Study site Oak. Units: trips. Values cover three monthly observations. Method: audited counts. Related methods document: M-3.",
+          "values": "[36,46,47]"
+        },
+        {
+          "doc_id": "D-4",
+          "source_id": "S-N",
+          "title": "Rainfall study 2022",
+          "year": "2022",
+          "body": "Study site Bay. Units: mm. Values cover three monthly observations. Method: sensor series. Related methods document: M-1.",
+          "values": "[39,48,51]"
+        },
+        {
+          "doc_id": "D-5",
+          "source_id": "S-R",
+          "title": "Solar yield study 2022",
+          "year": "2022",
+          "body": "Study site Bay. Units: kWh. Values cover three monthly observations. Method: audited counts. Related methods document: M-2.",
+          "values": "[42,50,55]"
+        },
+        {
+          "doc_id": "D-6",
+          "source_id": "S-C",
+          "title": "Transit usage study 2022",
+          "year": "2022",
+          "body": "Study site Bay. Units: trips. Values cover three monthly observations. Method: sensor series. Related methods document: M-3.",
+          "values": "[45,52,59]"
+        },
+        {
+          "doc_id": "D-7",
+          "source_id": "S-N",
+          "title": "Rainfall study 2023",
+          "year": "2023",
+          "body": "Study site Hill. Units: mm. Values cover three monthly observations. Method: audited counts. Related methods document: M-1.",
+          "values": "[48,54,63]"
+        },
+        {
+          "doc_id": "D-8",
+          "source_id": "S-R",
+          "title": "Solar yield study 2023",
+          "year": "2023",
+          "body": "Study site Hill. Units: kWh. Values cover three monthly observations. Method: sensor series. Related methods document: M-2.",
+          "values": "[51,56,67]"
+        },
+        {
+          "doc_id": "D-9",
+          "source_id": "S-C",
+          "title": "Transit usage study 2023",
+          "year": "2023",
+          "body": "Study site Hill. Units: trips. Values cover three monthly observations. Method: audited counts. Related methods document: M-3.",
+          "values": "[54,58,71]"
+        },
+        {
+          "doc_id": "D-10",
+          "source_id": "S-N",
+          "title": "Rainfall study 2024",
+          "year": "2024",
+          "body": "Study site Oak. Units: mm. Values cover three monthly observations. Method: sensor series. Related methods document: M-1.",
+          "values": "[57,60,75]"
+        },
+        {
+          "doc_id": "D-11",
+          "source_id": "S-R",
+          "title": "Solar yield study 2024",
+          "year": "2024",
+          "body": "Study site Oak. Units: kWh. Values cover three monthly observations. Method: audited counts. Related methods document: M-2.",
+          "values": "[60,62,79]"
+        },
+        {
+          "doc_id": "D-12",
+          "source_id": "S-C",
+          "title": "Transit usage study 2024",
+          "year": "2024",
+          "body": "Study site Oak. Units: trips. Values cover three monthly observations. Method: sensor series. Related methods document: M-3.",
+          "values": "[63,64,83]"
+        },
+        {
+          "doc_id": "D-13",
+          "source_id": "S-N",
+          "title": "Rainfall study 2025",
+          "year": "2025",
+          "body": "Study site Bay. Units: mm. Values cover three monthly observations. Method: audited counts. Related methods document: M-1.",
+          "values": "[66,66,87]"
+        },
+        {
+          "doc_id": "D-14",
+          "source_id": "S-R",
+          "title": "Solar yield study 2025",
+          "year": "2025",
+          "body": "Study site Bay. Units: kWh. Values cover three monthly observations. Method: sensor series. Related methods document: M-2.",
+          "values": "[69,68,91]"
+        },
+        {
+          "doc_id": "D-15",
+          "source_id": "S-C",
+          "title": "Transit usage study 2025",
+          "year": "2025",
+          "body": "Study site Bay. Units: trips. Values cover three monthly observations. Method: audited counts. Related methods document: M-3.",
+          "values": "[72,70,95]"
+        },
+        {
+          "doc_id": "M-1",
+          "source_id": "S-N",
+          "title": "Methods for Northfield Lab",
+          "year": "2025",
+          "body": "Source Northfield Lab uses audited station readings. Compare only matching units and site; report sample count and source document IDs. Provisional records are excluded from final comparisons.",
+          "values": "[]"
+        },
+        {
+          "doc_id": "M-2",
+          "source_id": "S-R",
+          "title": "Methods for River Observatory",
+          "year": "2025",
+          "body": "Source River Observatory uses audited station readings. Compare only matching units and site; report sample count and source document IDs. Provisional records are excluded from final comparisons.",
+          "values": "[]"
+        },
+        {
+          "doc_id": "M-3",
+          "source_id": "S-C",
+          "title": "Methods for City archive",
+          "year": "2025",
+          "body": "Source City archive uses audited station readings. Compare only matching units and site; report sample count and source document IDs. Provisional records are excluded from final comparisons.",
+          "values": "[]"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_sources",
+      "desc": "List available source collections.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "code": "def run(conn):\n    return {\"sources\":[dict(r) for r in conn.execute(\"SELECT * FROM sources\")]}"
+    },
+    {
+      "name": "search_documents",
+      "desc": "Lexical search by words across document titles and text, optionally restricted to source_id. Empty query lists candidates.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, query, source_id=\"\"):\n    rows=[dict(r) for r in conn.execute(\"SELECT * FROM documents\")]\n    words=str(query).lower().split()\n    rows=[r for r in rows if (not source_id or r[\"source_id\"]==source_id) and all(w in (r[\"title\"]+\" \"+r[\"body\"]+\" \"+r[\"year\"]).lower() for w in words)]\n    return {\"results\":[{\"doc_id\":r[\"doc_id\"],\"source_id\":r[\"source_id\"],\"title\":r[\"title\"],\"year\":r[\"year\"]} for r in rows]}"
+    },
+    {
+      "name": "read_document",
+      "desc": "Read full text, provenance, and numeric observations for a document.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, doc_id):\n    row=conn.execute(\"SELECT * FROM documents WHERE doc_id=?\",(doc_id,)).fetchone()\n    if not row:\n        return {\"error\":\"Document not found.\"}\n    out=dict(row)\n    out[\"values\"]=json.loads(out[\"values\"])\n    return out"
+    },
+    {
+      "name": "summarize_values",
+      "desc": "Calculate sum, mean, minimum and maximum of a document's numeric observations; no writes.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, doc_id):\n    row=conn.execute(\"SELECT \\\"values\\\" FROM documents WHERE doc_id=?\",(doc_id,)).fetchone()\n    if not row:\n        return {\"error\":\"Document not found.\"}\n    values=json.loads(row[0])\n    if not values:\n        return {\"error\":\"Document has no numeric observations.\"}\n    return {\"doc_id\":doc_id,\"count\":len(values),\"sum\":sum(values),\"mean\":sum(values)/len(values),\"min\":min(values),\"max\":max(values)}"
+    }
+  ]
+}

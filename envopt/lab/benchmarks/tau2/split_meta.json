@@ -1,0 +1,130 @@
+{
+  "strategy": "domain_task_features_v2",
+  "seed": 1234,
+  "eval_fraction": 0.5,
+  "dataset_sha256": "ba81e5f31f0d48434ccc6161f715516e8a4e919de9b1f39a43574cfe81646e78",
+  "labels_from": "Task definitions only: airline/retail expected business operations, lookup-only/no-prescribed-action; telecom issue family and persona. No model outcomes used.",
+  "method": "Iterative multilabel stratification within domains; strictly improving pair swaps resolve avoidable label-count imbalance.",
+  "domains": {
+    "airline": {
+      "dev": 25,
+      "test": 25,
+      "changed_dev_members": 11,
+      "features_sha256": "620d40c92f55bf9239dbdda1452653c7300a117e496e659c281c34c70b8a45a2",
+      "labels": {
+        "operation:book_reservation": {
+          "dev": 4,
+          "test": 4
+        },
+        "operation:cancel_reservation": {
+          "dev": 4,
+          "test": 3
+        },
+        "operation:transfer_to_human_agents": {
+          "dev": 1,
+          "test": 0
+        },
+        "operation:update_reservation_baggages": {
+          "dev": 3,
+          "test": 2
+        },
+        "operation:update_reservation_flights": {
+          "dev": 7,
+          "test": 6
+        },
+        "operation:update_reservation_passengers": {
+          "dev": 2,
+          "test": 1
+        },
+        "requirement:lookup_only": {
+          "dev": 8,
+          "test": 8
+        },
+        "requirement:no_prescribed_action": {
+          "dev": 4,
+          "test": 3
+        }
+      }
+    },
+    "retail": {
+      "dev": 57,
+      "test": 57,
+      "changed_dev_members": 29,
+      "features_sha256": "b03d2286cbd81a8b1ff4349d2675b971377ce43647d8977d092ee06c8c237515",
+      "labels": {
+        "operation:cancel_pending_order": {
+          "dev": 9,
+          "test": 9
+        },
+        "operation:exchange_delivered_order_items": {
+          "dev": 15,
+          "test": 14
+        },
+        "operation:modify_pending_order_address": {
+          "dev": 10,
+          "test": 10
+        },
+        "operation:modify_pending_order_items": {
+          "dev": 17,
+          "test": 18
+        },
+        "operation:modify_pending_order_payment": {
+          "dev": 1,
+          "test": 0
+        },
+        "operation:modify_user_address": {
+          "dev": 5,
+          "test": 5
+        },
+        "operation:return_delivered_order_items": {
+          "dev": 15,
+          "test": 16
+        },
+        "operation:transfer_to_human_agents": {
+          "dev": 2,
+          "test": 2
+        },
+        "requirement:lookup_only": {
+          "dev": 2,
+          "test": 3
+        },
+        "requirement:no_prescribed_action": {
+          "dev": 1,
+          "test": 1
+        }
+      }
+    },
+    "telecom": {
+      "dev": 57,
+      "test": 57,
+      "changed_dev_members": 30,
+      "features_sha256": "67230c8aeb57eae126be518943c7cbf45e7ee9bc2af5e3a1342e135e7d5b699d",
+      "labels": {
+        "issue:mms_issue": {
+          "dev": 24,
+          "test": 25
+        },
+        "issue:mobile_data_issue": {
+          "dev": 18,
+          "test": 18
+        },
+        "issue:service_issue": {
+          "dev": 15,
+          "test": 14
+        },
+        "persona:Easy": {
+          "dev": 19,
+          "test": 19
+        },
+        "persona:Hard": {
+          "dev": 18,
+          "test": 18
+        },
+        "persona:None": {
+          "dev": 20,
+          "test": 20
+        }
+      }
+    }
+  }
+}

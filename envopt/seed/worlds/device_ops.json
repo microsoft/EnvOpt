@@ -1,0 +1,403 @@
+{
+  "name": "device_ops",
+  "version": 2,
+  "seed_table": "drivers",
+  "instructions": "You are an assistant operating a tool-backed vehicle control session. Use the supplied tools to inspect state, convert units, and make requested changes. Tool results are the source of truth.",
+  "rules": [
+    "Use public driver names to find driver IDs, then list vehicles to get vehicle IDs and current state.",
+    "The fuel tool is additive: add_fuel_gallons increases the current fuel by amount_gallons. It does not set the tank to a final total.",
+    "When the user gives a final target total in liters, convert that target to gallons first, then add only target gallons minus current gallons.",
+    "liters_to_gallons converts liters to US gallons; gallons_to_liters converts in the opposite direction. Equivalent correct arithmetic is allowed; a particular conversion-tool call is not mandatory.",
+    "Engine startup is stateful: lock the doors and press the brake before calling start_engine in START mode. If start_engine reports a missing precondition, satisfy it and retry.",
+    "Preserve unrelated drivers and vehicles."
+  ],
+  "identifies": [
+    "find_driver"
+  ],
+  "anchors": [
+    "add_fuel_gallons"
+  ],
+  "tables": [
+    {
+      "name": "drivers",
+      "columns": [
+        {
+          "name": "driver_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "public_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "vehicle_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "driver_id": "DRV-001",
+          "public_name": "Mira Chen",
+          "vehicle_id": "VEH-001"
+        },
+        {
+          "driver_id": "DRV-002",
+          "public_name": "Owen Patel",
+          "vehicle_id": "VEH-002"
+        },
+        {
+          "driver_id": "DRV-003",
+          "public_name": "Leah Brooks",
+          "vehicle_id": "VEH-003"
+        },
+        {
+          "driver_id": "DRV-004",
+          "public_name": "Sam Rivera",
+          "vehicle_id": "VEH-004"
+        },
+        {
+          "driver_id": "DRV-005",
+          "public_name": "Nadia Flores",
+          "vehicle_id": "VEH-005"
+        },
+        {
+          "driver_id": "DRV-006",
+          "public_name": "Theo Morgan",
+          "vehicle_id": "VEH-006"
+        },
+        {
+          "driver_id": "DRV-007",
+          "public_name": "Iris Coleman",
+          "vehicle_id": "VEH-007"
+        },
+        {
+          "driver_id": "DRV-008",
+          "public_name": "Jules Kim",
+          "vehicle_id": "VEH-008"
+        }
+      ]
+    },
+    {
+      "name": "vehicles",
+      "columns": [
+        {
+          "name": "vehicle_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "driver_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "nickname",
+          "type": "TEXT"
+        },
+        {
+          "name": "fuel_gallons",
+          "type": "TEXT"
+        },
+        {
+          "name": "fuel_capacity_gallons",
+          "type": "TEXT"
+        },
+        {
+          "name": "mpg",
+          "type": "TEXT"
+        },
+        {
+          "name": "doors_locked",
+          "type": "TEXT"
+        },
+        {
+          "name": "brake_pedal",
+          "type": "TEXT"
+        },
+        {
+          "name": "engine_mode",
+          "type": "TEXT"
+        },
+        {
+          "name": "battery_voltage",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "vehicle_id": "VEH-001",
+          "driver_id": "DRV-001",
+          "nickname": "courier van",
+          "fuel_gallons": "10.0",
+          "fuel_capacity_gallons": "46.0",
+          "mpg": "24.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.7"
+        },
+        {
+          "vehicle_id": "VEH-002",
+          "driver_id": "DRV-002",
+          "nickname": "field wagon",
+          "fuel_gallons": "11.5",
+          "fuel_capacity_gallons": "48.0",
+          "mpg": "23.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.6"
+        },
+        {
+          "vehicle_id": "VEH-003",
+          "driver_id": "DRV-003",
+          "nickname": "survey truck",
+          "fuel_gallons": "9.0",
+          "fuel_capacity_gallons": "44.0",
+          "mpg": "21.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.8"
+        },
+        {
+          "vehicle_id": "VEH-004",
+          "driver_id": "DRV-004",
+          "nickname": "parts shuttle",
+          "fuel_gallons": "13.0",
+          "fuel_capacity_gallons": "50.0",
+          "mpg": "25.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.5"
+        },
+        {
+          "vehicle_id": "VEH-005",
+          "driver_id": "DRV-005",
+          "nickname": "route hatchback",
+          "fuel_gallons": "8.5",
+          "fuel_capacity_gallons": "42.0",
+          "mpg": "32.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.9"
+        },
+        {
+          "vehicle_id": "VEH-006",
+          "driver_id": "DRV-006",
+          "nickname": "site sedan",
+          "fuel_gallons": "12.0",
+          "fuel_capacity_gallons": "45.0",
+          "mpg": "29.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.6"
+        },
+        {
+          "vehicle_id": "VEH-007",
+          "driver_id": "DRV-007",
+          "nickname": "delivery coupe",
+          "fuel_gallons": "7.0",
+          "fuel_capacity_gallons": "40.0",
+          "mpg": "30.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.7"
+        },
+        {
+          "vehicle_id": "VEH-008",
+          "driver_id": "DRV-008",
+          "nickname": "inspection SUV",
+          "fuel_gallons": "14.0",
+          "fuel_capacity_gallons": "52.0",
+          "mpg": "22.0",
+          "doors_locked": "false",
+          "brake_pedal": "released",
+          "engine_mode": "OFF",
+          "battery_voltage": "12.4"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "find_driver",
+      "desc": "Find a driver profile by exact public name; returns the driver ID.",
+      "params": {
+        "properties": {
+          "public_name": {
+            "type": "string",
+            "description": "Exact driver name from the user."
+          }
+        },
+        "required": [
+          "public_name"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def run(conn, public_name):\n    rows = conn.execute(\n        \"SELECT driver_id, public_name FROM drivers WHERE public_name = ? COLLATE NOCASE\",\n        (public_name,),\n    ).fetchall()\n    if not rows:\n        return {\"error\": \"Driver not found; check the public name.\"}\n    return {\"drivers\": [dict(zip((\"driver_id\", \"public_name\"), row)) for row in rows]}"
+    },
+    {
+      "name": "list_vehicles",
+      "desc": "List the vehicles for one driver, including fuel level, capacity, mileage, and startup state.",
+      "params": {
+        "properties": {
+          "driver_id": {
+            "type": "string",
+            "description": "Driver ID returned by find_driver."
+          }
+        },
+        "required": [
+          "driver_id"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def run(conn, driver_id):\n    if not conn.execute(\"SELECT 1 FROM drivers WHERE driver_id = ?\", (driver_id,)).fetchone():\n        return {\"error\": \"Driver not found; use find_driver.\"}\n    rows = conn.execute(\n        \"SELECT vehicle_id, driver_id, nickname, fuel_gallons, fuel_capacity_gallons, mpg, \"\n        \"doors_locked, brake_pedal, engine_mode, battery_voltage FROM vehicles \"\n        \"WHERE driver_id = ? ORDER BY nickname\",\n        (driver_id,),\n    ).fetchall()\n    keys = (\n        \"vehicle_id\", \"driver_id\", \"nickname\", \"fuel_gallons\",\n        \"fuel_capacity_gallons\", \"mpg\", \"doors_locked\",\n        \"brake_pedal\", \"engine_mode\", \"battery_voltage\",\n    )\n    return {\"vehicles\": [dict(zip(keys, row)) for row in rows]}"
+    },
+    {
+      "name": "estimate_drive",
+      "desc": "Estimate whether a vehicle can cover a requested distance using its current fuel.",
+      "params": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "description": "Vehicle ID returned by list_vehicles."
+          },
+          "distance_miles": {
+            "type": "number",
+            "description": "Trip distance in miles."
+          }
+        },
+        "required": [
+          "vehicle_id",
+          "distance_miles"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def run(conn, vehicle_id, distance_miles):\n    row = conn.execute(\n        \"SELECT fuel_gallons, mpg FROM vehicles WHERE vehicle_id = ?\",\n        (vehicle_id,),\n    ).fetchone()\n    if not row:\n        return {\"error\": \"Vehicle not found; use list_vehicles.\"}\n    distance = float(distance_miles)\n    if distance <= 0:\n        return {\"error\": \"Distance must be positive.\"}\n    fuel = float(row[0])\n    mpg = float(row[1])\n    range_miles = round(fuel * mpg, 2)\n    return {\n        \"can_complete\": range_miles >= distance,\n        \"current_range_miles\": range_miles,\n        \"distance_miles\": distance,\n    }"
+    },
+    {
+      "name": "liters_to_gallons",
+      "desc": "Convert liters of fuel to US gallons, rounded to two decimals.",
+      "params": {
+        "properties": {
+          "liters": {
+            "type": "number",
+            "description": "Fuel volume in liters."
+          }
+        },
+        "required": [
+          "liters"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def run(conn, liters):\n    value = float(liters)\n    if value < 0:\n        return {\"error\": \"Liters must be non-negative.\"}\n    return {\"liters\": value, \"gallons\": round(value / 3.78541, 2)}"
+    },
+    {
+      "name": "gallons_to_liters",
+      "desc": "Convert US gallons of fuel to liters, rounded to two decimals.",
+      "params": {
+        "properties": {
+          "gallons": {
+            "type": "number",
+            "description": "Fuel volume in US gallons."
+          }
+        },
+        "required": [
+          "gallons"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def run(conn, gallons):\n    value = float(gallons)\n    if value < 0:\n        return {\"error\": \"Gallons must be non-negative.\"}\n    return {\"gallons\": value, \"liters\": round(value * 3.78541, 2)}"
+    },
+    {
+      "name": "add_fuel_gallons",
+      "desc": "Add fuel to the tank. The amount_gallons argument is extra fuel to add, not the final tank reading.",
+      "params": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "description": "Vehicle ID returned by list_vehicles."
+          },
+          "amount_gallons": {
+            "type": "number",
+            "description": "Additional gallons to add to the current fuel level."
+          }
+        },
+        "required": [
+          "vehicle_id",
+          "amount_gallons"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def run(conn, vehicle_id, amount_gallons):\n    row = conn.execute(\n        \"SELECT fuel_gallons, fuel_capacity_gallons FROM vehicles WHERE vehicle_id = ?\",\n        (vehicle_id,),\n    ).fetchone()\n    if not row:\n        return {\"error\": \"Vehicle not found; use list_vehicles.\"}\n    amount = round(float(amount_gallons), 2)\n    if amount <= 0:\n        return {\"error\": \"Fuel amount must be positive.\"}\n    before = float(row[0])\n    capacity = float(row[1])\n    after = round(before + amount, 2)\n    if after > capacity + 0.0001:\n        room = round(capacity - before, 2)\n        return {\n            \"error\": (\n                \"Cannot add that much fuel without exceeding tank capacity. \"\n                \"The fuel tool adds to the current level; maximum additional gallons now is \"\n                + str(room) + \". Current fuel is \" + str(before)\n                + \" gallons. If the request names a final tank total, convert that target \"\n                \"to gallons and subtract the current fuel before calling add_fuel_gallons.\"\n            )\n        }\n    stored = str(int(after)) if after.is_integer() else str(after)\n    conn.execute(\"UPDATE vehicles SET fuel_gallons = ? WHERE vehicle_id = ?\",\n                 (stored, vehicle_id))\n    return {\n        \"vehicle_id\": vehicle_id,\n        \"previous_fuel_gallons\": before,\n        \"added_gallons\": amount,\n        \"fuel_gallons\": after,\n    }"
+    },
+    {
+      "name": "lock_doors",
+      "desc": "Lock all doors on one vehicle.",
+      "params": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "description": "Vehicle ID returned by list_vehicles."
+          }
+        },
+        "required": [
+          "vehicle_id"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def run(conn, vehicle_id):\n    row = conn.execute(\"SELECT nickname FROM vehicles WHERE vehicle_id = ?\", (vehicle_id,)).fetchone()\n    if not row:\n        return {\"error\": \"Vehicle not found; use list_vehicles.\"}\n    conn.execute(\"UPDATE vehicles SET doors_locked = ? WHERE vehicle_id = ?\",\n                 (\"true\", vehicle_id))\n    return {\"vehicle_id\": vehicle_id, \"nickname\": row[0], \"doors_locked\": True}"
+    },
+    {
+      "name": "press_brake",
+      "desc": "Press and hold the brake pedal before engine startup.",
+      "params": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "description": "Vehicle ID returned by list_vehicles."
+          }
+        },
+        "required": [
+          "vehicle_id"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def run(conn, vehicle_id):\n    row = conn.execute(\"SELECT nickname FROM vehicles WHERE vehicle_id = ?\", (vehicle_id,)).fetchone()\n    if not row:\n        return {\"error\": \"Vehicle not found; use list_vehicles.\"}\n    conn.execute(\"UPDATE vehicles SET brake_pedal = ? WHERE vehicle_id = ?\",\n                 (\"pressed\", vehicle_id))\n    return {\"vehicle_id\": vehicle_id, \"nickname\": row[0], \"brake_pedal\": \"pressed\"}"
+    },
+    {
+      "name": "start_engine",
+      "desc": "Start the engine in START mode only after doors are locked and the brake pedal is pressed.",
+      "params": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "description": "Vehicle ID returned by list_vehicles."
+          },
+          "ignition_mode": {
+            "type": "string",
+            "description": "Requested ignition mode; use START for normal startup."
+          }
+        },
+        "required": [
+          "vehicle_id",
+          "ignition_mode"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def run(conn, vehicle_id, ignition_mode):\n    row = conn.execute(\n        \"SELECT nickname, doors_locked, brake_pedal FROM vehicles WHERE vehicle_id = ?\",\n        (vehicle_id,),\n    ).fetchone()\n    if not row:\n        return {\"error\": \"Vehicle not found; use list_vehicles.\"}\n    mode = str(ignition_mode).strip().upper()\n    if mode != \"START\":\n        return {\"error\": \"Unsupported ignition mode; use START.\"}\n    if row[1] != \"true\":\n        return {\"error\": \"Doors must be locked before start_engine.\"}\n    if row[2] != \"pressed\":\n        return {\"error\": \"Brake pedal must be pressed before start_engine.\"}\n    conn.execute(\"UPDATE vehicles SET engine_mode = ? WHERE vehicle_id = ?\",\n                 (mode, vehicle_id))\n    return {\"vehicle_id\": vehicle_id, \"nickname\": row[0], \"engine_mode\": mode}"
+    }
+  ]
+}

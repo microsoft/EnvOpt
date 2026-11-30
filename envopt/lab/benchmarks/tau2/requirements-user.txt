@@ -1,0 +1,2 @@
+# GPT-5.4 none/temperature support; within Tau3's official <1.82.7 constraint.
+litellm==1.82.6

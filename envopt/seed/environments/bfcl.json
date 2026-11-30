@@ -1,0 +1,34 @@
+{
+  "benchmark": "bfcl",
+  "model": "gpt-5.5",
+  "reasoning": "high",
+  "training_data_imported": false,
+  "source": "/tmp/envopt-rsi-archive-suj47D/generated_environment_check_v3",
+  "analysis_source": "four representative dev attempts; integration seed, not full benchmark reconstruction",
+  "grounding_corpus_sha256": "dfc11f2eca5011484343cae5f617dc12d956526ea6daad8532f5c95427ca5987",
+  "modules": {
+    "cwd_ordered_file_workflow": "6f19be69180eabe69576ee2d69ac84bd9a06db705353e445782bf285bc046497",
+    "raw_byte_metric_filename_carryover": "5bbe47c789bac2e5f09ee446389da446be95e7318584d390b71a3404f2b586e5",
+    "lookup_failure_recovery_boundaries": "13bc89813dfadf94c47ec4090e1473179b42f9849e2f5a7d6a42ed391417de53",
+    "delayed_tool_retry_message_delivery": "f50e67ec33df11b031f297c9e02a6e9dc2f7be31cfd8de04a0030bd0148e7c0e",
+    "trading_sector_watchlist_workflow": "2f6b795c48ffbfe03a6d3976772989c4885b5ed5889c23a75938557d2ca6c64d",
+    "sent_message_history_review": "257b492f8a49a382f26f7701aef25f2c6486cdd0d213588604678b76e774ebd0"
+  },
+  "construction_check": {
+    "state": "ready",
+    "bank_sha256": "b82e37364134e22d32d9ec6fd17530eae7d6cc697cc297c8a41527a4279dbdf0",
+    "task_sha256": "62dfe4a2b48947bd22751d8ca1df1f98a22d1259793e2e23a4cedaf0e2eca6c9",
+    "requested": 16,
+    "accepted": 16,
+    "defects": [],
+    "teacher_episodes": 0,
+    "student_episodes": 0,
+    "author_tool_assertions": "passed",
+    "scope": "construction, information/reset identity, state isolation and pure verifier evaluation; not a solvability proof"
+  },
+  "limitations": [
+    "No student/teacher probe",
+    "Semantic rubric accuracy still requires real rollout review",
+    "Formal full-dev evolution must broaden coverage from the complete analysis"
+  ]
+}

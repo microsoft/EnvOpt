@@ -1,0 +1,37 @@
+env_prefix: ${ENVOPT_SLIME_ENV}
+slime_source: ${ENVOPT_SLIME_SOURCE}
+megatron_source: ${ENVOPT_MEGATRON_SOURCE}
+stage_root: ${ENVOPT_WORK_ROOT}/rl-stage
+save_root: ${ENVOPT_WORK_ROOT}/rl-checkpoints
+model_dir: ${ENVOPT_MODEL_DIR}
+reference_checkpoint: ${ENVOPT_WORK_ROOT}/reference/torch_dist
+
+# Keep null for normal evolution; an integer is an explicit step-count override.
+num_rollout: null
+rollout_batch_size: 8
+n_samples_per_prompt: 8
+rollout_temperature: 0.7
+rollout_max_context_len: 65536
+rollout_max_response_len: 16384
+episode_timeout_sec: 3600
+episode_concurrency: 64
+max_policy_turns: 200
+
+gpus_per_node: 4
+tensor_model_parallel_size: 4
+log_probs_chunk_size: 1024
+rollout_gpus_per_engine: 1
+max_tokens_per_gpu: 32768
+learning_rate: 3.0e-6
+# Keep a fixed-reference constraint with sparse on-policy task rewards.
+kl_loss_coef: 0.005
+# null avoids extra intra-epoch snapshots; epoch/final checkpoints retain Adam.
+save_interval: null
+save_optimizer: true
+seed: 1234
+
+user_model: gpt-6.1-terra
+user_temperature: 0.0
+user_reasoning_effort: none
+user_base_url: http://127.0.0.1:8812/v1
+user_api_key_env: ENVOPT_API_KEY

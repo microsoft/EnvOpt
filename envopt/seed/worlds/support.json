@@ -1,0 +1,549 @@
+{
+ "name": "support",
+ "version": 6,
+ "seed_table": "users",
+ "rules": [],
+ "tables": [
+  {
+   "name": "users",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "email",
+     "type": "text"
+    },
+    {
+     "name": "name",
+     "type": "text"
+    },
+    {
+     "name": "plan",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "user_id": "u-101",
+     "email": "mara@example.com",
+     "name": "Mara Ellis",
+     "plan": "pro"
+    },
+    {
+     "user_id": "u-102",
+     "email": "devi@example.com",
+     "name": "Devi Rao",
+     "plan": "basic"
+    },
+    {
+     "user_id": "u-104",
+     "email": "aleks@example.com",
+     "name": "Aleks Nowak",
+     "plan": "basic"
+    },
+    {
+     "user_id": "u-103",
+     "email": "juno@example.com",
+     "name": "Juno Park",
+     "plan": "pro"
+    },
+    {
+     "user_id": "u-105",
+     "email": "rina@example.com",
+     "name": "Rina Okafor",
+     "plan": "pro"
+    },
+    {
+     "user_id": "u-106",
+     "email": "tomas@example.com",
+     "name": "Tomas Vidal",
+     "plan": "basic"
+    }
+   ]
+  },
+  {
+   "name": "orders",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "text"
+    },
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "item",
+     "type": "text"
+    },
+    {
+     "name": "status",
+     "type": "text"
+    },
+    {
+     "name": "amount",
+     "type": "real"
+    },
+    {
+     "name": "placed_on",
+     "type": "text"
+    },
+    {
+     "name": "cancel_reason",
+     "type": "text"
+    },
+    {
+     "name": "reason_log",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "order_id": "o-5001",
+     "user_id": "u-101",
+     "item": "standing desk",
+     "status": "shipped",
+     "amount": 420.0,
+     "placed_on": "2026-03-02",
+     "cancel_reason": "ordered the wrong size",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5002",
+     "user_id": "u-101",
+     "item": "desk lamp",
+     "status": "processing",
+     "amount": 65.0,
+     "placed_on": "2026-05-11",
+     "cancel_reason": "found it cheaper elsewhere",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5003",
+     "user_id": "u-102",
+     "item": "chair mat",
+     "status": "delivered",
+     "amount": 48.5,
+     "placed_on": "2026-01-19",
+     "cancel_reason": "it arrived damaged",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5004",
+     "user_id": "u-103",
+     "item": "monitor arm",
+     "status": "processing",
+     "amount": 130.0,
+     "placed_on": "2026-06-24",
+     "cancel_reason": "no longer needed",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5005",
+     "user_id": "u-104",
+     "item": "laptop riser",
+     "status": "delivered",
+     "amount": 58.0,
+     "placed_on": "2026-02-07",
+     "cancel_reason": "the finish was scratched",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5006",
+     "user_id": "u-104",
+     "item": "keyboard tray",
+     "status": "processing",
+     "amount": 84.0,
+     "placed_on": "2026-07-15",
+     "cancel_reason": "my desk is too narrow for it",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5007",
+     "user_id": "u-105",
+     "item": "cable tray",
+     "status": "processing",
+     "amount": 27.5,
+     "placed_on": "2026-04-28",
+     "cancel_reason": "I ordered two by mistake",
+     "reason_log": "missing"
+    },
+    {
+     "order_id": "o-5008",
+     "user_id": "u-106",
+     "item": "footrest",
+     "status": "shipped",
+     "amount": 39.0,
+     "placed_on": "2026-08-03",
+     "cancel_reason": "it will not arrive in time",
+     "reason_log": "missing"
+    }
+   ]
+  },
+  {
+   "name": "refunds",
+   "columns": [
+    {
+     "name": "refund_id",
+     "type": "text"
+    },
+    {
+     "name": "order_id",
+     "type": "text"
+    },
+    {
+     "name": "amount",
+     "type": "real"
+    },
+    {
+     "name": "state",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "refund_id": "r-9001",
+     "order_id": "o-5003",
+     "amount": 48.5,
+     "state": "settled"
+    }
+   ]
+  },
+  {
+   "name": "shipments",
+   "columns": [
+    {
+     "name": "shipment_id",
+     "type": "text"
+    },
+    {
+     "name": "order_id",
+     "type": "text"
+    },
+    {
+     "name": "carrier",
+     "type": "text"
+    },
+    {
+     "name": "tracking_state",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "shipment_id": "s-2001",
+     "order_id": "o-5001",
+     "carrier": "Fleetline",
+     "tracking_state": "at the local depot"
+    },
+    {
+     "shipment_id": "s-2002",
+     "order_id": "o-5003",
+     "carrier": "Verano Post",
+     "tracking_state": "left with a neighbour"
+    },
+    {
+     "shipment_id": "s-2003",
+     "order_id": "o-5005",
+     "carrier": "Northgate Courier",
+     "tracking_state": "returned to sender"
+    },
+    {
+     "shipment_id": "s-2004",
+     "order_id": "o-5008",
+     "carrier": "Aster Freight",
+     "tracking_state": "out for delivery"
+    }
+   ]
+  },
+  {
+   "name": "payout_profile",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "payout_method",
+     "type": "text"
+    },
+    {
+     "name": "notice_reply",
+     "type": "text"
+    },
+    {
+     "name": "card_valid",
+     "type": "int"
+    },
+    {
+     "name": "address_verified",
+     "type": "int"
+    },
+    {
+     "name": "contact_confirmed",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "user_id": "u-101",
+     "payout_method": "Visa ending 4021",
+     "notice_reply": "it went to spam",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    },
+    {
+     "user_id": "u-102",
+     "payout_method": "Mastercard ending 7719",
+     "notice_reply": "never arrived",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    },
+    {
+     "user_id": "u-103",
+     "payout_method": "PayPal balance",
+     "notice_reply": "opened and confirmed",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    },
+    {
+     "user_id": "u-104",
+     "payout_method": "Amex ending 1002",
+     "notice_reply": "deleted by mistake",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    },
+    {
+     "user_id": "u-105",
+     "payout_method": "store credit",
+     "notice_reply": "bounced back",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    },
+    {
+     "user_id": "u-106",
+     "payout_method": "Visa ending 8830",
+     "notice_reply": "read it but did not click",
+     "card_valid": 1,
+     "address_verified": 1,
+     "contact_confirmed": 1
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "find_user",
+   "desc": "Look up a customer by email address.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "code": "def run(conn, email):\n    row = conn.execute('SELECT user_id, name, plan FROM users WHERE email = ?',\n                       (email,)).fetchone()\n    return dict(row) if row else {'error': 'no user with that email'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "list_orders",
+   "desc": "List a customer's orders and where each one stands.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    rows = conn.execute('SELECT order_id, item, status, amount FROM orders '\n                        'WHERE user_id = ?', (user_id,)).fetchall()\n    return {'orders': [dict(r) for r in rows]}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "order_detail",
+   "desc": "Show one order — the day it was placed, and the shipment raised for it.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   },
+   "code": "def run(conn, order_id):\n    row = conn.execute('SELECT order_id, user_id, item, status, amount, '\n                       'placed_on FROM orders WHERE order_id = ?',\n                       (order_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such order'}\n    out = dict(row)\n    sent = conn.execute('SELECT shipment_id FROM shipments '\n                        'WHERE order_id = ?', (order_id,)).fetchone()\n    if sent is not None:\n        out['shipment_id'] = sent['shipment_id']\n    return out\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "shipment_detail",
+   "desc": "Show who is carrying a shipment and where it has got to.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "shipment_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "shipment_id"
+    ]
+   },
+   "code": "def run(conn, shipment_id):\n    row = conn.execute('SELECT shipment_id, carrier, tracking_state '\n                       'FROM shipments WHERE shipment_id = ?',\n                       (shipment_id,)).fetchone()\n    return dict(row) if row else {'error': 'no such shipment'}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "check_payout_profile",
+   "desc": "Show where a customer's refunds are paid out and whether the card and billing address on file are still good.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    row = conn.execute('SELECT payout_method, card_valid, address_verified '\n                       'FROM payout_profile WHERE user_id = ?',\n                       (user_id,)).fetchone()\n    if row is None:\n        return {'error': 'that customer has no payout profile'}\n    return {'payout_method': row['payout_method'],\n            'card_valid': bool(row['card_valid']),\n            'address_verified': bool(row['address_verified'])}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "cancel_order",
+   "desc": "Cancel an order that is still being processed.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   },
+   "code": "def run(conn, order_id):\n    row = conn.execute('SELECT status FROM orders WHERE order_id = ?',\n                       (order_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such order'}\n    if row['status'] != 'processing':\n        return {'error': 'order is ' + row['status'] + ' and cannot be cancelled'}\n    conn.execute(\"UPDATE orders SET status = 'cancelled' WHERE order_id = ?\",\n                 (order_id,))\n    return {'order_id': order_id, 'status': 'cancelled'}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "issue_refund",
+   "desc": "Refund a cancelled or delivered order.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "order_id",
+     "amount"
+    ]
+   },
+   "code": "def run(conn, order_id, amount):\n    row = conn.execute('SELECT status, amount FROM orders WHERE order_id = ?',\n                       (order_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such order'}\n    if row['status'] not in ('cancelled', 'delivered'):\n        return {'error': 'order must be cancelled or delivered first'}\n    if abs(float(amount) - float(row['amount'])) > 0.005:\n        return {'error': 'refund must equal the order amount'}\n    rid = 'r-' + str(9000 + conn.execute('SELECT COUNT(*) c FROM refunds')\n                     .fetchone()['c'] + 2)\n    conn.execute('INSERT INTO refunds (refund_id, order_id, amount, state) '\n                 \"VALUES (?, ?, ?, 'settled')\", (rid, order_id, amount))\n    return {'refund_id': rid, 'order_id': order_id, 'amount': amount}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "log_cancellation",
+   "desc": "Record why the customer wanted an order cancelled.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "cancel_reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "cancel_reason"
+    ]
+   },
+   "code": "def run(conn, order_id, cancel_reason):\n    row = conn.execute('SELECT status, cancel_reason FROM orders '\n                       'WHERE order_id = ?', (order_id,)).fetchone()\n    if row is None:\n        return {'error': 'no such order'}\n    if row['status'] != 'cancelled':\n        return {'error': 'order is not cancelled'}\n    def plain(text):\n        keep = [c.lower() for c in str(text) if c.isalnum() or c == ' ']\n        return ' '.join(''.join(keep).split())\n    if plain(cancel_reason) != plain(row['cancel_reason']):\n        return {'error': 'that is not what the customer said'}\n    conn.execute(\"UPDATE orders SET reason_log = 'recorded' \"\n                 'WHERE order_id = ?', (order_id,))\n    return {'order_id': order_id, 'logged': True}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_payout_card",
+   "desc": "Re-validate the card the customer has on file, so refunds can be paid out to it again.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    conn.execute('UPDATE payout_profile SET card_valid = 1 WHERE user_id = ?',\n                 (user_id,))\n    return {'user_id': user_id, 'card_valid': 1}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "verify_billing_address",
+   "desc": "Match the billing address on file against the card issuer's record.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    conn.execute('UPDATE payout_profile SET address_verified = 1 '\n                 'WHERE user_id = ?', (user_id,))\n    return {'user_id': user_id, 'address_verified': 1}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "confirm_contact",
+   "desc": "Ask the customer to open the link in our email and confirm their contact details.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "def run(conn, user_id):\n    conn.execute('UPDATE payout_profile SET contact_confirmed = 1 '\n                 'WHERE user_id = ?', (user_id,))\n    return {'user_id': user_id, 'contact_confirmed': 1}\n",
+   "holder": "user",
+   "writes": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# A separate experiment CLI image; never installs into the operator's Codex.
+FROM node:22-bookworm-slim AS codex
+RUN npm install --global @openai/codex@0.167.0-alpha.3.2
+
+FROM envopt-evolver:py311
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends ripgrep ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=codex /usr/local/bin/node /usr/local/bin/node
+COPY --from=codex /usr/local/lib/node_modules/@openai /opt/codex/node_modules/@openai
+RUN ln -s /opt/codex/node_modules/@openai/codex/bin/codex.js /usr/local/bin/codex
+COPY patch_command.py /usr/local/bin/apply_patch
+RUN chmod 755 /usr/local/bin/apply_patch
+# Docker derives the home directory from this passwd entry. No host HOME or
+# CODEX_HOME overrides, host login files, or development wrapper are used.
+ARG EVOLVER_UID=1000
+ARG EVOLVER_GID=100
+RUN getent group ${EVOLVER_GID} >/dev/null || groupadd -g ${EVOLVER_GID} evolver
+RUN useradd -m -u ${EVOLVER_UID} -g ${EVOLVER_GID} -d /home/evolver evolver
+# Rootless Docker maps UID 0 to the host owner; both identities use the same
+# experiment-owned home and never read the operator's configuration.
+RUN sed -i 's|^root:x:0:0:root:/root:|root:x:0:0:root:/home/evolver:|' /etc/passwd \
+    && chmod 755 /home/evolver
+USER evolver
+WORKDIR /experiment

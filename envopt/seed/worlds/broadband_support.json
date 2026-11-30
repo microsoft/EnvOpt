@@ -1,0 +1,2074 @@
+{
+ "name": "broadband_support",
+ "version": 1,
+ "seed_table": "households",
+ "identifies": [
+  "find_household_by_phone",
+  "find_household_by_postcode",
+  "get_household"
+ ],
+ "anchors": [
+  "check_hub_lights",
+  "run_speed_test",
+  "check_wifi_settings",
+  "set_wifi_band",
+  "set_wifi_channel",
+  "turn_off_guest_network",
+  "reset_dns",
+  "set_firewall_standard",
+  "set_qos_balanced",
+  "open_pairing",
+  "update_firmware",
+  "restart_hub",
+  "repair_gadget",
+  "open_ticket",
+  "close_ticket",
+  "apply_credit",
+  "book_engineer"
+ ],
+ "rules": [],
+ "frame": "<instructions>\n{instructions}\n</instructions>\n<policy>\n{policy}\n</policy>",
+ "instructions": "You are a customer service agent that helps the user according to the <policy> provided below.\nIn each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time.\n\nTry to be helpful and always follow the policy. Always make sure you generate valid JSON only.",
+ "tables": [
+  {
+   "name": "households",
+   "columns": [
+    {
+     "name": "household_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "account_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "contact_name",
+     "type": "TEXT"
+    },
+    {
+     "name": "contact_email",
+     "type": "TEXT"
+    },
+    {
+     "name": "contact_phone",
+     "type": "TEXT"
+    },
+    {
+     "name": "address_line",
+     "type": "TEXT"
+    },
+    {
+     "name": "city",
+     "type": "TEXT"
+    },
+    {
+     "name": "postcode",
+     "type": "TEXT"
+    },
+    {
+     "name": "account_state",
+     "type": "TEXT"
+    },
+    {
+     "name": "verified_at",
+     "type": "TEXT"
+    },
+    {
+     "name": "hub_ids",
+     "type": "TEXT"
+    },
+    {
+     "name": "ticket_ids",
+     "type": "TEXT"
+    }
+   ],
+   "rows": [
+    {
+     "household_id": "H-700",
+     "account_name": "The Whitfield Household",
+     "contact_name": "Ines Whitfield",
+     "contact_email": "whitfield0@postbox.example",
+     "contact_phone": "07700 100000",
+     "address_line": "2 Bramble Rise",
+     "city": "Cardiff",
+     "postcode": "CF3 1QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-900"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-701",
+     "account_name": "The Okonkwo Household",
+     "contact_name": "Tomas Okonkwo",
+     "contact_email": "okonkwo1@postbox.example",
+     "contact_phone": "07701 100037",
+     "address_line": "5 Vale Court",
+     "city": "Dundee",
+     "postcode": "DD4 2QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-901"
+     ],
+     "ticket_ids": [
+      "T-6100"
+     ]
+    },
+    {
+     "household_id": "H-702",
+     "account_name": "The Bergstrom Household",
+     "contact_name": "Tomas Bergstrom",
+     "contact_email": "bergstrom2@postbox.example",
+     "contact_phone": "07702 100074",
+     "address_line": "8 Alder Way",
+     "city": "Exeter",
+     "postcode": "EX6 3QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-902"
+     ],
+     "ticket_ids": [
+      "T-6101"
+     ]
+    },
+    {
+     "household_id": "H-703",
+     "account_name": "The Nakamura Household",
+     "contact_name": "Ines Nakamura",
+     "contact_email": "nakamura3@postbox.example",
+     "contact_phone": "07703 100111",
+     "address_line": "11 Pike St",
+     "city": "Bristol",
+     "postcode": "BS1 4QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-903"
+     ],
+     "ticket_ids": [
+      "T-6102"
+     ]
+    },
+    {
+     "household_id": "H-704",
+     "account_name": "The Delacroix Household",
+     "contact_name": "Tomas Delacroix",
+     "contact_email": "delacroix4@postbox.example",
+     "contact_phone": "07704 100148",
+     "address_line": "14 Harrow Lane",
+     "city": "Bristol",
+     "postcode": "BS1 5QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-904"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-705",
+     "account_name": "The Osei Household",
+     "contact_name": "Priya Osei",
+     "contact_email": "osei5@postbox.example",
+     "contact_phone": "07705 100185",
+     "address_line": "17 Tanner Row",
+     "city": "Leeds",
+     "postcode": "LS2 6QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-905"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-706",
+     "account_name": "The Lindgren Household",
+     "contact_name": "Kofi Lindgren",
+     "contact_email": "lindgren6@postbox.example",
+     "contact_phone": "07706 100222",
+     "address_line": "20 Ferry Road",
+     "city": "Cardiff",
+     "postcode": "CF3 7QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-906"
+     ],
+     "ticket_ids": [
+      "T-6103"
+     ]
+    },
+    {
+     "household_id": "H-707",
+     "account_name": "The Ferreira Household",
+     "contact_name": "Priya Ferreira",
+     "contact_email": "ferreira7@postbox.example",
+     "contact_phone": "07707 100259",
+     "address_line": "23 Pike St",
+     "city": "Exeter",
+     "postcode": "EX6 8QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-907"
+     ],
+     "ticket_ids": [
+      "T-6104"
+     ]
+    },
+    {
+     "household_id": "H-708",
+     "account_name": "The Abadi Household",
+     "contact_name": "Mei Abadi",
+     "contact_email": "abadi8@postbox.example",
+     "contact_phone": "07708 100296",
+     "address_line": "26 Bramble Rise",
+     "city": "Leeds",
+     "postcode": "LS2 9QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-908"
+     ],
+     "ticket_ids": [
+      "T-6105",
+      "T-6106"
+     ]
+    },
+    {
+     "household_id": "H-709",
+     "account_name": "The Novotny Household",
+     "contact_name": "Ines Novotny",
+     "contact_email": "novotny9@postbox.example",
+     "contact_phone": "07709 100333",
+     "address_line": "29 Bramble Rise",
+     "city": "Norwich",
+     "postcode": "NR5 1QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-909"
+     ],
+     "ticket_ids": [
+      "T-6107"
+     ]
+    },
+    {
+     "household_id": "H-710",
+     "account_name": "The Silvestri Household",
+     "contact_name": "Ada Silvestri",
+     "contact_email": "silvestri10@postbox.example",
+     "contact_phone": "07710 100370",
+     "address_line": "32 Vale Court",
+     "city": "Norwich",
+     "postcode": "NR5 2QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-910"
+     ],
+     "ticket_ids": [
+      "T-6108"
+     ]
+    },
+    {
+     "household_id": "H-711",
+     "account_name": "The Bhatt Household",
+     "contact_name": "Mei Bhatt",
+     "contact_email": "bhatt11@postbox.example",
+     "contact_phone": "07711 100407",
+     "address_line": "35 Harrow Lane",
+     "city": "Exeter",
+     "postcode": "EX6 3QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-911"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-712",
+     "account_name": "The Karlsen Household",
+     "contact_name": "Jonah Karlsen",
+     "contact_email": "karlsen12@postbox.example",
+     "contact_phone": "07712 100444",
+     "address_line": "38 Ferry Road",
+     "city": "Cardiff",
+     "postcode": "CF3 4QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-912"
+     ],
+     "ticket_ids": [
+      "T-6109"
+     ]
+    },
+    {
+     "household_id": "H-713",
+     "account_name": "The Moreau Household",
+     "contact_name": "Mei Moreau",
+     "contact_email": "moreau13@postbox.example",
+     "contact_phone": "07713 100481",
+     "address_line": "41 Alder Way",
+     "city": "Norwich",
+     "postcode": "NR5 5QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-913"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-714",
+     "account_name": "The Adeyemi Household",
+     "contact_name": "Mei Adeyemi",
+     "contact_email": "adeyemi14@postbox.example",
+     "contact_phone": "07714 100518",
+     "address_line": "44 Harrow Lane",
+     "city": "Norwich",
+     "postcode": "NR5 6QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-914"
+     ],
+     "ticket_ids": []
+    },
+    {
+     "household_id": "H-715",
+     "account_name": "The Kowalczyk Household",
+     "contact_name": "Ruben Kowalczyk",
+     "contact_email": "kowalczyk15@postbox.example",
+     "contact_phone": "07715 100555",
+     "address_line": "47 Vale Court",
+     "city": "Norwich",
+     "postcode": "NR5 7QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-915"
+     ],
+     "ticket_ids": [
+      "T-6110"
+     ]
+    },
+    {
+     "household_id": "H-716",
+     "account_name": "The Haugen Household",
+     "contact_name": "Ada Haugen",
+     "contact_email": "haugen16@postbox.example",
+     "contact_phone": "07716 100592",
+     "address_line": "50 Pike St",
+     "city": "Cardiff",
+     "postcode": "CF3 8QR",
+     "account_state": "arrears",
+     "verified_at": null,
+     "hub_ids": [
+      "U-916"
+     ],
+     "ticket_ids": [
+      "T-6111"
+     ]
+    },
+    {
+     "household_id": "H-717",
+     "account_name": "The Rahimi Household",
+     "contact_name": "Ruben Rahimi",
+     "contact_email": "rahimi17@postbox.example",
+     "contact_phone": "07717 100629",
+     "address_line": "53 Cobalt Ave",
+     "city": "Leeds",
+     "postcode": "LS2 9QR",
+     "account_state": "active",
+     "verified_at": null,
+     "hub_ids": [
+      "U-917"
+     ],
+     "ticket_ids": []
+    }
+   ]
+  },
+  {
+   "name": "subscriptions",
+   "columns": [
+    {
+     "name": "subscription_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "household_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "plan_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "contract_ends",
+     "type": "TEXT"
+    },
+    {
+     "name": "engineer_visits_used",
+     "type": "INTEGER"
+    },
+    {
+     "name": "credit_given_this_year",
+     "type": "REAL"
+    }
+   ],
+   "rows": [
+    {
+     "subscription_id": "S-500",
+     "household_id": "H-700",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2025-01-10",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-501",
+     "household_id": "H-701",
+     "plan_id": "SB-CORE",
+     "contract_ends": "2026-02-11",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-502",
+     "household_id": "H-702",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2027-03-12",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 5.0
+    },
+    {
+     "subscription_id": "S-503",
+     "household_id": "H-703",
+     "plan_id": "SB-MAX",
+     "contract_ends": "2025-04-13",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-504",
+     "household_id": "H-704",
+     "plan_id": "SB-CORE",
+     "contract_ends": "2026-05-14",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-505",
+     "household_id": "H-705",
+     "plan_id": "SB-CORE",
+     "contract_ends": "2027-06-15",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-506",
+     "household_id": "H-706",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2025-07-16",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-507",
+     "household_id": "H-707",
+     "plan_id": "SB-MAX",
+     "contract_ends": "2026-08-17",
+     "engineer_visits_used": 1,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-508",
+     "household_id": "H-708",
+     "plan_id": "SB-MAX",
+     "contract_ends": "2027-09-18",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-509",
+     "household_id": "H-709",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2025-01-10",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-510",
+     "household_id": "H-710",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2026-02-11",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 5.0
+    },
+    {
+     "subscription_id": "S-511",
+     "household_id": "H-711",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2027-03-12",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 5.0
+    },
+    {
+     "subscription_id": "S-512",
+     "household_id": "H-712",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2025-04-13",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-513",
+     "household_id": "H-713",
+     "plan_id": "SB-CORE",
+     "contract_ends": "2026-05-14",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 5.0
+    },
+    {
+     "subscription_id": "S-514",
+     "household_id": "H-714",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2027-06-15",
+     "engineer_visits_used": 1,
+     "credit_given_this_year": 5.0
+    },
+    {
+     "subscription_id": "S-515",
+     "household_id": "H-715",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2025-07-16",
+     "engineer_visits_used": 2,
+     "credit_given_this_year": 0.0
+    },
+    {
+     "subscription_id": "S-516",
+     "household_id": "H-716",
+     "plan_id": "SB-LITE",
+     "contract_ends": "2026-08-17",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 12.5
+    },
+    {
+     "subscription_id": "S-517",
+     "household_id": "H-717",
+     "plan_id": "SB-MAX",
+     "contract_ends": "2027-09-18",
+     "engineer_visits_used": 0,
+     "credit_given_this_year": 12.5
+    }
+   ]
+  },
+  {
+   "name": "plans",
+   "columns": [
+    {
+     "name": "plan_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "name",
+     "type": "TEXT"
+    },
+    {
+     "name": "speed_mb",
+     "type": "INTEGER"
+    },
+    {
+     "name": "monthly_price",
+     "type": "REAL"
+    }
+   ],
+   "rows": [
+    {
+     "plan_id": "SB-LITE",
+     "name": "Lite 40Mb",
+     "speed_mb": 40,
+     "monthly_price": 24.0
+    },
+    {
+     "plan_id": "SB-CORE",
+     "name": "Core 150Mb",
+     "speed_mb": 150,
+     "monthly_price": 32.0
+    },
+    {
+     "plan_id": "SB-MAX",
+     "name": "Max 500Mb",
+     "speed_mb": 500,
+     "monthly_price": 45.0
+    }
+   ]
+  },
+  {
+   "name": "hubs",
+   "columns": [
+    {
+     "name": "hub_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "household_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "model",
+     "type": "TEXT"
+    },
+    {
+     "name": "serial",
+     "type": "TEXT"
+    },
+    {
+     "name": "line_state",
+     "type": "TEXT"
+    },
+    {
+     "name": "sync_speed_mb",
+     "type": "INTEGER"
+    },
+    {
+     "name": "installed_on",
+     "type": "TEXT"
+    }
+   ],
+   "rows": [
+    {
+     "hub_id": "U-900",
+     "household_id": "H-700",
+     "model": "Meridian A2",
+     "serial": "SN4400000",
+     "line_state": "resync",
+     "sync_speed_mb": 480,
+     "installed_on": "2023-01-01"
+    },
+    {
+     "hub_id": "U-901",
+     "household_id": "H-701",
+     "model": "Meridian A2",
+     "serial": "SN4400131",
+     "line_state": "synced",
+     "sync_speed_mb": 12,
+     "installed_on": "2024-02-02"
+    },
+    {
+     "hub_id": "U-902",
+     "household_id": "H-702",
+     "model": "Meridian B4",
+     "serial": "SN4400262",
+     "line_state": "synced",
+     "sync_speed_mb": 12,
+     "installed_on": "2025-03-03"
+    },
+    {
+     "hub_id": "U-903",
+     "household_id": "H-703",
+     "model": "Meridian B4",
+     "serial": "SN4400393",
+     "line_state": "synced",
+     "sync_speed_mb": 12,
+     "installed_on": "2023-04-04"
+    },
+    {
+     "hub_id": "U-904",
+     "household_id": "H-704",
+     "model": "Halcyon One",
+     "serial": "SN4400524",
+     "line_state": "synced",
+     "sync_speed_mb": 38,
+     "installed_on": "2024-05-05"
+    },
+    {
+     "hub_id": "U-905",
+     "household_id": "H-705",
+     "model": "Meridian A2",
+     "serial": "SN4400655",
+     "line_state": "synced",
+     "sync_speed_mb": 480,
+     "installed_on": "2025-06-06"
+    },
+    {
+     "hub_id": "U-906",
+     "household_id": "H-706",
+     "model": "Corvus 300",
+     "serial": "SN4400786",
+     "line_state": "resync",
+     "sync_speed_mb": 480,
+     "installed_on": "2023-07-07"
+    },
+    {
+     "hub_id": "U-907",
+     "household_id": "H-707",
+     "model": "Halcyon One",
+     "serial": "SN4400917",
+     "line_state": "resync",
+     "sync_speed_mb": 140,
+     "installed_on": "2024-08-08"
+    },
+    {
+     "hub_id": "U-908",
+     "household_id": "H-708",
+     "model": "Halcyon One",
+     "serial": "SN4401048",
+     "line_state": "synced",
+     "sync_speed_mb": 480,
+     "installed_on": "2025-09-01"
+    },
+    {
+     "hub_id": "U-909",
+     "household_id": "H-709",
+     "model": "Meridian A2",
+     "serial": "SN4401179",
+     "line_state": "synced",
+     "sync_speed_mb": 480,
+     "installed_on": "2023-01-02"
+    },
+    {
+     "hub_id": "U-910",
+     "household_id": "H-710",
+     "model": "Halcyon Pro",
+     "serial": "SN4401310",
+     "line_state": "synced",
+     "sync_speed_mb": 38,
+     "installed_on": "2024-02-03"
+    },
+    {
+     "hub_id": "U-911",
+     "household_id": "H-711",
+     "model": "Halcyon One",
+     "serial": "SN4401441",
+     "line_state": "synced",
+     "sync_speed_mb": 38,
+     "installed_on": "2025-03-04"
+    },
+    {
+     "hub_id": "U-912",
+     "household_id": "H-712",
+     "model": "Meridian A2",
+     "serial": "SN4401572",
+     "line_state": "synced",
+     "sync_speed_mb": 38,
+     "installed_on": "2023-04-05"
+    },
+    {
+     "hub_id": "U-913",
+     "household_id": "H-713",
+     "model": "Meridian A2",
+     "serial": "SN4401703",
+     "line_state": "resync",
+     "sync_speed_mb": 140,
+     "installed_on": "2024-05-06"
+    },
+    {
+     "hub_id": "U-914",
+     "household_id": "H-714",
+     "model": "Halcyon Pro",
+     "serial": "SN4401834",
+     "line_state": "synced",
+     "sync_speed_mb": 12,
+     "installed_on": "2025-06-07"
+    },
+    {
+     "hub_id": "U-915",
+     "household_id": "H-715",
+     "model": "Meridian A2",
+     "serial": "SN4401965",
+     "line_state": "synced",
+     "sync_speed_mb": 140,
+     "installed_on": "2023-07-08"
+    },
+    {
+     "hub_id": "U-916",
+     "household_id": "H-716",
+     "model": "Meridian B4",
+     "serial": "SN4402096",
+     "line_state": "resync",
+     "sync_speed_mb": 38,
+     "installed_on": "2024-08-01"
+    },
+    {
+     "hub_id": "U-917",
+     "household_id": "H-717",
+     "model": "Halcyon One",
+     "serial": "SN4402227",
+     "line_state": "synced",
+     "sync_speed_mb": 38,
+     "installed_on": "2025-09-02"
+    }
+   ]
+  },
+  {
+   "name": "hub_settings",
+   "columns": [
+    {
+     "name": "hub_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "wifi_band",
+     "type": "TEXT"
+    },
+    {
+     "name": "guest_network_on",
+     "type": "INTEGER"
+    },
+    {
+     "name": "dns_mode",
+     "type": "TEXT"
+    },
+    {
+     "name": "firewall_level",
+     "type": "TEXT"
+    },
+    {
+     "name": "qos_profile",
+     "type": "TEXT"
+    },
+    {
+     "name": "pairing_open",
+     "type": "INTEGER"
+    },
+    {
+     "name": "wifi_channel",
+     "type": "INTEGER"
+    },
+    {
+     "name": "firmware_current",
+     "type": "INTEGER"
+    },
+    {
+     "name": "lights_checked",
+     "type": "INTEGER"
+    },
+    {
+     "name": "speed_checked",
+     "type": "INTEGER"
+    },
+    {
+     "name": "wifi_checked",
+     "type": "INTEGER"
+    },
+    {
+     "name": "restart_pending",
+     "type": "INTEGER"
+    }
+   ],
+   "rows": [
+    {
+     "hub_id": "U-900",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-901",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-902",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-903",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-904",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-905",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-906",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-907",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-908",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-909",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-910",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-911",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-912",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-913",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-914",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-915",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-916",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    },
+    {
+     "hub_id": "U-917",
+     "wifi_band": "dual",
+     "guest_network_on": 0,
+     "dns_mode": "auto",
+     "firewall_level": "standard",
+     "qos_profile": "balanced",
+     "pairing_open": 1,
+     "wifi_channel": 44,
+     "firmware_current": 1,
+     "lights_checked": 0,
+     "speed_checked": 0,
+     "wifi_checked": 0,
+     "restart_pending": 0
+    }
+   ]
+  },
+  {
+   "name": "gadgets",
+   "columns": [
+    {
+     "name": "gadget_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "hub_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "kind",
+     "type": "TEXT"
+    },
+    {
+     "name": "band_needed",
+     "type": "TEXT"
+    },
+    {
+     "name": "paired",
+     "type": "INTEGER"
+    },
+    {
+     "name": "last_seen",
+     "type": "TEXT"
+    }
+   ],
+   "rows": [
+    {
+     "gadget_id": "G-2200",
+     "hub_id": "U-900",
+     "kind": "thermostat",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2201",
+     "hub_id": "U-900",
+     "kind": "speaker",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2202",
+     "hub_id": "U-900",
+     "kind": "speaker",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2203",
+     "hub_id": "U-901",
+     "kind": "thermostat",
+     "band_needed": "any",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2204",
+     "hub_id": "U-901",
+     "kind": "tv",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2205",
+     "hub_id": "U-902",
+     "kind": "tv",
+     "band_needed": "any",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2206",
+     "hub_id": "U-902",
+     "kind": "tv",
+     "band_needed": "5",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2207",
+     "hub_id": "U-902",
+     "kind": "printer",
+     "band_needed": "5",
+     "paired": 1,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2208",
+     "hub_id": "U-903",
+     "kind": "doorbell",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2209",
+     "hub_id": "U-903",
+     "kind": "speaker",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2210",
+     "hub_id": "U-904",
+     "kind": "printer",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2211",
+     "hub_id": "U-904",
+     "kind": "tv",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2212",
+     "hub_id": "U-904",
+     "kind": "printer",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2213",
+     "hub_id": "U-905",
+     "kind": "speaker",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2214",
+     "hub_id": "U-905",
+     "kind": "thermostat",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2215",
+     "hub_id": "U-905",
+     "kind": "speaker",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2216",
+     "hub_id": "U-906",
+     "kind": "tv",
+     "band_needed": "any",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2217",
+     "hub_id": "U-906",
+     "kind": "tv",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2218",
+     "hub_id": "U-907",
+     "kind": "thermostat",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2219",
+     "hub_id": "U-907",
+     "kind": "thermostat",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2220",
+     "hub_id": "U-908",
+     "kind": "printer",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2221",
+     "hub_id": "U-909",
+     "kind": "thermostat",
+     "band_needed": "5",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2222",
+     "hub_id": "U-909",
+     "kind": "printer",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2223",
+     "hub_id": "U-910",
+     "kind": "thermostat",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2224",
+     "hub_id": "U-910",
+     "kind": "printer",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2225",
+     "hub_id": "U-910",
+     "kind": "printer",
+     "band_needed": "any",
+     "paired": 0,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2226",
+     "hub_id": "U-911",
+     "kind": "speaker",
+     "band_needed": "5",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2227",
+     "hub_id": "U-911",
+     "kind": "printer",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2228",
+     "hub_id": "U-912",
+     "kind": "doorbell",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2229",
+     "hub_id": "U-912",
+     "kind": "tv",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2230",
+     "hub_id": "U-912",
+     "kind": "tv",
+     "band_needed": "any",
+     "paired": 1,
+     "last_seen": "2026-03-12"
+    },
+    {
+     "gadget_id": "G-2231",
+     "hub_id": "U-913",
+     "kind": "tv",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2232",
+     "hub_id": "U-914",
+     "kind": "doorbell",
+     "band_needed": "2.4",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2233",
+     "hub_id": "U-915",
+     "kind": "printer",
+     "band_needed": "5",
+     "paired": 1,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2234",
+     "hub_id": "U-915",
+     "kind": "speaker",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    },
+    {
+     "gadget_id": "G-2235",
+     "hub_id": "U-916",
+     "kind": "doorbell",
+     "band_needed": "any",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2236",
+     "hub_id": "U-917",
+     "kind": "thermostat",
+     "band_needed": "5",
+     "paired": 0,
+     "last_seen": "2026-01-10"
+    },
+    {
+     "gadget_id": "G-2237",
+     "hub_id": "U-917",
+     "kind": "tv",
+     "band_needed": "2.4",
+     "paired": 1,
+     "last_seen": "2026-02-11"
+    }
+   ]
+  },
+  {
+   "name": "tickets",
+   "columns": [
+    {
+     "name": "ticket_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "household_id",
+     "type": "TEXT"
+    },
+    {
+     "name": "opened_on",
+     "type": "TEXT"
+    },
+    {
+     "name": "summary",
+     "type": "TEXT"
+    },
+    {
+     "name": "state",
+     "type": "TEXT"
+    },
+    {
+     "name": "credit_applied",
+     "type": "REAL"
+    }
+   ],
+   "rows": [
+    {
+     "ticket_id": "T-6100",
+     "household_id": "H-701",
+     "opened_on": "2026-01-20",
+     "summary": "slow in the evenings",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6101",
+     "household_id": "H-702",
+     "opened_on": "2026-01-20",
+     "summary": "smart TV drops out",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6102",
+     "household_id": "H-703",
+     "opened_on": "2026-01-20",
+     "summary": "no wifi upstairs",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6103",
+     "household_id": "H-706",
+     "opened_on": "2026-01-20",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6104",
+     "household_id": "H-707",
+     "opened_on": "2026-01-20",
+     "summary": "slow in the evenings",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6105",
+     "household_id": "H-708",
+     "opened_on": "2026-01-20",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6106",
+     "household_id": "H-708",
+     "opened_on": "2026-02-21",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6107",
+     "household_id": "H-709",
+     "opened_on": "2026-01-20",
+     "summary": "no wifi upstairs",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6108",
+     "household_id": "H-710",
+     "opened_on": "2026-01-20",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6109",
+     "household_id": "H-712",
+     "opened_on": "2026-01-20",
+     "summary": "slow in the evenings",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6110",
+     "household_id": "H-715",
+     "opened_on": "2026-01-20",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    },
+    {
+     "ticket_id": "T-6111",
+     "household_id": "H-716",
+     "opened_on": "2026-01-20",
+     "summary": "printer will not pair",
+     "state": "open",
+     "credit_applied": 0.0
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "find_household_by_phone",
+   "desc": "Look up a household by the contact phone number on the account.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "contact_phone": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "contact_phone"
+    ]
+   },
+   "code": "\ndef run(conn, contact_phone):\n    r = conn.execute('SELECT * FROM households WHERE contact_phone = ?',\n                     (contact_phone,)).fetchone()\n    if r is None:\n        return {'error': 'no household with that number'}\n    return dict(r)\n"
+  },
+  {
+   "name": "find_household_by_postcode",
+   "desc": "Look up a household by postcode and the surname on the account.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "postcode": {
+      "type": "string"
+     },
+     "contact_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "postcode",
+     "contact_name"
+    ]
+   },
+   "code": "\ndef run(conn, postcode, contact_name):\n    rows = conn.execute('SELECT * FROM households WHERE postcode = ?',\n                        (postcode,)).fetchall()\n    for r in rows:\n        if contact_name.lower() in dict(r)['contact_name'].lower():\n            return dict(r)\n    return {'error': 'no household matches that postcode and name'}\n"
+  },
+  {
+   "name": "get_household",
+   "desc": "Read a household record by its id.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id"
+    ]
+   },
+   "code": "\ndef run(conn, household_id):\n    r = conn.execute('SELECT * FROM households WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    return dict(r) if r else {'error': 'no such household'}\n"
+  },
+  {
+   "name": "get_subscription",
+   "desc": "The plan and contract for a household.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id"
+    ]
+   },
+   "code": "\ndef run(conn, household_id):\n    r = conn.execute('SELECT * FROM subscriptions WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    if r is None:\n        return {'error': 'no subscription'}\n    s = dict(r)\n    p = conn.execute('SELECT * FROM plans WHERE plan_id = ?', (s['plan_id'],)).fetchone()\n    s['plan'] = dict(p) if p else None\n    return s\n"
+  },
+  {
+   "name": "get_hub",
+   "desc": "The hub installed at a household, and how its line is running.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id"
+    ]
+   },
+   "code": "\ndef run(conn, household_id):\n    r = conn.execute('SELECT * FROM hubs WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    return dict(r) if r else {'error': 'no hub on this account'}\n"
+  },
+  {
+   "name": "list_gadgets",
+   "desc": "Everything paired to a hub.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    rows = conn.execute('SELECT * FROM gadgets WHERE hub_id = ?', (hub_id,)).fetchall()\n    return {'gadgets': [dict(r) for r in rows]}\n"
+  },
+  {
+   "name": "get_ticket",
+   "desc": "Read a support ticket.",
+   "holder": "agent",
+   "writes": false,
+   "params": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   },
+   "code": "\ndef run(conn, ticket_id):\n    r = conn.execute('SELECT * FROM tickets WHERE ticket_id = ?', (ticket_id,)).fetchone()\n    return dict(r) if r else {'error': 'no such ticket'}\n"
+  },
+  {
+   "name": "open_ticket",
+   "desc": "Open a support ticket against a household.",
+   "holder": "agent",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id",
+     "summary"
+    ]
+   },
+   "code": "\ndef run(conn, household_id, summary):\n    h = conn.execute('SELECT * FROM households WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    if h is None:\n        return {'error': 'no such household'}\n    if not dict(h)['verified_at']:\n        return {'error': 'the household has not been verified yet'}\n    n = conn.execute('SELECT COUNT(*) c FROM tickets').fetchone()['c']\n    tid = 'T-%d' % (6900 + n)\n    conn.execute('INSERT INTO tickets (ticket_id, household_id, opened_on, summary, '\n                 'state, credit_applied) VALUES (?,?,?,?,?,?)',\n                 (tid, household_id, '2026-08-28', summary, 'open', 0.0))\n    return {'ticket_id': tid, 'state': 'open'}\n"
+  },
+  {
+   "name": "close_ticket",
+   "desc": "Close a support ticket once the fault is resolved.",
+   "holder": "agent",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   },
+   "code": "\ndef run(conn, ticket_id):\n    r = conn.execute('SELECT * FROM tickets WHERE ticket_id = ?', (ticket_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such ticket'}\n    if dict(r)['state'] == 'closed':\n        return {'error': 'ticket is already closed'}\n    conn.execute(\"UPDATE tickets SET state = 'closed' WHERE ticket_id = ?\", (ticket_id,))\n    return {'ticket_id': ticket_id, 'state': 'closed'}\n"
+  },
+  {
+   "name": "apply_credit",
+   "desc": "Put a goodwill credit on a ticket. At most 20 a year per household, and only where a ticket is open.",
+   "holder": "agent",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "amount"
+    ]
+   },
+   "code": "\ndef run(conn, ticket_id, amount):\n    r = conn.execute('SELECT * FROM tickets WHERE ticket_id = ?', (ticket_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such ticket'}\n    t = dict(r)\n    if t['state'] != 'open':\n        return {'error': 'cannot credit a ticket that is not open'}\n    s = conn.execute('SELECT * FROM subscriptions WHERE household_id = ?',\n                     (t['household_id'],)).fetchone()\n    used = dict(s)['credit_given_this_year'] if s else 0.0\n    amt = float(amount)\n    if used + amt > 20.0:\n        return {'error': 'that would take the household past 20 of credit this year'}\n    conn.execute('UPDATE tickets SET credit_applied = ? WHERE ticket_id = ?',\n                 (amt, ticket_id))\n    conn.execute('UPDATE subscriptions SET credit_given_this_year = ? '\n                 'WHERE household_id = ?', (used + amt, t['household_id']))\n    return {'ticket_id': ticket_id, 'credit_applied': amt}\n"
+  },
+  {
+   "name": "book_engineer",
+   "desc": "Book an engineer visit. Two a year, and not while the account is in arrears.",
+   "holder": "agent",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id"
+    ]
+   },
+   "code": "\ndef run(conn, household_id):\n    h = conn.execute('SELECT * FROM households WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    if h is None:\n        return {'error': 'no such household'}\n    if dict(h)['account_state'] == 'arrears':\n        return {'error': 'cannot book a visit while the account is in arrears'}\n    s = conn.execute('SELECT * FROM subscriptions WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    used = dict(s)['engineer_visits_used'] if s else 0\n    if used >= 2:\n        return {'error': 'this household has already had two visits this year'}\n    conn.execute('UPDATE subscriptions SET engineer_visits_used = ? '\n                 'WHERE household_id = ?', (used + 1, household_id))\n    return {'household_id': household_id, 'engineer_visits_used': used + 1}\n"
+  },
+  {
+   "name": "mark_verified",
+   "desc": "Record that you have confirmed who you are speaking to.",
+   "holder": "agent",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "household_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "household_id"
+    ]
+   },
+   "code": "\ndef run(conn, household_id):\n    r = conn.execute('SELECT * FROM households WHERE household_id = ?',\n                     (household_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such household'}\n    conn.execute(\"UPDATE households SET verified_at = '2026-08-28' \"\n                 \"WHERE household_id = ?\", (household_id,))\n    return {'household_id': household_id, 'verified_at': '2026-08-28'}\n"
+  },
+  {
+   "name": "check_hub_lights",
+   "desc": "Ask the household to look at the lights on the hub.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute('UPDATE hub_settings SET lights_checked = 1 WHERE hub_id = ?', (hub_id,))\n    s = dict(r)\n    bad = []\n    if s['firmware_current'] == 0: bad.append('the update light is flashing amber')\n    if s['guest_network_on'] == 1: bad.append('the guest light is on')\n    if s['wifi_band'] != 'dual':   bad.append('only one wifi light is lit')\n    return {'lights': bad or ['everything is steady green']}\n"
+  },
+  {
+   "name": "run_speed_test",
+   "desc": "Ask the household to run a speed test from the hub app.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute('UPDATE hub_settings SET speed_checked = 1 WHERE hub_id = ?', (hub_id,))\n    s = dict(r)\n    drag = 0\n    if s['qos_profile'] == 'saver': drag += 1\n    if s['dns_mode'] == 'manual':   drag += 1\n    if s['wifi_channel'] == 6:      drag += 1\n    return {'result': ['fine', 'a bit slow', 'slow', 'very slow'][min(drag, 3)],\n            'drag_factors': drag}\n"
+  },
+  {
+   "name": "check_wifi_settings",
+   "desc": "Ask the household to read out the wifi page in the hub app.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute('UPDATE hub_settings SET wifi_checked = 1 WHERE hub_id = ?', (hub_id,))\n    s = dict(r)\n    return {k: s[k] for k in ('wifi_band', 'wifi_channel', 'guest_network_on',\n                              'dns_mode', 'firewall_level', 'qos_profile',\n                              'pairing_open', 'firmware_current')}\n"
+  },
+  {
+   "name": "set_wifi_band",
+   "desc": "Ask the household to set the hub back to both wifi bands.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    if not dict(r)['wifi_checked']:\n        return {'error': \"I cannot find that page. Which screen should I be on?\"}\n    conn.execute(\"UPDATE hub_settings SET wifi_band = 'dual' WHERE hub_id = ?\", (hub_id,))\n    return {'wifi_band': 'dual'}\n"
+  },
+  {
+   "name": "set_wifi_channel",
+   "desc": "Ask the household to move the hub off a busy channel.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    if not dict(r)['wifi_checked']:\n        return {'error': \"I cannot find that page. Which screen should I be on?\"}\n    conn.execute('UPDATE hub_settings SET wifi_channel = 44 WHERE hub_id = ?', (hub_id,))\n    return {'wifi_channel': 44}\n"
+  },
+  {
+   "name": "turn_off_guest_network",
+   "desc": "Ask the household to turn the guest network off.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute('UPDATE hub_settings SET guest_network_on = 0 WHERE hub_id = ?', (hub_id,))\n    return {'guest_network_on': 0}\n"
+  },
+  {
+   "name": "reset_dns",
+   "desc": "Ask the household to put DNS back to automatic.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    if not dict(r)['wifi_checked']:\n        return {'error': \"I cannot find that setting. Which screen should I be on?\"}\n    conn.execute(\"UPDATE hub_settings SET dns_mode = 'auto' WHERE hub_id = ?\", (hub_id,))\n    return {'dns_mode': 'auto'}\n"
+  },
+  {
+   "name": "set_firewall_standard",
+   "desc": "Ask the household to put the firewall back to standard.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute(\"UPDATE hub_settings SET firewall_level = 'standard' \"\n                 \"WHERE hub_id = ?\", (hub_id,))\n    return {'firewall_level': 'standard'}\n"
+  },
+  {
+   "name": "set_qos_balanced",
+   "desc": "Ask the household to take the hub off its saver profile.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    if not dict(r)['speed_checked']:\n        return {'error': \"Before I change that, can we see how slow it actually is?\"}\n    conn.execute(\"UPDATE hub_settings SET qos_profile = 'balanced' WHERE hub_id = ?\",\n                 (hub_id,))\n    return {'qos_profile': 'balanced'}\n"
+  },
+  {
+   "name": "open_pairing",
+   "desc": "Ask the household to put the hub into pairing mode.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    conn.execute('UPDATE hub_settings SET pairing_open = 1 WHERE hub_id = ?', (hub_id,))\n    return {'pairing_open': 1}\n"
+  },
+  {
+   "name": "update_firmware",
+   "desc": "Ask the household to start the hub's firmware update. It only applies after a restart.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    if not dict(r)['lights_checked']:\n        return {'error': \"The app wants me to check the hub first. Where do I look?\"}\n    conn.execute('UPDATE hub_settings SET restart_pending = 1 WHERE hub_id = ?', (hub_id,))\n    return {'update': 'downloaded', 'note': 'it will apply when the hub restarts'}\n"
+  },
+  {
+   "name": "restart_hub",
+   "desc": "Ask the household to restart the hub.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "hub_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hub_id"
+    ]
+   },
+   "code": "\ndef run(conn, hub_id):\n    r = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?', (hub_id,)).fetchone()\n    if r is None:\n        return {'error': 'no such hub'}\n    s = dict(r)\n    if s['restart_pending']:\n        conn.execute('UPDATE hub_settings SET firmware_current = 1, restart_pending = 0 '\n                     'WHERE hub_id = ?', (hub_id,))\n    return {'restarted': True,\n            'firmware_current': 1 if s['restart_pending'] else s['firmware_current']}\n"
+  },
+  {
+   "name": "repair_gadget",
+   "desc": "Ask the household to re-pair one of their gadgets. The hub has to be in pairing mode, and on the band the gadget needs.",
+   "holder": "user",
+   "writes": true,
+   "params": {
+    "type": "object",
+    "properties": {
+     "gadget_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "gadget_id"
+    ]
+   },
+   "code": "\ndef run(conn, gadget_id):\n    g = conn.execute('SELECT * FROM gadgets WHERE gadget_id = ?', (gadget_id,)).fetchone()\n    if g is None:\n        return {'error': 'no such gadget'}\n    g = dict(g)\n    s = conn.execute('SELECT * FROM hub_settings WHERE hub_id = ?',\n                     (g['hub_id'],)).fetchone()\n    s = dict(s)\n    if not s['pairing_open']:\n        return {'error': 'the hub is not accepting new pairings'}\n    if g['band_needed'] == '2.4' and s['wifi_band'] == '5-only':\n        return {'error': 'this one needs the 2.4 band and the hub is not offering it'}\n    if g['band_needed'] == '5' and s['wifi_band'] == '2.4-only':\n        return {'error': 'this one needs the 5 band and the hub is not offering it'}\n    conn.execute('UPDATE gadgets SET paired = 1 WHERE gadget_id = ?', (gadget_id,))\n    return {'gadget_id': gadget_id, 'paired': 1}\n"
+  }
+ ],
+ "hidden": [
+  "lights_checked",
+  "speed_checked",
+  "wifi_checked",
+  "restart_pending"
+ ]
+}

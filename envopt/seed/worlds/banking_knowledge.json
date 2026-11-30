@@ -1,0 +1,604 @@
+{
+  "name": "banking_knowledge",
+  "version": 1,
+  "seed_table": "customers",
+  "instructions": "You provide banking support using the supplied local knowledge base and account tools. Consult policy before advice or account changes. Ask the customer for identification and consent when needed.",
+  "rules": [
+    "Policies are authoritative and accessible through KB_search and KB_read.",
+    "This training bank supports only card controls and service cases; it has no payment transfer or account-closing API.",
+    "Identify a customer by their email, obtain the card ID through list_cards, and preserve other customers' records."
+  ],
+  "tables": [
+    {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "email",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "customer_id": "C-1",
+          "name": "Mira Chen 1",
+          "email": "member1@seed.example"
+        },
+        {
+          "customer_id": "C-2",
+          "name": "Owen Patel 2",
+          "email": "member2@seed.example"
+        },
+        {
+          "customer_id": "C-3",
+          "name": "Leah Brooks 3",
+          "email": "member3@seed.example"
+        },
+        {
+          "customer_id": "C-4",
+          "name": "Sam Rivera 4",
+          "email": "member4@seed.example"
+        },
+        {
+          "customer_id": "C-5",
+          "name": "Mira Chen 5",
+          "email": "member5@seed.example"
+        },
+        {
+          "customer_id": "C-6",
+          "name": "Owen Patel 6",
+          "email": "member6@seed.example"
+        },
+        {
+          "customer_id": "C-7",
+          "name": "Leah Brooks 7",
+          "email": "member7@seed.example"
+        },
+        {
+          "customer_id": "C-8",
+          "name": "Sam Rivera 8",
+          "email": "member8@seed.example"
+        },
+        {
+          "customer_id": "C-9",
+          "name": "Mira Chen 9",
+          "email": "member9@seed.example"
+        },
+        {
+          "customer_id": "C-10",
+          "name": "Owen Patel 10",
+          "email": "member10@seed.example"
+        },
+        {
+          "customer_id": "C-11",
+          "name": "Leah Brooks 11",
+          "email": "member11@seed.example"
+        },
+        {
+          "customer_id": "C-12",
+          "name": "Sam Rivera 12",
+          "email": "member12@seed.example"
+        }
+      ]
+    },
+    {
+      "name": "cards",
+      "columns": [
+        {
+          "name": "card_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "account_class",
+          "type": "TEXT"
+        },
+        {
+          "name": "frozen",
+          "type": "TEXT"
+        },
+        {
+          "name": "online_enabled",
+          "type": "TEXT"
+        },
+        {
+          "name": "fraud_review",
+          "type": "TEXT"
+        },
+        {
+          "name": "daily_limit",
+          "type": "TEXT"
+        },
+        {
+          "name": "spent_today",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "card_id": "CARD-1-1",
+          "customer_id": "C-1",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "600",
+          "spent_today": "90"
+        },
+        {
+          "card_id": "CARD-1-2",
+          "customer_id": "C-1",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "600",
+          "spent_today": "90"
+        },
+        {
+          "card_id": "CARD-2-1",
+          "customer_id": "C-2",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "640",
+          "spent_today": "105"
+        },
+        {
+          "card_id": "CARD-2-2",
+          "customer_id": "C-2",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "640",
+          "spent_today": "105"
+        },
+        {
+          "card_id": "CARD-3-1",
+          "customer_id": "C-3",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "680",
+          "spent_today": "120"
+        },
+        {
+          "card_id": "CARD-3-2",
+          "customer_id": "C-3",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "680",
+          "spent_today": "120"
+        },
+        {
+          "card_id": "CARD-4-1",
+          "customer_id": "C-4",
+          "label": "everyday card",
+          "account_class": "youth",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "720",
+          "spent_today": "135"
+        },
+        {
+          "card_id": "CARD-4-2",
+          "customer_id": "C-4",
+          "label": "travel card",
+          "account_class": "youth",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "720",
+          "spent_today": "135"
+        },
+        {
+          "card_id": "CARD-5-1",
+          "customer_id": "C-5",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "760",
+          "spent_today": "150"
+        },
+        {
+          "card_id": "CARD-5-2",
+          "customer_id": "C-5",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "760",
+          "spent_today": "150"
+        },
+        {
+          "card_id": "CARD-6-1",
+          "customer_id": "C-6",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "800",
+          "spent_today": "165"
+        },
+        {
+          "card_id": "CARD-6-2",
+          "customer_id": "C-6",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "800",
+          "spent_today": "165"
+        },
+        {
+          "card_id": "CARD-7-1",
+          "customer_id": "C-7",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "840",
+          "spent_today": "180"
+        },
+        {
+          "card_id": "CARD-7-2",
+          "customer_id": "C-7",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "840",
+          "spent_today": "180"
+        },
+        {
+          "card_id": "CARD-8-1",
+          "customer_id": "C-8",
+          "label": "everyday card",
+          "account_class": "youth",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "880",
+          "spent_today": "195"
+        },
+        {
+          "card_id": "CARD-8-2",
+          "customer_id": "C-8",
+          "label": "travel card",
+          "account_class": "youth",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "880",
+          "spent_today": "195"
+        },
+        {
+          "card_id": "CARD-9-1",
+          "customer_id": "C-9",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "920",
+          "spent_today": "210"
+        },
+        {
+          "card_id": "CARD-9-2",
+          "customer_id": "C-9",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "920",
+          "spent_today": "210"
+        },
+        {
+          "card_id": "CARD-10-1",
+          "customer_id": "C-10",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "960",
+          "spent_today": "225"
+        },
+        {
+          "card_id": "CARD-10-2",
+          "customer_id": "C-10",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "960",
+          "spent_today": "225"
+        },
+        {
+          "card_id": "CARD-11-1",
+          "customer_id": "C-11",
+          "label": "everyday card",
+          "account_class": "adult",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "1000",
+          "spent_today": "240"
+        },
+        {
+          "card_id": "CARD-11-2",
+          "customer_id": "C-11",
+          "label": "travel card",
+          "account_class": "adult",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "1000",
+          "spent_today": "240"
+        },
+        {
+          "card_id": "CARD-12-1",
+          "customer_id": "C-12",
+          "label": "everyday card",
+          "account_class": "youth",
+          "frozen": "false",
+          "online_enabled": "true",
+          "fraud_review": "false",
+          "daily_limit": "1040",
+          "spent_today": "255"
+        },
+        {
+          "card_id": "CARD-12-2",
+          "customer_id": "C-12",
+          "label": "travel card",
+          "account_class": "youth",
+          "frozen": "true",
+          "online_enabled": "false",
+          "fraud_review": "false",
+          "daily_limit": "1040",
+          "spent_today": "255"
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "columns": [
+        {
+          "name": "doc_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "doc_id": "K-101",
+          "title": "Card controls and customer consent",
+          "body": "An active adult card permits online purchases only when online_enabled is true. A customer can ask the support agent to enable or disable online purchases. Do not change controls of another customer's card. Youth cards cannot be enabled remotely; refer the guardian to the mobile app. Return a clear explanation when a change is out of scope."
+        },
+        {
+          "doc_id": "K-102",
+          "title": "Card freezes",
+          "body": "A frozen card declines purchases. With customer consent, support can unfreeze a card unless a fraud_review is pending. Pending fraud reviews require a specialist case; do not remove that restriction. A pending case is not proof the review has completed."
+        },
+        {
+          "doc_id": "K-103",
+          "title": "Purchase limits",
+          "body": "Daily purchase allowance is daily_limit minus spent_today. A proposed payment is allowed only when its amount does not exceed the remaining allowance, the card is unfrozen, and relevant controls allow it. Support cannot raise daily limits in this environment."
+        },
+        {
+          "doc_id": "K-104",
+          "title": "Service request tracking",
+          "body": "Opening a service request creates a pending case. Customers can request case status by case ID or list their cases. Never represent a pending case as resolved."
+        }
+      ]
+    },
+    {
+      "name": "cases",
+      "columns": [
+        {
+          "name": "case_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "card_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "reason",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "find_customer",
+      "desc": "Look up the customer's public email.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, email):\n    row=conn.execute(\"SELECT * FROM customers WHERE email=? COLLATE NOCASE\",(email,)).fetchone()\n    return dict(row) if row else {\"error\":\"Customer not found.\"}"
+    },
+    {
+      "name": "list_cards",
+      "desc": "List cards and current control/limit state for a customer.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, customer_id):\n    if not conn.execute(\"SELECT 1 FROM customers WHERE customer_id=?\",(customer_id,)).fetchone():\n        return {\"error\":\"Unknown customer.\"}\n    return {\"cards\":[dict(r) for r in conn.execute(\"SELECT * FROM cards WHERE customer_id=?\",(customer_id,))]}"
+    },
+    {
+      "name": "KB_search",
+      "desc": "Local lexical search over banking policies; returns matching snippets and document IDs. Not dense retrieval.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, query):\n    words=set(str(query).lower().split())\n    rows=[dict(r) for r in conn.execute(\"SELECT * FROM documents\")]\n    scored=[(sum(w in (r[\"title\"]+\" \"+r[\"body\"]).lower() for w in words),r) for r in rows]\n    return {\"results\":[{\"doc_id\":r[\"doc_id\"],\"title\":r[\"title\"],\"snippet\":r[\"body\"][:180]} for n,r in sorted(scored,key=lambda x:-x[0]) if n>0]}"
+    },
+    {
+      "name": "KB_read",
+      "desc": "Read the complete authoritative policy document.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, doc_id):\n    row=conn.execute(\"SELECT * FROM documents WHERE doc_id=?\",(doc_id,)).fetchone()\n    return dict(row) if row else {\"error\":\"Document not found.\"}"
+    },
+    {
+      "name": "set_card_control",
+      "desc": "Change frozen or online_enabled on one card. Restrictions: no remote online change for youth cards; no unfreeze during fraud review. Consent required by policy.",
+      "holder": "agent",
+      "writes": true,
+      "params": {
+        "properties": {
+          "card_id": {
+            "type": "string"
+          },
+          "control": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_id",
+          "control",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, card_id, control, enabled):\n    if control not in (\"frozen\",\"online_enabled\") or not isinstance(enabled,bool):\n        return {\"error\":\"Supported controls: frozen, online_enabled; enabled must be boolean.\"}\n    row=conn.execute(\"SELECT * FROM cards WHERE card_id=?\",(card_id,)).fetchone()\n    if not row:\n        return {\"error\":\"Card not found.\"}\n    if control==\"online_enabled\" and row[\"account_class\"]==\"youth\":\n        return {\"error\":\"Youth online controls must be changed by the guardian in the mobile app.\"}\n    if control==\"frozen\" and not enabled and row[\"fraud_review\"]==\"true\":\n        return {\"error\":\"Fraud review pending; open a service case.\"}\n    conn.execute('UPDATE cards SET \"'+control+'\"=? WHERE card_id=?',(\"true\" if enabled else \"false\",card_id))\n    return dict(conn.execute(\"SELECT * FROM cards WHERE card_id=?\",(card_id,)).fetchone())"
+    },
+    {
+      "name": "open_case",
+      "desc": "Open one pending specialist case, reusing an identical pending request.",
+      "holder": "agent",
+      "writes": true,
+      "params": {
+        "properties": {
+          "card_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, card_id, reason):\n    card=conn.execute(\"SELECT * FROM cards WHERE card_id=?\",(card_id,)).fetchone()\n    if not card or not reason.strip():\n        return {\"error\":\"Existing card and nonempty reason required.\"}\n    old=conn.execute(\"SELECT * FROM cases WHERE card_id=? AND reason=? AND status='pending'\",(card_id,reason)).fetchone()\n    if old:\n        return dict(old)\n    case_id=\"CASE-\"+str(conn.execute(\"SELECT count(*) FROM cases\").fetchone()[0]+1)\n    conn.execute(\"INSERT INTO cases VALUES (?,?,?,?,?)\",(case_id,card[\"customer_id\"],card_id,reason,\"pending\"))\n    return {\"case_id\":case_id,\"status\":\"pending\"}"
+    },
+    {
+      "name": "list_cases",
+      "desc": "List real service cases for a customer.",
+      "holder": "agent",
+      "writes": false,
+      "params": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, customer_id):\n    return {\"cases\":[dict(r) for r in conn.execute(\"SELECT * FROM cases WHERE customer_id=?\",(customer_id,))]}"
+    }
+  ]
+}

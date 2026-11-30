@@ -1,0 +1,56 @@
+host: 127.0.0.1
+port: 8977
+default_pods: 1
+default_benchmark: tau2
+benchmarks_dir: benchmarks
+sft_config: sft_config.yaml
+rl_config: rl/config.yaml
+
+generation:
+  task_concurrency: 32
+  policy_concurrency: 64
+  judge_model: gpt-6.1-terra
+  judge_temperature: 0.0
+  judge_reasoning: none
+
+evolver:
+  mode: persistent_planner
+  model: gpt-6.1-terra
+  concurrency: 20
+  environment_budget: 20
+  trajectory_concurrency: 48
+  merge_concurrency: 48
+  analysis_max_skipped_trajectories: 2
+  max_tokens: 32768
+  reasoning_effort: high
+  stream_json: true
+  planner_model: gpt-6.2-astra
+  planner_reasoning_effort: high
+  session_timeout_seconds: 3600
+  feedback_contract: decision_brief_v1
+  distribution_contract: target_distribution_v1
+  world_agent:
+    protocol: persistent_world_v1
+    verifier_contract: final_binary_v1
+    target_review: linked_dev_v1
+    semantic_calibration: runtime_verifier_v1
+    reviewer:
+      protocol: world_review_session_v1
+      timeout_seconds: 240
+    behavior_probe:
+      protocol: behavior_probe_v1
+      samples: 8
+      concurrency: 64
+      require_reward_variation: false
+    model: gpt-6.1-terra
+    reasoning_effort: high
+    timeout_seconds: 1200
+    max_checks: 12
+    max_reviews: 3
+    max_selected_environments: 16
+  construction_budget:
+    minimum_tasks: 80
+    max_refills: 60
+    max_candidates: 60
+    timeout_seconds: 7200
+  experience_max_words: 1500

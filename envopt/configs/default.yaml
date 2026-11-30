@@ -1,0 +1,23 @@
+user_model: gpt-6.1-terra
+model:    gpt-6.1-terra
+base_url: http://127.0.0.1:8812/v1
+user_base_url: http://127.0.0.1:8812/v1
+student:  gpt-5-mini
+
+k:        8
+budget:   150
+workers:  8
+
+max_turns: 24
+
+dead:      0
+mastered:  1
+
+retries:    2
+rows_shown: 8
+
+temperature:      1.0
+user_temperature: 0.0
+user_reasoning: none
+timeout:          180
+tries:            3

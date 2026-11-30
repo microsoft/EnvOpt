@@ -1,0 +1,1279 @@
+{
+  "name": "automation_support",
+  "version": 2,
+  "seed_table": "organizations",
+  "tables": [
+    {
+      "name": "organizations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "tier",
+          "type": "TEXT"
+        },
+        {
+          "name": "blocked",
+          "type": "INTEGER"
+        }
+      ],
+      "rows": [
+        {
+          "id": "org-1",
+          "name": "Aster Works",
+          "tier": "Premium",
+          "blocked": false
+        },
+        {
+          "id": "org-2",
+          "name": "Birch Systems",
+          "tier": "Standard",
+          "blocked": false
+        },
+        {
+          "id": "org-3",
+          "name": "Cobalt Studio",
+          "tier": "Premium",
+          "blocked": false
+        },
+        {
+          "id": "org-4",
+          "name": "Drift Labs",
+          "tier": "Standard",
+          "blocked": true
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "authority",
+          "type": "TEXT"
+        },
+        {
+          "name": "issued_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "id": "policy-current",
+          "title": "support current operating policy",
+          "body": "Triage unprocessed bug tickets into engineering issues, excluding blocked organizations and duplicates. Premium accounts with High severity have a 4-hour SLA; other accounts have 24 hours. Record the linked issue ID and notify engineering only about processed tickets.",
+          "authority": "Support Operations",
+          "issued_at": "2026-08-20T09:00:00Z",
+          "status": "Current"
+        },
+        {
+          "id": "policy-old",
+          "title": "support archived operating policy",
+          "body": "This version is archived. Consult the current operating policy before taking any action.",
+          "authority": "Support Operations",
+          "issued_at": "2026-06-01T09:00:00Z",
+          "status": "Archived"
+        },
+        {
+          "id": "policy-unrelated",
+          "title": "Office catering calendar",
+          "body": "Lunch reservations close at noon. This is not a business operations policy.",
+          "authority": "Facilities",
+          "issued_at": "2026-08-22T09:00:00Z",
+          "status": "Current"
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "from",
+          "type": "TEXT"
+        },
+        {
+          "name": "to",
+          "type": "TEXT"
+        },
+        {
+          "name": "subject",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "date",
+          "type": "TEXT"
+        },
+        {
+          "name": "thread_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "id": "mail-policy",
+          "from": "support-ops@seed.example",
+          "to": "support@seed.example",
+          "subject": "Current support operating policy",
+          "body": "Triage unprocessed bug tickets into engineering issues, excluding blocked organizations and duplicates. Premium accounts with High severity have a 4-hour SLA; other accounts have 24 hours. Record the linked issue ID and notify engineering only about processed tickets. Policy document ID: policy-current.",
+          "date": "2026-08-20T09:05:00Z",
+          "thread_id": "policy-thread"
+        },
+        {
+          "id": "mail-unrelated",
+          "from": "events@seed.example",
+          "to": "support@seed.example",
+          "subject": "Team calendar",
+          "body": "Our next social meeting is in September; this is not workflow authorization.",
+          "date": "2026-08-21T11:00:00Z",
+          "thread_id": "social-thread"
+        }
+      ]
+    },
+    {
+      "name": "sent_emails",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "to",
+          "type": "TEXT"
+        },
+        {
+          "name": "subject",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "cc",
+          "type": "TEXT"
+        },
+        {
+          "name": "bcc",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "slack_messages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "channel",
+          "type": "TEXT"
+        },
+        {
+          "name": "text",
+          "type": "TEXT"
+        },
+        {
+          "name": "thread_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "notes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "parent_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "tickets",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "subject",
+          "type": "TEXT"
+        },
+        {
+          "name": "type",
+          "type": "TEXT"
+        },
+        {
+          "name": "severity",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "issue_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "customer_email",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ticket-1",
+          "organization_id": "org-1",
+          "subject": "Export problem 1",
+          "type": "Bug",
+          "severity": "High",
+          "status": "New",
+          "issue_id": "",
+          "customer_email": "customer1@seed.example"
+        },
+        {
+          "id": "ticket-2",
+          "organization_id": "org-2",
+          "subject": "Export problem 2",
+          "type": "Bug",
+          "severity": "Low",
+          "status": "New",
+          "issue_id": "",
+          "customer_email": "customer2@seed.example"
+        },
+        {
+          "id": "ticket-3",
+          "organization_id": "org-3",
+          "subject": "Export problem 3",
+          "type": "Question",
+          "severity": "High",
+          "status": "New",
+          "issue_id": "",
+          "customer_email": "customer3@seed.example"
+        },
+        {
+          "id": "ticket-4",
+          "organization_id": "org-4",
+          "subject": "Export problem 4",
+          "type": "Bug",
+          "severity": "Low",
+          "status": "New",
+          "issue_id": "",
+          "customer_email": "customer4@seed.example"
+        }
+      ]
+    },
+    {
+      "name": "issues",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "ticket_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "summary",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "sla_hours",
+          "type": "INTEGER"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "maintenance",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "start",
+          "type": "TEXT"
+        },
+        {
+          "name": "end",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "notify",
+          "type": "INTEGER"
+        }
+      ],
+      "rows": [
+        {
+          "id": "window-1",
+          "organization_id": "org-1",
+          "start": "2026-09-15T01:00:00Z",
+          "end": "2026-09-15T02:00:00Z",
+          "status": "Scheduled",
+          "notify": true
+        },
+        {
+          "id": "window-2",
+          "organization_id": "org-2",
+          "start": "2026-09-15T01:00:00Z",
+          "end": "2026-09-15T02:00:00Z",
+          "status": "Scheduled",
+          "notify": false
+        },
+        {
+          "id": "window-3",
+          "organization_id": "org-3",
+          "start": "2026-09-15T01:00:00Z",
+          "end": "2026-09-15T02:00:00Z",
+          "status": "Scheduled",
+          "notify": true
+        },
+        {
+          "id": "window-4",
+          "organization_id": "org-4",
+          "start": "2026-09-15T01:00:00Z",
+          "end": "2026-09-15T02:00:00Z",
+          "status": "Cancelled",
+          "notify": true
+        }
+      ]
+    },
+    {
+      "name": "api_catalog",
+      "columns": [
+        {
+          "name": "endpoint_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "method",
+          "type": "TEXT"
+        },
+        {
+          "name": "url",
+          "type": "TEXT"
+        },
+        {
+          "name": "resource",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "fields",
+          "type": "TEXT"
+        },
+        {
+          "name": "required",
+          "type": "TEXT"
+        },
+        {
+          "name": "parameters",
+          "type": "TEXT"
+        },
+        {
+          "name": "response",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "endpoint_id": "workspace.organizations.list",
+          "method": "GET",
+          "url": "https://api.workspace.example/v1/organizations",
+          "resource": "organizations",
+          "description": "List and search organizations records. Service: workspace. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "name": "string",
+            "tier": "string",
+            "blocked": "boolean"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "name": "string",
+            "tier": "string",
+            "blocked": "boolean",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "workspace.organizations.get",
+          "method": "GET",
+          "url": "https://api.workspace.example/v1/organizations/{record_id}",
+          "resource": "organizations",
+          "description": "Read one organizations record. Service: workspace. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "name": "string",
+            "tier": "string",
+            "blocked": "boolean"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "name": "string",
+            "tier": "string",
+            "blocked": "boolean",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_drive.documents.list",
+          "method": "GET",
+          "url": "https://api.google_drive.example/v1/documents",
+          "resource": "documents",
+          "description": "List and search documents records. Service: google_drive. Domain: support. Documents, files, policy revisions and authoritative operating guidance. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "title": "string",
+            "body": "string",
+            "authority": "string",
+            "issued_at": "string",
+            "status": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "title": "string",
+            "body": "string",
+            "authority": "string",
+            "issued_at": "string",
+            "status": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "google_drive.documents.get",
+          "method": "GET",
+          "url": "https://api.google_drive.example/v1/documents/{record_id}",
+          "resource": "documents",
+          "description": "Read one documents record. Service: google_drive. Domain: support. Documents, files, policy revisions and authoritative operating guidance. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "title": "string",
+            "body": "string",
+            "authority": "string",
+            "issued_at": "string",
+            "status": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "title": "string",
+            "body": "string",
+            "authority": "string",
+            "issued_at": "string",
+            "status": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "gmail.inbox.list",
+          "method": "GET",
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+          "resource": "inbox",
+          "description": "List and search inbox records. Service: gmail. Domain: support. Email messages, policy announcements and correspondence. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "from": "string",
+            "to": "string",
+            "subject": "string",
+            "body": "string",
+            "date": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "from": "string",
+            "to": "string",
+            "subject": "string",
+            "body": "string",
+            "date": "string",
+            "thread_id": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "gmail.inbox.get",
+          "method": "GET",
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/{record_id}",
+          "resource": "inbox",
+          "description": "Read one inbox record. Service: gmail. Domain: support. Email messages, policy announcements and correspondence. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "from": "string",
+            "to": "string",
+            "subject": "string",
+            "body": "string",
+            "date": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "from": "string",
+            "to": "string",
+            "subject": "string",
+            "body": "string",
+            "date": "string",
+            "thread_id": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "gmail.sent_emails.post",
+          "method": "POST",
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+          "resource": "sent_emails",
+          "description": "Send Gmail email; body.raw is a base64url RFC 5322 message, not plain text. Service: gmail. Domain: support. Email delivery and recipient notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "to": "string",
+            "subject": "string",
+            "body": "string",
+            "cc": "string",
+            "bcc": "string"
+          },
+          "required": [
+            "to",
+            "subject",
+            "body"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "slack.slack_messages.list",
+          "method": "GET",
+          "url": "https://api.slack.example/v1/slack_messages",
+          "resource": "slack_messages",
+          "description": "List and search slack_messages records. Service: slack. Domain: support. Team channel messages and notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "slack.slack_messages.get",
+          "method": "GET",
+          "url": "https://api.slack.example/v1/slack_messages/{record_id}",
+          "resource": "slack_messages",
+          "description": "Read one slack_messages record. Service: slack. Domain: support. Team channel messages and notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "slack.slack_messages.post",
+          "method": "POST",
+          "url": "https://api.slack.example/v1/slack_messages",
+          "resource": "slack_messages",
+          "description": "Create slack_messages. Service: slack. Domain: support. Team channel messages and notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string"
+          },
+          "required": [
+            "channel",
+            "text"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "slack.slack_messages.patch",
+          "method": "PATCH",
+          "url": "https://api.slack.example/v1/slack_messages/{record_id}",
+          "resource": "slack_messages",
+          "description": "Update slack_messages. Service: slack. Domain: support. Team channel messages and notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "slack.slack_messages.delete",
+          "method": "DELETE",
+          "url": "https://api.slack.example/v1/slack_messages/{record_id}",
+          "resource": "slack_messages",
+          "description": "Delete slack_messages. Service: slack. Domain: support. Team channel messages and notifications. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "channel": "string",
+            "text": "string",
+            "thread_id": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.notes.list",
+          "method": "GET",
+          "url": "https://api.google_sheets.example/v1/notes",
+          "resource": "notes",
+          "description": "List and search notes records. Service: google_sheets. Domain: support. Spreadsheet tracker rows, durable records and notes. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "google_sheets.notes.get",
+          "method": "GET",
+          "url": "https://api.google_sheets.example/v1/notes/{record_id}",
+          "resource": "notes",
+          "description": "Read one notes record. Service: google_sheets. Domain: support. Spreadsheet tracker rows, durable records and notes. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.notes.post",
+          "method": "POST",
+          "url": "https://api.google_sheets.example/v1/notes",
+          "resource": "notes",
+          "description": "Create notes. Service: google_sheets. Domain: support. Spreadsheet tracker rows, durable records and notes. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string"
+          },
+          "required": [
+            "parent_id",
+            "body"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.notes.patch",
+          "method": "PATCH",
+          "url": "https://api.google_sheets.example/v1/notes/{record_id}",
+          "resource": "notes",
+          "description": "Update notes. Service: google_sheets. Domain: support. Spreadsheet tracker rows, durable records and notes. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.notes.delete",
+          "method": "DELETE",
+          "url": "https://api.google_sheets.example/v1/notes/{record_id}",
+          "resource": "notes",
+          "description": "Delete notes. Service: google_sheets. Domain: support. Spreadsheet tracker rows, durable records and notes. Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "parent_id": "string",
+            "body": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "zendesk.tickets.list",
+          "method": "GET",
+          "url": "https://api.zendesk.example/v1/tickets",
+          "resource": "tickets",
+          "description": "List and search tickets records. Service: zendesk. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "zendesk.tickets.get",
+          "method": "GET",
+          "url": "https://api.zendesk.example/v1/tickets/{record_id}",
+          "resource": "tickets",
+          "description": "Read one tickets record. Service: zendesk. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "zendesk.tickets.post",
+          "method": "POST",
+          "url": "https://api.zendesk.example/v1/tickets",
+          "resource": "tickets",
+          "description": "Create tickets. Service: zendesk. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string"
+          },
+          "required": [
+            "organization_id",
+            "subject",
+            "type",
+            "severity"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "zendesk.tickets.patch",
+          "method": "PATCH",
+          "url": "https://api.zendesk.example/v1/tickets/{record_id}",
+          "resource": "tickets",
+          "description": "Update tickets. Service: zendesk. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "zendesk.tickets.delete",
+          "method": "DELETE",
+          "url": "https://api.zendesk.example/v1/tickets/{record_id}",
+          "resource": "tickets",
+          "description": "Delete tickets. Service: zendesk. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "subject": "string",
+            "type": "string",
+            "severity": "string",
+            "status": "string",
+            "issue_id": "string",
+            "customer_email": "string"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "jira.issues.list",
+          "method": "GET",
+          "url": "https://api.jira.example/v1/issues",
+          "resource": "issues",
+          "description": "List and search issues records. Service: jira. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "jira.issues.get",
+          "method": "GET",
+          "url": "https://api.jira.example/v1/issues/{record_id}",
+          "resource": "issues",
+          "description": "Read one issues record. Service: jira. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "jira.issues.post",
+          "method": "POST",
+          "url": "https://api.jira.example/v1/issues",
+          "resource": "issues",
+          "description": "Create issues. Service: jira. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer"
+          },
+          "required": [
+            "organization_id",
+            "ticket_id",
+            "summary",
+            "sla_hours"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "jira.issues.patch",
+          "method": "PATCH",
+          "url": "https://api.jira.example/v1/issues/{record_id}",
+          "resource": "issues",
+          "description": "Update issues. Service: jira. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "jira.issues.delete",
+          "method": "DELETE",
+          "url": "https://api.jira.example/v1/issues/{record_id}",
+          "resource": "issues",
+          "description": "Delete issues. Service: jira. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "ticket_id": "string",
+            "summary": "string",
+            "status": "string",
+            "sla_hours": "integer"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.maintenance.list",
+          "method": "GET",
+          "url": "https://api.google_sheets.example/v1/maintenance",
+          "resource": "maintenance",
+          "description": "List and search maintenance records. Service: google_sheets. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "{records: [...], count, next_offset}"
+        },
+        {
+          "endpoint_id": "google_sheets.maintenance.get",
+          "method": "GET",
+          "url": "https://api.google_sheets.example/v1/maintenance/{record_id}",
+          "resource": "maintenance",
+          "description": "Read one maintenance record. Service: google_sheets. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean"
+          },
+          "required": [],
+          "parameters": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean",
+            "q": "case-insensitive substring in the record; not SQL or provider query syntax",
+            "limit": "1..100, default 50",
+            "offset": "nonnegative offset"
+          },
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.maintenance.post",
+          "method": "POST",
+          "url": "https://api.google_sheets.example/v1/maintenance",
+          "resource": "maintenance",
+          "description": "Create maintenance. Service: google_sheets. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean"
+          },
+          "required": [
+            "organization_id",
+            "start",
+            "end",
+            "status"
+          ],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.maintenance.patch",
+          "method": "PATCH",
+          "url": "https://api.google_sheets.example/v1/maintenance/{record_id}",
+          "resource": "maintenance",
+          "description": "Update maintenance. Service: google_sheets. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        },
+        {
+          "endpoint_id": "google_sheets.maintenance.delete",
+          "method": "DELETE",
+          "url": "https://api.google_sheets.example/v1/maintenance/{record_id}",
+          "resource": "maintenance",
+          "description": "Delete maintenance. Service: google_sheets. Domain: support.  Query filters are documented literal field equality; unsupported filters produce errors.",
+          "fields": {
+            "id": "string",
+            "organization_id": "string",
+            "start": "string",
+            "end": "string",
+            "status": "string",
+            "notify": "boolean"
+          },
+          "required": [],
+          "parameters": {},
+          "response": "Record on GET; {id, success, record} on create/update; {id, deleted} on delete."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "api_search",
+      "params": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "desc": "Search the connected API documentation by service, resource, and action. Documentation describes endpoints, not the current business records or policy.",
+      "code": "def _catalog(conn):\n    return [dict(row) for row in conn.execute('SELECT * FROM api_catalog ORDER BY endpoint_id')]\n\ndef _document(row):\n    fields = json.loads(row['fields'])\n    required = json.loads(row['required'])\n    if row['resource'] == 'sent_emails':\n        fields, required = {'raw': 'base64url RFC 5322 email with To, Subject, blank line and body'}, ['raw']\n    return {'id': row['endpoint_id'], 'method': row['method'], 'url': row['url'],\n            'description': row['description'], 'parameters': json.loads(row['parameters']),\n            'request': {'fields': fields, 'required': required},\n            'response': row['response']}\n\ndef _words(text):\n    words = ''.join(char.lower() if char.isalnum() else ' ' for char in str(text)).split()\n    return {word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word\n            for word in words if len(word) > 1}\n\ndef api_search(conn, query, top_k=5):\n    words = _words(query)\n    documents = []\n    frequencies = {}\n    for row in _catalog(conn):\n        names = _words(row['endpoint_id'] + ' ' + row['resource'] + ' ' + row['url'].replace('{record_id}', ''))\n        fields = _words(' '.join(json.loads(row['fields'])))\n        description = _words(row['description'])\n        documents.append((row, names, fields, description))\n        for word in names | fields | description:\n            frequencies[word] = frequencies.get(word, 0) + 1\n    scored = []\n    for row, names, fields, description in documents:\n        score = sum((4 * (word in names) + 2 * (word in fields) + (word in description))\n                    / (1 + frequencies.get(word, 0)) for word in words)\n        if score:\n            scored.append((score, row))\n    # Query relevance wins; otherwise expose an ID-free read before a write or\n    # an endpoint requiring an as-yet-undiscovered record ID. No task/row data.\n    scored.sort(key=lambda pair: (-pair[0], pair[1]['method'] != 'GET',\n                                  '{record_id}' in pair[1]['url'], pair[1]['endpoint_id']))\n    results = [_document(row) for score, row in scored[:top_k]]\n    return {'results': results, 'count': len(results)}\nrun = api_search\n"
+    },
+    {
+      "name": "api_fetch",
+      "writes": true,
+      "params": {
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "params": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "url"
+        ]
+      },
+      "desc": "Execute the discovered API locally. Use its exact method, URL, documented filters and fields; params/body accept JSON object strings, objects or null. Errors do not perform writes.",
+      "code": "def _object(value):\n    if value is None or value == '':\n        return {}\n    if isinstance(value, str):\n        value = json.loads(value)\n    if not isinstance(value, dict):\n        raise ValueError('params and body must be JSON objects, JSON object strings, or null')\n    return value\n\ndef _catalog(conn):\n    return [dict(row) for row in conn.execute('SELECT * FROM api_catalog ORDER BY endpoint_id')]\n\ndef _row(row, fields):\n    result = dict(row)\n    for key, kind in fields.items():\n        if kind in ('array', 'object') and isinstance(result.get(key), str):\n            result[key] = json.loads(result[key])\n        elif kind == 'boolean' and result.get(key) is not None:\n            result[key] = bool(result[key])\n    return result\n\ndef _matches(row, filters):\n    for field, wanted in filters.items():\n        if field in ('q', 'limit', 'offset'):\n            continue\n        actual = row.get(field)\n        if isinstance(actual, (dict, list)):\n            if actual != wanted:\n                return False\n        elif str(actual).lower() != str(wanted).lower():\n            return False\n    query = str(filters.get('q', '')).lower().strip()\n    return not query or query in json.dumps(row, ensure_ascii=False).lower()\n\ndef _email(raw):\n    text = base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)).decode('utf-8')\n    text = text.replace('\\r\\n', '\\n')\n    headers, separator, body = text.partition('\\n\\n')\n    if not separator:\n        raise ValueError('raw must encode an email with headers, a blank line, and body')\n    fields = {}\n    for line in headers.splitlines():\n        key, colon, value = line.partition(':')\n        if colon:\n            fields[key.lower()] = value.strip()\n    if not fields.get('to') or not fields.get('subject') or not body.strip():\n        raise ValueError('Email needs To, Subject, and a nonempty body')\n    return {'to': fields['to'], 'subject': fields['subject'], 'body': body,\n            'cc': fields.get('cc', ''), 'bcc': fields.get('bcc', '')}\n\ndef api_fetch(conn, method, url, params=None, body=None):\n    try:\n        params, body = _object(params), _object(body)\n        parsed = urlsplit(url)\n        address = parsed.scheme + '://' + parsed.netloc + parsed.path.rstrip('/')\n        query = dict(parse_qsl(parsed.query))\n        query.update(params)\n        endpoint, identity = None, None\n        for entry in _catalog(conn):\n            if entry['method'] != method.upper():\n                continue\n            template = entry['url']\n            if '{record_id}' in template:\n                prefix = template.split('{record_id}')[0]\n                if address.startswith(prefix) and '/' not in address[len(prefix):] and address[len(prefix):]:\n                    endpoint, identity = entry, address[len(prefix):]\n                    break\n            elif address == template.rstrip('/'):\n                endpoint = entry\n                break\n        if endpoint is None:\n            return {'error': 'Unsupported method or URL. Discover the exact endpoint with api_search; no network request was made.'}\n        resource = endpoint['resource']\n        fields = json.loads(endpoint['fields'])\n        allowed = json.loads(endpoint['parameters'])\n        if set(query) - set(allowed):\n            return {'error': 'Unsupported query fields: ' + ', '.join(sorted(set(query) - set(allowed)))}\n        if method.upper() == 'GET':\n            rows = [_row(row, fields) for row in conn.execute('SELECT * FROM \"' + resource + '\" ORDER BY id')]\n            rows = [row for row in rows if (identity is None or row['id'] == identity) and _matches(row, query)]\n            if identity is not None:\n                return rows[0] if rows else {'error': 'Record not found: ' + identity}\n            offset, limit = int(query.get('offset', 0)), int(query.get('limit', 50))\n            if offset < 0 or not 1 <= limit <= 100:\n                return {'error': 'offset must be nonnegative; limit must be 1..100'}\n            return {'records': rows[offset:offset + limit], 'count': len(rows),\n                    'next_offset': offset + limit if offset + limit < len(rows) else None}\n        if query:\n            return {'error': 'Writes use their documented body and record URL, not query filters'}\n        if resource == 'sent_emails':\n            if set(body) != {'raw'} or not isinstance(body['raw'], str):\n                return {'error': 'Gmail send requires only raw: a base64url-encoded RFC 5322 email'}\n            body = _email(body['raw'])\n        if set(body) - set(fields) or 'id' in body:\n            return {'error': 'Unsupported or immutable body fields: ' + ', '.join(sorted(set(body) - (set(fields) - {'id'})))}\n        required = json.loads(endpoint['required'])\n        if any(key not in body or body[key] is None or body[key] == '' for key in required):\n            return {'error': 'Required creation fields: ' + ', '.join(required)}\n        for key, value in body.items():\n            kind = fields[key]\n            valid = (isinstance(value, str) if kind == 'string' else\n                     type(value) is bool if kind == 'boolean' else\n                     type(value) is int if kind == 'integer' else\n                     type(value) in (int, float) if kind == 'number' else\n                     isinstance(value, list) if kind == 'array' else isinstance(value, dict))\n            if not valid:\n                return {'error': 'Field ' + key + ' must have type ' + kind}\n        if method.upper() == 'POST':\n            sequence = conn.execute('SELECT count(*) FROM \"' + resource + '\"').fetchone()[0] + 1\n            identity = resource + '-' + str(sequence)\n            while conn.execute('SELECT 1 FROM \"' + resource + '\" WHERE id=?', (identity,)).fetchone():\n                sequence += 1\n                identity = resource + '-' + str(sequence)\n            values = dict(body, id=identity)\n            columns = list(values)\n            conn.execute('INSERT INTO \"' + resource + '\" (' + ','.join('\"' + key + '\"' for key in columns) + ') VALUES (' + ','.join('?' for key in columns) + ')',\n                         [json.dumps(values[key]) if isinstance(values[key], (list, dict)) else values[key] for key in columns])\n        else:\n            current = conn.execute('SELECT * FROM \"' + resource + '\" WHERE id=?', (identity,)).fetchone()\n            if current is None:\n                return {'error': 'Record not found: ' + str(identity)}\n            if method.upper() == 'DELETE':\n                conn.execute('DELETE FROM \"' + resource + '\" WHERE id=?', (identity,))\n                return {'id': identity, 'deleted': True}\n            if not body:\n                return {'error': 'Update body is empty'}\n            columns = list(body)\n            conn.execute('UPDATE \"' + resource + '\" SET ' + ','.join('\"' + key + '\"=?' for key in columns) + ' WHERE id=?',\n                         [json.dumps(body[key]) if isinstance(body[key], (list, dict)) else body[key] for key in columns] + [identity])\n        row = conn.execute('SELECT * FROM \"' + resource + '\" WHERE id=?', (identity,)).fetchone()\n        return {'id': identity, 'success': True, 'record': _row(row, fields)}\n    except (ValueError, TypeError, KeyError) as error:\n        return {'error': str(error)}\nrun = api_fetch\n"
+    },
+    {
+      "name": "base64_encode",
+      "params": {
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "urlsafe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "desc": "Encode UTF-8 text as base64, URL-safe by default. For Gmail, encode the complete email with To, Subject, blank line, and body.",
+      "code": "def base64_encode(conn, text, urlsafe=True):\n    encoded = base64.urlsafe_b64encode(text.encode('utf-8')) if urlsafe else base64.b64encode(text.encode('utf-8'))\n    return {'encoded': encoded.decode('ascii')}\nrun = base64_encode\n"
+    }
+  ],
+  "anchors": [
+    "api_fetch"
+  ],
+  "instructions": "You are a workflow automation agent in a connected local support workspace. Execute the requested workflow using the available API tools. No interactive user is available; use discoverable records and current authoritative policies.",
+  "rules": [
+    "Use api_search to discover supported endpoints and api_fetch to read or write. These are local simulations; no credentials or real network requests are required.",
+    "The API catalog describes schema and query syntax, not eligibility or expected task answers. Search current policy documents or inbox messages for business rules.",
+    "Equivalent lawful API sequences are valid. Preserve unrelated records. Actual stored changes and sent messages, not a prose claim, constitute execution.",
+    "Notifications should list only acted-on records unless the request or policy explicitly requires rejection notices. Do not send duplicate notifications or payments.",
+    "This is a bounded synthetic subset of Zendesk ticket triage, Jira issues, SLA classification, CRM synchronization and notifications. Unsupported vendor endpoints must be added coherently to the World or Scene; do not claim that the whole external service is implemented."
+  ]
+}

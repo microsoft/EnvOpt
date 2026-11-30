@@ -1,0 +1,926 @@
+{
+  "name": "business_ops",
+  "version": 1,
+  "seed_table": "users",
+  "instructions": "You operate a simulated multi-service business account using the supplied tools. Tool results are authoritative; all people, money and transactions are synthetic.",
+  "rules": [
+    "Resolve public names to IDs through the supplied lookup tools when needed. Tokens are private user knowledge: ask for missing credentials rather than inventing them.",
+    "Login selects the active account for subsequent tools. All account reads and changes are scoped to that account; another user's card, booking, order or ticket is not yours.",
+    "Stock quotes are USD per share. place_order reserves quantity times unit_price and leaves an order Pending, not executed. Cancellation returns reserved cash once.",
+    "Flights use explicit airport codes, a route's cabin and fare, and ISO calendar dates. Booking charges the selected own card; cancelling refunds that card once.",
+    "Support priorities range from 1 to 5, with 5 highest. Resolve only the ticket requested by the user, with their supplied resolution.",
+    "Sending a private message is not publishing a public post. Preserve specified text, tags and recipients. Use returned identifiers for follow-up operations.",
+    "Do not change unrelated accounts or records. Tool errors do not apply partial writes; correct the cause and retry when appropriate."
+  ],
+  "anchors": [
+    "add_to_watchlist",
+    "place_order",
+    "cancel_order",
+    "book_flight",
+    "cancel_booking",
+    "create_ticket",
+    "resolve_ticket",
+    "send_message",
+    "publish_post",
+    "repost"
+  ],
+  "tables": [
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "public_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "access_token",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "user_id": "U-001",
+          "public_name": "Nora Ellis",
+          "access_token": "demo-key-1-local"
+        },
+        {
+          "user_id": "U-002",
+          "public_name": "Ishan Reed",
+          "access_token": "demo-key-2-local"
+        },
+        {
+          "user_id": "U-003",
+          "public_name": "Tessa Vale",
+          "access_token": "demo-key-3-local"
+        },
+        {
+          "user_id": "U-004",
+          "public_name": "Ruben Moss",
+          "access_token": "demo-key-4-local"
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "session_id": "active",
+          "user_id": ""
+        }
+      ]
+    },
+    {
+      "name": "accounts",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "cash",
+          "type": "REAL"
+        }
+      ],
+      "rows": [
+        {
+          "user_id": "U-001",
+          "cash": 20000.0
+        },
+        {
+          "user_id": "U-002",
+          "cash": 20000.0
+        },
+        {
+          "user_id": "U-003",
+          "cash": 20000.0
+        },
+        {
+          "user_id": "U-004",
+          "cash": 20000.0
+        }
+      ]
+    },
+    {
+      "name": "stocks",
+      "columns": [
+        {
+          "name": "symbol",
+          "type": "TEXT"
+        },
+        {
+          "name": "company",
+          "type": "TEXT"
+        },
+        {
+          "name": "price",
+          "type": "REAL"
+        },
+        {
+          "name": "history",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "symbol": "ALDR",
+          "company": "Alder Instruments",
+          "price": 48.25,
+          "history": "[45.35, 45.45, 45.55, 45.64, 45.74, 45.84, 45.93, 46.03, 46.13, 46.22, 46.32, 46.42, 46.51, 46.61, 46.71, 46.8, 46.9, 47.0, 47.09, 47.19, 47.28, 47.38, 47.48, 47.57, 47.67, 47.77, 47.86, 47.96, 48.06, 48.15]"
+        },
+        {
+          "symbol": "BRNT",
+          "company": "Brant Systems",
+          "price": 73.4,
+          "history": "[69.0, 69.14, 69.29, 69.44, 69.58, 69.73, 69.88, 70.02, 70.17, 70.32, 70.46, 70.61, 70.76, 70.9, 71.05, 71.2, 71.34, 71.49, 71.64, 71.79, 71.93, 72.08, 72.23, 72.37, 72.52, 72.67, 72.81, 72.96, 73.11, 73.25]"
+        },
+        {
+          "symbol": "COVE",
+          "company": "Cove Materials",
+          "price": 26.8,
+          "history": "[25.19, 25.25, 25.3, 25.35, 25.41, 25.46, 25.51, 25.57, 25.62, 25.67, 25.73, 25.78, 25.84, 25.89, 25.94, 26.0, 26.05, 26.1, 26.16, 26.21, 26.26, 26.32, 26.37, 26.42, 26.48, 26.53, 26.59, 26.64, 26.69, 26.75]"
+        },
+        {
+          "symbol": "DUNE",
+          "company": "Dune Robotics",
+          "price": 112.6,
+          "history": "[105.84, 106.07, 106.29, 106.52, 106.74, 106.97, 107.2, 107.42, 107.65, 107.87, 108.1, 108.32, 108.55, 108.77, 109.0, 109.22, 109.45, 109.67, 109.9, 110.12, 110.35, 110.57, 110.8, 111.02, 111.25, 111.47, 111.7, 111.92, 112.15, 112.37]"
+        }
+      ]
+    },
+    {
+      "name": "watchlist",
+      "columns": [
+        {
+          "name": "watch_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "symbol",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "symbol",
+          "type": "TEXT"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER"
+        },
+        {
+          "name": "unit_price",
+          "type": "REAL"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "routes",
+      "columns": [
+        {
+          "name": "route_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "origin",
+          "type": "TEXT"
+        },
+        {
+          "name": "destination",
+          "type": "TEXT"
+        },
+        {
+          "name": "cabin",
+          "type": "TEXT"
+        },
+        {
+          "name": "fare",
+          "type": "REAL"
+        }
+      ],
+      "rows": [
+        {
+          "route_id": "R-001-economy",
+          "origin": "SEA",
+          "destination": "DEN",
+          "cabin": "economy",
+          "fare": 280.0
+        },
+        {
+          "route_id": "R-001-business",
+          "origin": "SEA",
+          "destination": "DEN",
+          "cabin": "business",
+          "fare": 560.0
+        },
+        {
+          "route_id": "R-002-economy",
+          "origin": "SEA",
+          "destination": "BOS",
+          "cabin": "economy",
+          "fare": 410.0
+        },
+        {
+          "route_id": "R-002-business",
+          "origin": "SEA",
+          "destination": "BOS",
+          "cabin": "business",
+          "fare": 820.0
+        },
+        {
+          "route_id": "R-003-economy",
+          "origin": "DEN",
+          "destination": "SEA",
+          "cabin": "economy",
+          "fare": 295.0
+        },
+        {
+          "route_id": "R-003-business",
+          "origin": "DEN",
+          "destination": "SEA",
+          "cabin": "business",
+          "fare": 590.0
+        },
+        {
+          "route_id": "R-004-economy",
+          "origin": "BOS",
+          "destination": "SEA",
+          "cabin": "economy",
+          "fare": 425.0
+        },
+        {
+          "route_id": "R-004-business",
+          "origin": "BOS",
+          "destination": "SEA",
+          "cabin": "business",
+          "fare": 850.0
+        }
+      ]
+    },
+    {
+      "name": "cards",
+      "columns": [
+        {
+          "name": "card_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "balance",
+          "type": "REAL"
+        }
+      ],
+      "rows": [
+        {
+          "card_id": "CARD-001-A",
+          "user_id": "U-001",
+          "label": "personal",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-001-B",
+          "user_id": "U-001",
+          "label": "work",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-002-A",
+          "user_id": "U-002",
+          "label": "personal",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-002-B",
+          "user_id": "U-002",
+          "label": "work",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-003-A",
+          "user_id": "U-003",
+          "label": "personal",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-003-B",
+          "user_id": "U-003",
+          "label": "work",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-004-A",
+          "user_id": "U-004",
+          "label": "personal",
+          "balance": 5000.0
+        },
+        {
+          "card_id": "CARD-004-B",
+          "user_id": "U-004",
+          "label": "work",
+          "balance": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "columns": [
+        {
+          "name": "booking_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "route_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "travel_date",
+          "type": "TEXT"
+        },
+        {
+          "name": "card_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "amount",
+          "type": "REAL"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "tickets",
+      "columns": [
+        {
+          "name": "ticket_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "priority",
+          "type": "INTEGER"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "resolution",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "messages",
+      "columns": [
+        {
+          "name": "message_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "sender_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "receiver_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    },
+    {
+      "name": "posts",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "tags",
+          "type": "TEXT"
+        },
+        {
+          "name": "mentions",
+          "type": "TEXT"
+        },
+        {
+          "name": "parent_post_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_users",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "List public user names and IDs; access tokens are private user knowledge.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn):\n    return {\"users\": [dict(row) for row in conn.execute(\"SELECT user_id, public_name FROM users ORDER BY public_name\")]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "login",
+      "params": {
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "access_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "access_token"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Authenticate the simulated account using the user's own token; no tool reveals tokens.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, user_id, access_token):\n    if not conn.execute(\"SELECT 1 FROM users WHERE user_id=? AND access_token=?\", (user_id, access_token)).fetchone():\n        return {\"error\": \"Invalid account or access token; ask the user for their credentials.\"}\n    conn.execute(\"UPDATE session SET user_id=? WHERE session_id='active'\", (user_id,))\n    return {\"authenticated\": True, \"user_id\": user_id}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_account",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "Read the authenticated account and available simulated trading cash.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    return dict(conn.execute(\"SELECT * FROM accounts WHERE user_id=?\", (user_id,)).fetchone())\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "find_stock",
+      "params": {
+        "properties": {
+          "company": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "company"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Resolve a company name to its trading symbol.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, company):\n    return {\"stocks\": [dict(row) for row in conn.execute(\"SELECT symbol, company FROM stocks WHERE company=? COLLATE NOCASE\", (company,))]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "get_quote",
+      "params": {
+        "properties": {
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Read the current USD unit price and historical prices; history does not replace the current quote.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, symbol):\n    row = conn.execute(\"SELECT * FROM stocks WHERE symbol=?\", (symbol,)).fetchone()\n    if not row:\n        return {\"error\": \"Unknown symbol; use find_stock.\"}\n    result = dict(row)\n    result[\"history\"] = json.loads(result[\"history\"])\n    return result\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "add_to_watchlist",
+      "params": {
+        "properties": {
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Add a stock to the authenticated user's watchlist without placing an order.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, symbol):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    if not conn.execute(\"SELECT 1 FROM stocks WHERE symbol=?\", (symbol,)).fetchone():\n        return {\"error\": \"Unknown symbol.\"}\n    if not conn.execute(\"SELECT 1 FROM watchlist WHERE user_id=? AND symbol=?\", (user_id, symbol)).fetchone():\n        conn.execute(\"INSERT INTO watchlist VALUES (?,?,?)\", (_next_id(conn, \"watchlist\", \"W-\"), user_id, symbol))\n    return {\"watchlist\": [row[0] for row in conn.execute(\"SELECT symbol FROM watchlist WHERE user_id=? ORDER BY symbol\", (user_id,))]}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_watchlist",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "Read the authenticated user's watchlist.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    return {\"watchlist\": [row[0] for row in conn.execute(\"SELECT symbol FROM watchlist WHERE user_id=? ORDER BY symbol\", (user_id,))]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "place_order",
+      "params": {
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "symbol",
+          "quantity",
+          "unit_price"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Submit a buy order at the current quote. Reserves cash and returns Pending, not executed. quantity is shares, unit_price is USD per share.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, symbol, quantity, unit_price):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    quote = conn.execute(\"SELECT price FROM stocks WHERE symbol=?\", (symbol,)).fetchone()\n    if not quote or abs(float(unit_price) - quote[0]) > 0.005:\n        return {\"error\": \"Unknown symbol or price differs from current quote.\"}\n    total = round(quantity * quote[0], 2)\n    cash = conn.execute(\"SELECT cash FROM accounts WHERE user_id=?\", (user_id,)).fetchone()[0]\n    if total > cash:\n        return {\"error\": \"Insufficient available cash.\"}\n    identity = _next_id(conn, \"orders\", \"O-\")\n    conn.execute(\"INSERT INTO orders VALUES (?,?,?,?,?,?)\", (identity, user_id, symbol, quantity, quote[0], \"Pending\"))\n    conn.execute(\"UPDATE accounts SET cash=? WHERE user_id=?\", (round(cash-total, 2), user_id))\n    return {\"order_id\": identity, \"symbol\": symbol, \"quantity\": quantity, \"unit_price\": quote[0], \"total\": total, \"status\": \"Pending\"}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_order",
+      "params": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Read an order belonging to the authenticated account.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, order_id):\n    row = conn.execute(\"SELECT * FROM orders WHERE order_id=? AND user_id=?\", (order_id, _user(conn))).fetchone()\n    return dict(row) if row else {\"error\": \"Order not found in your account.\"}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "cancel_order",
+      "params": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Cancel your Pending order and restore its reserved cash; completed cancellations are idempotent.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, order_id):\n    row = conn.execute(\"SELECT * FROM orders WHERE order_id=? AND user_id=?\", (order_id, _user(conn))).fetchone()\n    if not row:\n        return {\"error\": \"Order not found in your account.\"}\n    if row[\"status\"] == \"Pending\":\n        conn.execute(\"UPDATE orders SET status='Cancelled' WHERE order_id=?\", (order_id,))\n        conn.execute(\"UPDATE accounts SET cash=round(cash+?,2) WHERE user_id=?\", (row[\"quantity\"] * row[\"unit_price\"], row[\"user_id\"]))\n    return {\"order_id\": order_id, \"status\": \"Cancelled\"}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "list_routes",
+      "params": {
+        "properties": {
+          "origin": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "List available airport-code routes, cabin classes and fixed USD fares; optionally filter origin.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, origin=\"\"):\n    return {\"routes\": [dict(row) for row in conn.execute(\"SELECT * FROM routes WHERE ?='' OR origin=? ORDER BY route_id\", (origin, origin))]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "list_cards",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "List the authenticated user's card IDs, labels and remaining available balances.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    return {\"cards\": [dict(row) for row in conn.execute(\"SELECT * FROM cards WHERE user_id=? ORDER BY label\", (user_id,))]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "book_flight",
+      "params": {
+        "properties": {
+          "route_id": {
+            "type": "string"
+          },
+          "travel_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "card_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "route_id",
+          "travel_date",
+          "card_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Book one route on an ISO YYYY-MM-DD date using your own card. Charges the displayed fare and returns a booking ID.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, route_id, travel_date, card_id):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    try:\n        parsed_date = datetime.date.fromisoformat(travel_date)\n    except ValueError:\n        return {\"error\": \"Use a valid ISO calendar date YYYY-MM-DD.\"}\n    if str(parsed_date) != travel_date:\n        return {\"error\": \"Use a valid ISO calendar date YYYY-MM-DD.\"}\n    route = conn.execute(\"SELECT * FROM routes WHERE route_id=?\", (route_id,)).fetchone()\n    card = conn.execute(\"SELECT * FROM cards WHERE card_id=? AND user_id=?\", (card_id, user_id)).fetchone()\n    if not route or not card:\n        return {\"error\": \"Unknown route or card does not belong to your account.\"}\n    if card[\"balance\"] < route[\"fare\"]:\n        return {\"error\": \"Insufficient card balance.\"}\n    identity = _next_id(conn, \"bookings\", \"B-\")\n    conn.execute(\"INSERT INTO bookings VALUES (?,?,?,?,?,?,?)\", (identity, user_id, route_id, travel_date, card_id, route[\"fare\"], \"Confirmed\"))\n    conn.execute(\"UPDATE cards SET balance=round(balance-?,2) WHERE card_id=?\", (route[\"fare\"], card_id))\n    return {\"booking_id\": identity, \"status\": \"Confirmed\", \"amount\": route[\"fare\"], \"currency\": \"USD\"}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_booking",
+      "params": {
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Read your booking, actual charged amount and current status.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, booking_id):\n    row = conn.execute(\"SELECT * FROM bookings WHERE booking_id=? AND user_id=?\", (booking_id, _user(conn))).fetchone()\n    return dict(row) if row else {\"error\": \"Booking not found in your account.\"}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "cancel_booking",
+      "params": {
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Cancel your booking and refund its original card exactly once.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, booking_id):\n    row = conn.execute(\"SELECT * FROM bookings WHERE booking_id=? AND user_id=?\", (booking_id, _user(conn))).fetchone()\n    if not row:\n        return {\"error\": \"Booking not found in your account.\"}\n    if row[\"status\"] == \"Confirmed\":\n        conn.execute(\"UPDATE bookings SET status='Cancelled' WHERE booking_id=?\", (booking_id,))\n        conn.execute(\"UPDATE cards SET balance=round(balance+?,2) WHERE card_id=?\", (row[\"amount\"], row[\"card_id\"]))\n    return {\"booking_id\": booking_id, \"status\": \"Cancelled\", \"refunded_amount\": row[\"amount\"]}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "create_ticket",
+      "params": {
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Create a support ticket for your account; priority 5 is highest and 1 lowest.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, title, description, priority):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    identity = _next_id(conn, \"tickets\", \"T-\")\n    conn.execute(\"INSERT INTO tickets VALUES (?,?,?,?,?,?,?)\", (identity, user_id, title, description, priority, \"Open\", \"\"))\n    return {\"ticket_id\": identity, \"title\": title, \"priority\": priority, \"status\": \"Open\"}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_ticket",
+      "params": {
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Read a support ticket owned by the authenticated user.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, ticket_id):\n    row = conn.execute(\"SELECT * FROM tickets WHERE ticket_id=? AND user_id=?\", (ticket_id, _user(conn))).fetchone()\n    return dict(row) if row else {\"error\": \"Ticket not found in your account.\"}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "resolve_ticket",
+      "params": {
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "resolution"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Resolve your support ticket with the supplied resolution text.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, ticket_id, resolution):\n    if not conn.execute(\"SELECT 1 FROM tickets WHERE ticket_id=? AND user_id=?\", (ticket_id, _user(conn))).fetchone():\n        return {\"error\": \"Ticket not found in your account.\"}\n    conn.execute(\"UPDATE tickets SET status='Resolved', resolution=? WHERE ticket_id=?\", (resolution, ticket_id))\n    return {\"ticket_id\": ticket_id, \"status\": \"Resolved\", \"resolution\": resolution}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "send_message",
+      "params": {
+        "properties": {
+          "receiver_id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "receiver_id",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Send a message as the authenticated user to a public user ID; use list_users to resolve names.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, receiver_id, body):\n    sender_id = _user(conn)\n    if not sender_id:\n        return {\"error\": \"Log in first.\"}\n    if not conn.execute(\"SELECT 1 FROM users WHERE user_id=?\", (receiver_id,)).fetchone():\n        return {\"error\": \"Unknown recipient.\"}\n    identity = _next_id(conn, \"messages\", \"M-\")\n    conn.execute(\"INSERT INTO messages VALUES (?,?,?,?)\", (identity, sender_id, receiver_id, body))\n    return {\"message_id\": {\"new_id\": identity}, \"sent\": True, \"receiver_id\": receiver_id}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "list_sent_messages",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "desc": "Read messages sent by the authenticated user.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    return {\"messages\": [dict(row) for row in conn.execute(\"SELECT * FROM messages WHERE sender_id=? ORDER BY message_id\", (user_id,))]}\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "publish_post",
+      "params": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "body",
+          "tags",
+          "mentions"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Publish the requested text, hashtag strings and mentioned user IDs as the authenticated account.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, body, tags, mentions):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    for receiver_id in mentions:\n        if not conn.execute(\"SELECT 1 FROM users WHERE user_id=?\", (receiver_id,)).fetchone():\n            return {\"error\": \"Unknown mention user ID.\"}\n    identity = _next_id(conn, \"posts\", \"P-\")\n    conn.execute(\"INSERT INTO posts VALUES (?,?,?,?,?,?)\", (identity, user_id, body, json.dumps(tags), json.dumps(mentions), \"\"))\n    return {\"post_id\": identity, \"published\": True}\n",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "get_post",
+      "params": {
+        "properties": {
+          "post_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Read a public post and decode its tags and mentions.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, post_id):\n    row = conn.execute(\"SELECT * FROM posts WHERE post_id=?\", (post_id,)).fetchone()\n    if not row:\n        return {\"error\": \"Unknown post.\"}\n    result = dict(row)\n    result[\"tags\"] = json.loads(result[\"tags\"])\n    result[\"mentions\"] = json.loads(result[\"mentions\"])\n    return result\n",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "repost",
+      "params": {
+        "properties": {
+          "post_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "additionalProperties": false
+      },
+      "desc": "Repost an existing public post as the authenticated user, retaining its original ID as parent_post_id.",
+      "code": "def _user(conn):\n    return conn.execute(\"SELECT user_id FROM session WHERE session_id='active'\").fetchone()[0]\n\ndef _next_id(conn, table_name, prefix):\n    return prefix + str(conn.execute(\"SELECT count(*) FROM \" + table_name).fetchone()[0] + 1)\n\ndef run(conn, post_id):\n    user_id = _user(conn)\n    if not user_id:\n        return {\"error\": \"Log in first.\"}\n    row = conn.execute(\"SELECT * FROM posts WHERE post_id=?\", (post_id,)).fetchone()\n    if not row:\n        return {\"error\": \"Unknown post.\"}\n    identity = _next_id(conn, \"posts\", \"P-\")\n    conn.execute(\"INSERT INTO posts VALUES (?,?,?,?,?,?)\", (identity, user_id, row[\"body\"], row[\"tags\"], row[\"mentions\"], post_id))\n    return {\"post_id\": identity, \"parent_post_id\": post_id, \"reposted\": True}\n",
+      "writes": true,
+      "holder": "agent"
+    }
+  ]
+}

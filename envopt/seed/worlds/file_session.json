@@ -1,0 +1,960 @@
+{
+  "name": "file_session",
+  "version": 3,
+  "seed_table": "projects",
+  "instructions": "You are an assistant operating a tool-backed project file session. Use the supplied tools to inspect and change files. Tool results are the source of truth.",
+  "rules": [
+    "There is an active current directory. Relative paths are resolved from the current directory, and cd changes that directory for later calls.",
+    "Use paths supplied by the user or established by tool observations. pwd, ls, cd and find can resolve missing context; no particular lookup sequence is mandatory. Do not invent paths from memory.",
+    "find can return both files and directories. When the request asks for files, operate only on matches with type 'file'.",
+    "mkdir creates one child directory in the current directory; it does not create a path elsewhere.",
+    "copy_file copies a file and leaves the original file in place. It refuses directories, missing paths, cross-project guesses, and overwrites."
+  ],
+  "anchors": [
+    "copy_file"
+  ],
+  "tables": [
+    {
+      "name": "projects",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "root_dir_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "project_id": "P-001",
+          "name": "Atlas Photo Desk",
+          "root_dir_id": "DIR-P-001-ROOT"
+        },
+        {
+          "project_id": "P-002",
+          "name": "Beacon Survey Share",
+          "root_dir_id": "DIR-P-002-ROOT"
+        },
+        {
+          "project_id": "P-003",
+          "name": "Cedar Recipe Lab",
+          "root_dir_id": "DIR-P-003-ROOT"
+        },
+        {
+          "project_id": "P-004",
+          "name": "Delta Print Room",
+          "root_dir_id": "DIR-P-004-ROOT"
+        },
+        {
+          "project_id": "P-005",
+          "name": "Ember Workshop Files",
+          "root_dir_id": "DIR-P-005-ROOT"
+        },
+        {
+          "project_id": "P-006",
+          "name": "Fjord Research Folder",
+          "root_dir_id": "DIR-P-006-ROOT"
+        },
+        {
+          "project_id": "P-007",
+          "name": "Grove Podcast Kit",
+          "root_dir_id": "DIR-P-007-ROOT"
+        },
+        {
+          "project_id": "P-008",
+          "name": "Harbor Event Drive",
+          "root_dir_id": "DIR-P-008-ROOT"
+        }
+      ]
+    },
+    {
+      "name": "directories",
+      "columns": [
+        {
+          "name": "dir_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "parent_dir_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "dir_id": "DIR-P-001-ROOT",
+          "project_id": "P-001",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-001-1",
+          "project_id": "P-001",
+          "parent_dir_id": "DIR-P-001-ROOT",
+          "name": "photography"
+        },
+        {
+          "dir_id": "DIR-P-001-2",
+          "project_id": "P-001",
+          "parent_dir_id": "DIR-P-001-ROOT",
+          "name": "drafts"
+        },
+        {
+          "dir_id": "DIR-P-001-3",
+          "project_id": "P-001",
+          "parent_dir_id": "DIR-P-001-ROOT",
+          "name": "exports"
+        },
+        {
+          "dir_id": "DIR-P-002-ROOT",
+          "project_id": "P-002",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-002-1",
+          "project_id": "P-002",
+          "parent_dir_id": "DIR-P-002-ROOT",
+          "name": "fieldwork"
+        },
+        {
+          "dir_id": "DIR-P-002-2",
+          "project_id": "P-002",
+          "parent_dir_id": "DIR-P-002-ROOT",
+          "name": "notes"
+        },
+        {
+          "dir_id": "DIR-P-002-3",
+          "project_id": "P-002",
+          "parent_dir_id": "DIR-P-002-ROOT",
+          "name": "archive"
+        },
+        {
+          "dir_id": "DIR-P-003-ROOT",
+          "project_id": "P-003",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-003-1",
+          "project_id": "P-003",
+          "parent_dir_id": "DIR-P-003-ROOT",
+          "name": "recipes"
+        },
+        {
+          "dir_id": "DIR-P-003-2",
+          "project_id": "P-003",
+          "parent_dir_id": "DIR-P-003-ROOT",
+          "name": "tests"
+        },
+        {
+          "dir_id": "DIR-P-003-3",
+          "project_id": "P-003",
+          "parent_dir_id": "DIR-P-003-ROOT",
+          "name": "published"
+        },
+        {
+          "dir_id": "DIR-P-004-ROOT",
+          "project_id": "P-004",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-004-1",
+          "project_id": "P-004",
+          "parent_dir_id": "DIR-P-004-ROOT",
+          "name": "layouts"
+        },
+        {
+          "dir_id": "DIR-P-004-2",
+          "project_id": "P-004",
+          "parent_dir_id": "DIR-P-004-ROOT",
+          "name": "proofs"
+        },
+        {
+          "dir_id": "DIR-P-004-3",
+          "project_id": "P-004",
+          "parent_dir_id": "DIR-P-004-ROOT",
+          "name": "incoming"
+        },
+        {
+          "dir_id": "DIR-P-005-ROOT",
+          "project_id": "P-005",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-005-1",
+          "project_id": "P-005",
+          "parent_dir_id": "DIR-P-005-ROOT",
+          "name": "repairs"
+        },
+        {
+          "dir_id": "DIR-P-005-2",
+          "project_id": "P-005",
+          "parent_dir_id": "DIR-P-005-ROOT",
+          "name": "receipts"
+        },
+        {
+          "dir_id": "DIR-P-005-3",
+          "project_id": "P-005",
+          "parent_dir_id": "DIR-P-005-ROOT",
+          "name": "reference"
+        },
+        {
+          "dir_id": "DIR-P-006-ROOT",
+          "project_id": "P-006",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-006-1",
+          "project_id": "P-006",
+          "parent_dir_id": "DIR-P-006-ROOT",
+          "name": "samples"
+        },
+        {
+          "dir_id": "DIR-P-006-2",
+          "project_id": "P-006",
+          "parent_dir_id": "DIR-P-006-ROOT",
+          "name": "analysis"
+        },
+        {
+          "dir_id": "DIR-P-006-3",
+          "project_id": "P-006",
+          "parent_dir_id": "DIR-P-006-ROOT",
+          "name": "old_runs"
+        },
+        {
+          "dir_id": "DIR-P-007-ROOT",
+          "project_id": "P-007",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-007-1",
+          "project_id": "P-007",
+          "parent_dir_id": "DIR-P-007-ROOT",
+          "name": "episodes"
+        },
+        {
+          "dir_id": "DIR-P-007-2",
+          "project_id": "P-007",
+          "parent_dir_id": "DIR-P-007-ROOT",
+          "name": "assets"
+        },
+        {
+          "dir_id": "DIR-P-007-3",
+          "project_id": "P-007",
+          "parent_dir_id": "DIR-P-007-ROOT",
+          "name": "transcripts"
+        },
+        {
+          "dir_id": "DIR-P-008-ROOT",
+          "project_id": "P-008",
+          "parent_dir_id": "",
+          "name": "."
+        },
+        {
+          "dir_id": "DIR-P-008-1",
+          "project_id": "P-008",
+          "parent_dir_id": "DIR-P-008-ROOT",
+          "name": "photos"
+        },
+        {
+          "dir_id": "DIR-P-008-2",
+          "project_id": "P-008",
+          "parent_dir_id": "DIR-P-008-ROOT",
+          "name": "vendors"
+        },
+        {
+          "dir_id": "DIR-P-008-3",
+          "project_id": "P-008",
+          "parent_dir_id": "DIR-P-008-ROOT",
+          "name": "schedule"
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "dir_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "kind",
+          "type": "TEXT"
+        },
+        {
+          "name": "content",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "file_id": "FILE-P-001-1-1",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-1",
+          "name": "photography_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Atlas Photo Desk / photography."
+        },
+        {
+          "file_id": "FILE-P-001-1-2",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-1",
+          "name": "photography_image.jpg",
+          "kind": "image",
+          "content": "Image asset 1-1."
+        },
+        {
+          "file_id": "FILE-P-001-2-1",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-2",
+          "name": "drafts_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Atlas Photo Desk / drafts."
+        },
+        {
+          "file_id": "FILE-P-001-2-2",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-2",
+          "name": "drafts_image.jpg",
+          "kind": "image",
+          "content": "Image asset 1-2."
+        },
+        {
+          "file_id": "FILE-P-001-3-1",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-3",
+          "name": "exports_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Atlas Photo Desk / exports."
+        },
+        {
+          "file_id": "FILE-P-001-3-2",
+          "project_id": "P-001",
+          "dir_id": "DIR-P-001-3",
+          "name": "exports_image.jpg",
+          "kind": "image",
+          "content": "Image asset 1-3."
+        },
+        {
+          "file_id": "FILE-P-002-1-1",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-1",
+          "name": "fieldwork_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Beacon Survey Share / fieldwork."
+        },
+        {
+          "file_id": "FILE-P-002-1-2",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-1",
+          "name": "fieldwork_image.jpg",
+          "kind": "image",
+          "content": "Image asset 2-1."
+        },
+        {
+          "file_id": "FILE-P-002-2-1",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-2",
+          "name": "notes_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Beacon Survey Share / notes."
+        },
+        {
+          "file_id": "FILE-P-002-2-2",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-2",
+          "name": "notes_image.jpg",
+          "kind": "image",
+          "content": "Image asset 2-2."
+        },
+        {
+          "file_id": "FILE-P-002-3-1",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-3",
+          "name": "archive_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Beacon Survey Share / archive."
+        },
+        {
+          "file_id": "FILE-P-002-3-2",
+          "project_id": "P-002",
+          "dir_id": "DIR-P-002-3",
+          "name": "archive_image.jpg",
+          "kind": "image",
+          "content": "Image asset 2-3."
+        },
+        {
+          "file_id": "FILE-P-003-1-1",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-1",
+          "name": "recipes_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Cedar Recipe Lab / recipes."
+        },
+        {
+          "file_id": "FILE-P-003-1-2",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-1",
+          "name": "recipes_image.jpg",
+          "kind": "image",
+          "content": "Image asset 3-1."
+        },
+        {
+          "file_id": "FILE-P-003-2-1",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-2",
+          "name": "tests_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Cedar Recipe Lab / tests."
+        },
+        {
+          "file_id": "FILE-P-003-2-2",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-2",
+          "name": "tests_image.jpg",
+          "kind": "image",
+          "content": "Image asset 3-2."
+        },
+        {
+          "file_id": "FILE-P-003-3-1",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-3",
+          "name": "published_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Cedar Recipe Lab / published."
+        },
+        {
+          "file_id": "FILE-P-003-3-2",
+          "project_id": "P-003",
+          "dir_id": "DIR-P-003-3",
+          "name": "published_image.jpg",
+          "kind": "image",
+          "content": "Image asset 3-3."
+        },
+        {
+          "file_id": "FILE-P-004-1-1",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-1",
+          "name": "layouts_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Delta Print Room / layouts."
+        },
+        {
+          "file_id": "FILE-P-004-1-2",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-1",
+          "name": "layouts_image.jpg",
+          "kind": "image",
+          "content": "Image asset 4-1."
+        },
+        {
+          "file_id": "FILE-P-004-2-1",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-2",
+          "name": "proofs_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Delta Print Room / proofs."
+        },
+        {
+          "file_id": "FILE-P-004-2-2",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-2",
+          "name": "proofs_image.jpg",
+          "kind": "image",
+          "content": "Image asset 4-2."
+        },
+        {
+          "file_id": "FILE-P-004-3-1",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-3",
+          "name": "incoming_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Delta Print Room / incoming."
+        },
+        {
+          "file_id": "FILE-P-004-3-2",
+          "project_id": "P-004",
+          "dir_id": "DIR-P-004-3",
+          "name": "incoming_image.jpg",
+          "kind": "image",
+          "content": "Image asset 4-3."
+        },
+        {
+          "file_id": "FILE-P-005-1-1",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-1",
+          "name": "repairs_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Ember Workshop Files / repairs."
+        },
+        {
+          "file_id": "FILE-P-005-1-2",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-1",
+          "name": "repairs_image.jpg",
+          "kind": "image",
+          "content": "Image asset 5-1."
+        },
+        {
+          "file_id": "FILE-P-005-2-1",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-2",
+          "name": "receipts_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Ember Workshop Files / receipts."
+        },
+        {
+          "file_id": "FILE-P-005-2-2",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-2",
+          "name": "receipts_image.jpg",
+          "kind": "image",
+          "content": "Image asset 5-2."
+        },
+        {
+          "file_id": "FILE-P-005-3-1",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-3",
+          "name": "reference_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Ember Workshop Files / reference."
+        },
+        {
+          "file_id": "FILE-P-005-3-2",
+          "project_id": "P-005",
+          "dir_id": "DIR-P-005-3",
+          "name": "reference_image.jpg",
+          "kind": "image",
+          "content": "Image asset 5-3."
+        },
+        {
+          "file_id": "FILE-P-006-1-1",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-1",
+          "name": "samples_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Fjord Research Folder / samples."
+        },
+        {
+          "file_id": "FILE-P-006-1-2",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-1",
+          "name": "samples_image.jpg",
+          "kind": "image",
+          "content": "Image asset 6-1."
+        },
+        {
+          "file_id": "FILE-P-006-2-1",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-2",
+          "name": "analysis_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Fjord Research Folder / analysis."
+        },
+        {
+          "file_id": "FILE-P-006-2-2",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-2",
+          "name": "analysis_image.jpg",
+          "kind": "image",
+          "content": "Image asset 6-2."
+        },
+        {
+          "file_id": "FILE-P-006-3-1",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-3",
+          "name": "old_runs_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Fjord Research Folder / old_runs."
+        },
+        {
+          "file_id": "FILE-P-006-3-2",
+          "project_id": "P-006",
+          "dir_id": "DIR-P-006-3",
+          "name": "old_runs_image.jpg",
+          "kind": "image",
+          "content": "Image asset 6-3."
+        },
+        {
+          "file_id": "FILE-P-007-1-1",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-1",
+          "name": "episodes_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Grove Podcast Kit / episodes."
+        },
+        {
+          "file_id": "FILE-P-007-1-2",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-1",
+          "name": "episodes_image.jpg",
+          "kind": "image",
+          "content": "Image asset 7-1."
+        },
+        {
+          "file_id": "FILE-P-007-2-1",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-2",
+          "name": "assets_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Grove Podcast Kit / assets."
+        },
+        {
+          "file_id": "FILE-P-007-2-2",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-2",
+          "name": "assets_image.jpg",
+          "kind": "image",
+          "content": "Image asset 7-2."
+        },
+        {
+          "file_id": "FILE-P-007-3-1",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-3",
+          "name": "transcripts_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Grove Podcast Kit / transcripts."
+        },
+        {
+          "file_id": "FILE-P-007-3-2",
+          "project_id": "P-007",
+          "dir_id": "DIR-P-007-3",
+          "name": "transcripts_image.jpg",
+          "kind": "image",
+          "content": "Image asset 7-3."
+        },
+        {
+          "file_id": "FILE-P-008-1-1",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-1",
+          "name": "photos_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Harbor Event Drive / photos."
+        },
+        {
+          "file_id": "FILE-P-008-1-2",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-1",
+          "name": "photos_image.jpg",
+          "kind": "image",
+          "content": "Image asset 8-1."
+        },
+        {
+          "file_id": "FILE-P-008-2-1",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-2",
+          "name": "vendors_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Harbor Event Drive / vendors."
+        },
+        {
+          "file_id": "FILE-P-008-2-2",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-2",
+          "name": "vendors_image.jpg",
+          "kind": "image",
+          "content": "Image asset 8-2."
+        },
+        {
+          "file_id": "FILE-P-008-3-1",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-3",
+          "name": "schedule_overview.txt",
+          "kind": "text",
+          "content": "Overview notes for Harbor Event Drive / schedule."
+        },
+        {
+          "file_id": "FILE-P-008-3-2",
+          "project_id": "P-008",
+          "dir_id": "DIR-P-008-3",
+          "name": "schedule_image.jpg",
+          "kind": "image",
+          "content": "Image asset 8-3."
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "cwd_id",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "session_id": "active",
+          "project_id": "P-001",
+          "cwd_id": "DIR-P-001-ROOT"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "pwd",
+      "desc": "Show the active project and current working directory.",
+      "params": {
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, _path=_path):\n    row = conn.execute(\n        \"SELECT p.name, s.project_id, s.cwd_id FROM session s JOIN projects p ON s.project_id = p.project_id WHERE s.session_id = 'active'\"\n    ).fetchone()\n    if not row:\n        return {\"error\": \"No active project session.\"}\n    return {\"project\": row[0], \"project_id\": row[1], \"current_directory\": _path(conn, row[2])}"
+    },
+    {
+      "name": "cd",
+      "desc": "Change the current directory. Paths are relative to the current directory unless they start with '/'.",
+      "params": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path such as '.', '..', 'photos', './photos', or '/photos'."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, path, _active=_active, _resolve_dir=_resolve_dir, _path=_path):\n    target = _resolve_dir(conn, path)\n    if not target:\n        project_id, cwd_id = _active(conn)\n        return {\n            \"error\": \"Directory not found from current directory \" + _path(conn, cwd_id) + \".\"\n        }\n    project_id, cwd_id = _active(conn)\n    conn.execute(\"UPDATE session SET cwd_id = ? WHERE session_id = 'active'\", (target,))\n    return {\"project_id\": project_id, \"current_directory\": _path(conn, target)}"
+    },
+    {
+      "name": "ls",
+      "desc": "List immediate files and directories under a directory path. It does not recurse.",
+      "params": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path to list; defaults to the current directory."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, path=\".\", _active=_active, _resolve_dir=_resolve_dir, _path=_path):\n    project_id, cwd_id = _active(conn)\n    target = _resolve_dir(conn, path)\n    if not target:\n        return {\"error\": \"Directory not found from the current location.\"}\n    dirs = conn.execute(\n        \"SELECT name FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n        (project_id, target),\n    ).fetchall()\n    files = conn.execute(\n        \"SELECT name, kind FROM files WHERE project_id = ? AND dir_id = ? ORDER BY name\",\n        (project_id, target),\n    ).fetchall()\n    return {\n        \"current_directory\": _path(conn, target),\n        \"directories\": [r[0] for r in dirs],\n        \"files\": [dict(name=r[0], kind=r[1]) for r in files],\n    }"
+    },
+    {
+      "name": "find",
+      "desc": "Recursively find files and directories whose names contain a case-insensitive substring. Match paths are project-absolute (start with /), so they remain valid after cd; directories and files are explicitly distinguished.",
+      "params": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path to search from."
+          },
+          "name_contains": {
+            "type": "string",
+            "description": "Substring that must appear in the file or directory name."
+          }
+        },
+        "required": [
+          "path",
+          "name_contains"
+        ],
+        "additionalProperties": false
+      },
+      "writes": false,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, path, name_contains, _active=_active, _root=_root, _resolve_dir=_resolve_dir, _children=_children, _path_from=_path_from):\n    project_id, cwd_id = _active(conn)\n    root = _resolve_dir(conn, path)\n    if not root:\n        return {\n            \"error\": (\n                \"Search path not found from current directory \"\n                + _path_from(conn, _root(conn, project_id), cwd_id)\n                + \". If you already changed into the directory you want to search, use path '.'.\"\n            )\n        }\n    needle = str(name_contains).lower()\n    matches = []\n    for dir_id in _children(conn, project_id, root):\n        drow = conn.execute(\"SELECT name FROM directories WHERE dir_id = ?\", (dir_id,)).fetchone()\n        if dir_id != root and needle in drow[0].lower():\n            matches.append({\"type\": \"directory\", \"path\": \"/\" + _path_from(conn, _root(conn, project_id), dir_id).removeprefix(\"./\"), \"name\": drow[0]})\n        rows = conn.execute(\n            \"SELECT name, kind FROM files WHERE project_id = ? AND dir_id = ? ORDER BY name\",\n            (project_id, dir_id),\n        ).fetchall()\n        for name, kind in rows:\n            if needle in name.lower():\n                parent = _path_from(conn, _root(conn, project_id), dir_id)\n                full = \"/\" + name if parent == \".\" else \"/\" + parent.removeprefix(\"./\") + \"/\" + name\n                matches.append({\"type\": \"file\", \"path\": full, \"name\": name, \"kind\": kind})\n    return {\"matches\": matches}"
+    },
+    {
+      "name": "mkdir",
+      "desc": "Create a new directory inside the current directory. The dir_name is a single name, not a path.",
+      "params": {
+        "properties": {
+          "dir_name": {
+            "type": "string",
+            "description": "New child directory name in the current directory."
+          }
+        },
+        "required": [
+          "dir_name"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, dir_name, _active=_active, _path=_path):\n    project_id, cwd_id = _active(conn)\n    name = str(dir_name).strip()\n    if not name or \"/\" in name or \"\\\\\" in name or name in (\".\", \"..\"):\n        return {\"error\": \"dir_name must be one new child directory name, not a path.\"}\n    old = conn.execute(\n        \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n        (project_id, cwd_id, name),\n    ).fetchone()\n    if conn.execute(\"SELECT 1 FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project_id,cwd_id,name)).fetchone():\n        return {\"error\":\"Name already exists as a file.\"}\n    if old:\n        return {\"dir_id\": old[0], \"path\": _path(conn, old[0]), \"created\": False}\n    count = conn.execute(\"SELECT COUNT(*) FROM directories WHERE project_id = ?\", (project_id,)).fetchone()[0]\n    dir_id = \"DIR-\" + project_id + \"-N\" + str(count + 1)\n    conn.execute(\"INSERT INTO directories VALUES (?, ?, ?, ?)\", (dir_id, project_id, cwd_id, name))\n    return {\"dir_id\": dir_id, \"path\": _path(conn, dir_id), \"created\": True}"
+    },
+    {
+      "name": "copy_file",
+      "desc": "Copy one file into an existing directory. The source must be a file, not a directory; the original remains in place.",
+      "params": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "File path relative to the current directory, or an absolute path starting with '/'."
+          },
+          "destination_dir": {
+            "type": "string",
+            "description": "Destination directory path relative to the current directory, or absolute."
+          }
+        },
+        "required": [
+          "source",
+          "destination_dir"
+        ],
+        "additionalProperties": false
+      },
+      "writes": true,
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef run(conn, source, destination_dir, _active=_active, _parts=_parts, _resolve_dir=_resolve_dir, _path=_path):\n    project_id, cwd_id = _active(conn)\n    src_text = str(source).strip()\n    if not src_text:\n        return {\"error\": \"Source file path is required.\"}\n    if src_text.endswith(\"/\"):\n        return {\"error\": \"Source must be a file path, not a directory.\"}\n    raw_parts = _parts(src_text)\n    if not raw_parts:\n        return {\"error\": \"Source must name a file.\"}\n    filename = raw_parts[-1]\n    parent_path = \"/\".join(raw_parts[:-1]) or \".\"\n    if src_text.startswith(\"/\"):\n        parent_path = \"/\" if parent_path == \".\" else \"/\" + parent_path\n    parent = _resolve_dir(conn, parent_path)\n    dest = _resolve_dir(conn, destination_dir)\n    if not parent:\n        return {\n            \"error\": (\n                \"Source directory not found from current directory \" + _path(conn, cwd_id)\n                + \". If the file is in the current directory, use the file name without \"\n                + \"prefixing the directory you already entered.\"\n            )\n        }\n    if not dest:\n        return {\n            \"error\": (\n                \"Destination directory not found from current directory \" + _path(conn, cwd_id)\n                + \". If the backup folder is in the current directory, use that local folder name.\"\n            )\n        }\n    row = conn.execute(\n        \"SELECT name, kind, content FROM files WHERE project_id = ? AND dir_id = ? AND name = ?\",\n        (project_id, parent, filename),\n    ).fetchone()\n    if not row:\n        if conn.execute(\n            \"SELECT 1 FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, parent, filename),\n        ).fetchone():\n            return {\"error\": \"Source is a directory; copy_file only copies files.\"}\n        return {\"error\": \"Source file not found from the current location.\"}\n    if conn.execute(\n        \"SELECT 1 FROM files WHERE project_id = ? AND dir_id = ? AND name = ?\",\n        (project_id, dest, row[0]),\n    ).fetchone():\n        return {\"error\": \"Destination already contains a file with this name; cannot overwrite it.\"}\n    if conn.execute(\"SELECT 1 FROM directories WHERE project_id=? AND parent_dir_id=? AND name=?\", (project_id,dest,row[0])).fetchone():\n        return {\"error\":\"Destination name already exists as a directory.\"}\n    count = conn.execute(\"SELECT COUNT(*) FROM files WHERE project_id = ?\", (project_id,)).fetchone()[0]\n    file_id = \"FILE-\" + project_id + \"-N\" + str(count + 1)\n    conn.execute(\n        \"INSERT INTO files VALUES (?, ?, ?, ?, ?, ?)\",\n        (file_id, project_id, dest, row[0], row[1], row[2]),\n    )\n    return {\"file_id\": file_id, \"source\": src_text, \"destination_dir\": _path(conn, dest), \"copied\": True}"
+    },
+    {
+      "name": "list_projects",
+      "desc": "List available projects with public names and project IDs.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "code": "def run(conn):\n    return {\"projects\": [dict(r) for r in conn.execute(\"SELECT * FROM projects\").fetchall()]}",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "open_project",
+      "desc": "Open a project by ID returned from list_projects; resets cwd to its root.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def run(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id=?\", (project_id,)).fetchone()\n    if not row:\n        return {\"error\": \"Unknown project; list_projects first.\"}\n    conn.execute(\"UPDATE session SET project_id=?,cwd_id=? WHERE session_id='active'\", (project_id,row[0]))\n    return {\"project_id\": project_id, \"current_directory\": \"/\"}",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "read_file",
+      "desc": "Read one existing file, relative to cwd or absolute in the current project.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef _file(conn, path):\n    project, cwd = _active(conn)\n    parts = _parts(path)\n    if not parts or str(path).endswith(\"/\"):\n        return None\n    parent = \"/\".join(parts[:-1]) or \".\"\n    if str(path).startswith(\"/\"):\n        parent = \"/\" if parent == \".\" else \"/\" + parent\n    directory = _resolve_dir(conn, parent)\n    return conn.execute(\"SELECT * FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project,directory,parts[-1])).fetchone()\n\ndef run(conn, path):\n    row = _file(conn, path)\n    return dict(row) if row else {\"error\": \"File not found in current project.\"}",
+      "writes": false,
+      "holder": "agent"
+    },
+    {
+      "name": "move_file",
+      "desc": "Move a file to an existing directory; preserves content and removes its old location. Refuses overwrite.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination_dir": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "destination_dir"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef _file(conn, path):\n    project, cwd = _active(conn)\n    parts = _parts(path)\n    if not parts or str(path).endswith(\"/\"):\n        return None\n    parent = \"/\".join(parts[:-1]) or \".\"\n    if str(path).startswith(\"/\"):\n        parent = \"/\" if parent == \".\" else \"/\" + parent\n    directory = _resolve_dir(conn, parent)\n    return conn.execute(\"SELECT * FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project,directory,parts[-1])).fetchone()\n\ndef run(conn, source, destination_dir):\n    row = _file(conn, source)\n    dest = _resolve_dir(conn, destination_dir)\n    if not row or not dest:\n        return {\"error\": \"Source file or destination directory not found.\"}\n    project, cwd = _active(conn)\n    if row[\"dir_id\"] == dest:\n        return {\"moved\": False, \"path\": source}\n    conflict = conn.execute(\"SELECT 1 FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project,dest,row[\"name\"])).fetchone()\n    directory = conn.execute(\"SELECT 1 FROM directories WHERE project_id=? AND parent_dir_id=? AND name=?\", (project,dest,row[\"name\"])).fetchone()\n    if conflict or directory:\n        return {\"error\": \"Destination name already exists.\"}\n    conn.execute(\"UPDATE files SET dir_id=? WHERE file_id=?\", (dest,row[\"file_id\"]))\n    return {\"moved\": True, \"file_id\": row[\"file_id\"], \"destination_dir\": _path(conn,dest)}",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "write_file",
+      "desc": "Replace the content of an existing file; creates no new files.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef _file(conn, path):\n    project, cwd = _active(conn)\n    parts = _parts(path)\n    if not parts or str(path).endswith(\"/\"):\n        return None\n    parent = \"/\".join(parts[:-1]) or \".\"\n    if str(path).startswith(\"/\"):\n        parent = \"/\" if parent == \".\" else \"/\" + parent\n    directory = _resolve_dir(conn, parent)\n    return conn.execute(\"SELECT * FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project,directory,parts[-1])).fetchone()\n\ndef run(conn, path, content):\n    row = _file(conn, path)\n    if not row:\n        return {\"error\": \"Existing file required.\"}\n    conn.execute(\"UPDATE files SET content=? WHERE file_id=?\", (content,row[\"file_id\"]))\n    return {\"written\": True, \"file_id\": row[\"file_id\"]}",
+      "writes": true,
+      "holder": "agent"
+    },
+    {
+      "name": "create_file",
+      "holder": "agent",
+      "writes": true,
+      "desc": "Create a new file at a path in an existing directory of the current project. Optional content defaults to empty. Refuses existing files or directories, without overwrite.",
+      "params": {
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "code": "def _active(conn):\n    row = conn.execute(\"SELECT project_id, cwd_id FROM session WHERE session_id = 'active'\").fetchone()\n    if not row:\n        raise ValueError(\"No active project session.\")\n    return row[0], row[1]\n\ndef _root(conn, project_id):\n    row = conn.execute(\"SELECT root_dir_id FROM projects WHERE project_id = ?\", (project_id,)).fetchone()\n    if not row:\n        raise ValueError(\"Project not found.\")\n    return row[0]\n\ndef _parts(path):\n    text = str(path if path is not None else \".\").strip()\n    if text in (\"\", \".\"):\n        return []\n    if text.startswith(\"./\"):\n        text = text[2:]\n    if text.startswith(\"/\"):\n        text = text[1:]\n    return [p for p in text.split(\"/\") if p and p != \".\"]\n\ndef _resolve_dir(conn, path, _active=_active, _root=_root, _parts=_parts):\n    project_id, cwd_id = _active(conn)\n    text = str(path if path is not None else \".\").strip()\n    here = _root(conn, project_id) if text.startswith(\"/\") else cwd_id\n    for part in _parts(text):\n        if part == \"..\":\n            parent = conn.execute(\"SELECT parent_dir_id FROM directories WHERE dir_id = ?\", (here,)).fetchone()\n            if parent and parent[0]:\n                here = parent[0]\n            continue\n        row = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? AND name = ?\",\n            (project_id, here, part),\n        ).fetchone()\n        if not row:\n            return None\n        here = row[0]\n    return here\n\ndef _path(conn, dir_id):\n    names = []\n    here = dir_id\n    while here:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        parent, name = row[0], row[1]\n        if parent:\n            names.append(name)\n        here = parent\n    return \".\" if not names else \"./\" + \"/\".join(reversed(names))\n\ndef _children(conn, project_id, root_id):\n    todo = [root_id]\n    seen = []\n    while todo:\n        here = todo.pop(0)\n        seen.append(here)\n        rows = conn.execute(\n            \"SELECT dir_id FROM directories WHERE project_id = ? AND parent_dir_id = ? ORDER BY name\",\n            (project_id, here),\n        ).fetchall()\n        todo.extend([r[0] for r in rows])\n    return seen\n\ndef _path_from(conn, base_id, dir_id, _path=_path):\n    if dir_id == base_id:\n        return \".\"\n    names = []\n    here = dir_id\n    while here and here != base_id:\n        row = conn.execute(\n            \"SELECT parent_dir_id, name FROM directories WHERE dir_id = ?\", (here,)\n        ).fetchone()\n        if not row:\n            break\n        names.append(row[1])\n        here = row[0]\n    if here == base_id:\n        return \"./\" + \"/\".join(reversed(names))\n    return _path(conn, dir_id)\n\n\ndef _file(conn, path):\n    project, cwd = _active(conn)\n    parts = _parts(path)\n    if not parts or str(path).endswith(\"/\"):\n        return None\n    parent = \"/\".join(parts[:-1]) or \".\"\n    if str(path).startswith(\"/\"):\n        parent = \"/\" if parent == \".\" else \"/\" + parent\n    directory = _resolve_dir(conn, parent)\n    return conn.execute(\"SELECT * FROM files WHERE project_id=? AND dir_id=? AND name=?\", (project,directory,parts[-1])).fetchone()\n\ndef run(conn, path, content=\"\"):\n    parts=_parts(path)\n    if not parts or str(path).endswith(\"/\") or parts[-1] in (\".\",\"..\"):\n        return {\"error\":\"A file name is required.\"}\n    parent=\"/\".join(parts[:-1]) or \".\"\n    if str(path).startswith(\"/\"):\n        parent=\"/\" if parent==\".\" else \"/\"+parent\n    directory=_resolve_dir(conn,parent)\n    if not directory:\n        return {\"error\":\"Parent directory does not exist.\"}\n    project,cwd=_active(conn)\n    name=parts[-1]\n    if conn.execute(\"SELECT 1 FROM files WHERE project_id=? AND dir_id=? AND name=?\",(project,directory,name)).fetchone() or conn.execute(\"SELECT 1 FROM directories WHERE project_id=? AND parent_dir_id=? AND name=?\",(project,directory,name)).fetchone():\n        return {\"error\":\"Path already exists.\"}\n    number=conn.execute(\"SELECT count(*) FROM files\").fetchone()[0]+1\n    identity=\"NEW-\"+str(number)\n    while conn.execute(\"SELECT 1 FROM files WHERE file_id=?\",(identity,)).fetchone():\n        number+=1\n        identity=\"NEW-\"+str(number)\n    conn.execute(\"INSERT INTO files VALUES (?,?,?,?,?,?)\",(identity,project,directory,name,\"text\",content))\n    return {\"file_id\":identity,\"created\":True}\n"
+    }
+  ]
+}

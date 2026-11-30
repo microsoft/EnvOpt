@@ -1,0 +1,5871 @@
+{
+ "name": "airline_reservations",
+ "version": 7,
+ "seed_table": "users",
+ "rules": [],
+ "tables": [
+  {
+   "name": "users",
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "email",
+     "type": "text"
+    },
+    {
+     "name": "first_name",
+     "type": "text"
+    },
+    {
+     "name": "last_name",
+     "type": "text"
+    },
+    {
+     "name": "address",
+     "type": "json"
+    },
+    {
+     "name": "dob",
+     "type": "text"
+    },
+    {
+     "name": "membership",
+     "type": "text"
+    },
+    {
+     "name": "saved_passengers",
+     "type": "json"
+    },
+    {
+     "name": "last_certificate_status",
+     "type": "text"
+    },
+    {
+     "name": "last_certificate_amount",
+     "type": "int"
+    },
+    {
+     "name": "escalation_status",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "user_id": "mia_nguyen_2210",
+     "email": "mia.nguyen@example.com",
+     "first_name": "Mia",
+     "last_name": "Nguyen",
+     "address": {
+      "address1": "100 Maple Street",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "10000",
+      "country": "USA"
+     },
+     "dob": "1988-03-11",
+     "membership": "regular",
+     "saved_passengers": [
+      {
+       "first_name": "Ivy",
+       "last_name": "Nguyen",
+       "dob": "2016-04-02"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "liam_ortiz_7734",
+     "email": "liam.ortiz@example.com",
+     "first_name": "Liam",
+     "last_name": "Ortiz",
+     "address": {
+      "address1": "101 Maple Street",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "10037",
+      "country": "USA"
+     },
+     "dob": "1975-07-22",
+     "membership": "silver",
+     "saved_passengers": [
+      {
+       "first_name": "Carla",
+       "last_name": "Ortiz",
+       "dob": "1979-02-14"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "amara_khan_5521",
+     "email": "amara.khan@example.com",
+     "first_name": "Amara",
+     "last_name": "Khan",
+     "address": {
+      "address1": "102 Maple Street",
+      "city": "Chicago",
+      "state": "IL",
+      "zip": "10074",
+      "country": "USA"
+     },
+     "dob": "1991-01-05",
+     "membership": "gold",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "noah_petrov_3390",
+     "email": "noah.petrov@example.com",
+     "first_name": "Noah",
+     "last_name": "Petrov",
+     "address": {
+      "address1": "103 Maple Street",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "10111",
+      "country": "USA"
+     },
+     "dob": "1969-11-30",
+     "membership": "regular",
+     "saved_passengers": [
+      {
+       "first_name": "Boris",
+       "last_name": "Petrov",
+       "dob": "2001-03-19"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "chen_wu_9081",
+     "email": "chen.wu@example.com",
+     "first_name": "Chen",
+     "last_name": "Wu",
+     "address": {
+      "address1": "104 Maple Street",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "10148",
+      "country": "USA"
+     },
+     "dob": "1983-06-18",
+     "membership": "silver",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "sofia_reyes_4412",
+     "email": "sofia.reyes@example.com",
+     "first_name": "Sofia",
+     "last_name": "Reyes",
+     "address": {
+      "address1": "105 Maple Street",
+      "city": "Miami",
+      "state": "FL",
+      "zip": "10185",
+      "country": "USA"
+     },
+     "dob": "1995-09-02",
+     "membership": "regular",
+     "saved_passengers": [
+      {
+       "first_name": "Luis",
+       "last_name": "Reyes",
+       "dob": "1990-06-06"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "ravi_shah_6650",
+     "email": "ravi.shah@example.com",
+     "first_name": "Ravi",
+     "last_name": "Shah",
+     "address": {
+      "address1": "106 Maple Street",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "10222",
+      "country": "USA"
+     },
+     "dob": "1977-04-14",
+     "membership": "gold",
+     "saved_passengers": [
+      {
+       "first_name": "Anya",
+       "last_name": "Shah",
+       "dob": "1979-01-01"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "emma_dubois_1123",
+     "email": "emma.dubois@example.com",
+     "first_name": "Emma",
+     "last_name": "Dubois",
+     "address": {
+      "address1": "107 Maple Street",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10259",
+      "country": "USA"
+     },
+     "dob": "1986-12-25",
+     "membership": "regular",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "kwame_boateng_8847",
+     "email": "kwame.boateng@example.com",
+     "first_name": "Kwame",
+     "last_name": "Boateng",
+     "address": {
+      "address1": "108 Maple Street",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip": "10296",
+      "country": "USA"
+     },
+     "dob": "1992-02-17",
+     "membership": "silver",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "yuki_tanaka_2299",
+     "email": "yuki.tanaka@example.com",
+     "first_name": "Yuki",
+     "last_name": "Tanaka",
+     "address": {
+      "address1": "109 Maple Street",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip": "10333",
+      "country": "USA"
+     },
+     "dob": "1980-08-09",
+     "membership": "regular",
+     "saved_passengers": [
+      {
+       "first_name": "Kenji",
+       "last_name": "Tanaka",
+       "dob": "1982-11-11"
+      }
+     ],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "daniel_cohen_5567",
+     "email": "daniel.cohen@example.com",
+     "first_name": "Daniel",
+     "last_name": "Cohen",
+     "address": {
+      "address1": "110 Maple Street",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "10370",
+      "country": "USA"
+     },
+     "dob": "1973-05-27",
+     "membership": "gold",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    },
+    {
+     "user_id": "priya_iyer_3348",
+     "email": "priya.iyer@example.com",
+     "first_name": "Priya",
+     "last_name": "Iyer",
+     "address": {
+      "address1": "111 Maple Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "10407",
+      "country": "USA"
+     },
+     "dob": "1998-10-03",
+     "membership": "regular",
+     "saved_passengers": [],
+     "last_certificate_status": "none",
+     "last_certificate_amount": 0
+    }
+   ]
+  },
+  {
+   "name": "payment_methods",
+   "columns": [
+    {
+     "name": "payment_id",
+     "type": "text"
+    },
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "type",
+     "type": "text"
+    },
+    {
+     "name": "brand",
+     "type": "text"
+    },
+    {
+     "name": "last_four",
+     "type": "text"
+    },
+    {
+     "name": "balance",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "payment_id": "credit_card_1000",
+     "user_id": "mia_nguyen_2210",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1001",
+     "user_id": "mia_nguyen_2210",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "travel_certificate_1002",
+     "user_id": "mia_nguyen_2210",
+     "type": "travel_certificate",
+     "brand": "",
+     "last_four": "",
+     "balance": 150
+    },
+    {
+     "payment_id": "gift_card_1003",
+     "user_id": "mia_nguyen_2210",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1004",
+     "user_id": "liam_ortiz_7734",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "credit_card_1005",
+     "user_id": "amara_khan_5521",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "credit_card_1006",
+     "user_id": "noah_petrov_3390",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1007",
+     "user_id": "noah_petrov_3390",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1008",
+     "user_id": "chen_wu_9081",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "travel_certificate_1009",
+     "user_id": "chen_wu_9081",
+     "type": "travel_certificate",
+     "brand": "",
+     "last_four": "",
+     "balance": 150
+    },
+    {
+     "payment_id": "credit_card_1010",
+     "user_id": "sofia_reyes_4412",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1011",
+     "user_id": "sofia_reyes_4412",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1012",
+     "user_id": "ravi_shah_6650",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1013",
+     "user_id": "ravi_shah_6650",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1014",
+     "user_id": "emma_dubois_1123",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "credit_card_1015",
+     "user_id": "kwame_boateng_8847",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "travel_certificate_1016",
+     "user_id": "kwame_boateng_8847",
+     "type": "travel_certificate",
+     "brand": "",
+     "last_four": "",
+     "balance": 150
+    },
+    {
+     "payment_id": "credit_card_1017",
+     "user_id": "yuki_tanaka_2299",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1018",
+     "user_id": "yuki_tanaka_2299",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1019",
+     "user_id": "daniel_cohen_5567",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "gift_card_1020",
+     "user_id": "daniel_cohen_5567",
+     "type": "gift_card",
+     "brand": "",
+     "last_four": "",
+     "balance": 350
+    },
+    {
+     "payment_id": "credit_card_1021",
+     "user_id": "priya_iyer_3348",
+     "type": "credit_card",
+     "brand": "visa",
+     "last_four": "4471",
+     "balance": -1
+    },
+    {
+     "payment_id": "travel_certificate_1022",
+     "user_id": "mia_nguyen_2210",
+     "type": "travel_certificate",
+     "brand": "",
+     "last_four": "",
+     "balance": 100
+    }
+   ]
+  },
+  {
+   "name": "flights",
+   "columns": [
+    {
+     "name": "flight_number",
+     "type": "text"
+    },
+    {
+     "name": "origin",
+     "type": "text"
+    },
+    {
+     "name": "destination",
+     "type": "text"
+    },
+    {
+     "name": "dep_time",
+     "type": "text"
+    },
+    {
+     "name": "arr_time",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "flight_number": "HAT101",
+     "origin": "PDX",
+     "destination": "DEN",
+     "dep_time": "07:00",
+     "arr_time": "10:10"
+    },
+    {
+     "flight_number": "HAT102",
+     "origin": "DEN",
+     "destination": "PDX",
+     "dep_time": "11:00",
+     "arr_time": "12:15"
+    },
+    {
+     "flight_number": "HAT201",
+     "origin": "PDX",
+     "destination": "SFO",
+     "dep_time": "08:30",
+     "arr_time": "10:00"
+    },
+    {
+     "flight_number": "HAT202",
+     "origin": "SFO",
+     "destination": "PDX",
+     "dep_time": "12:00",
+     "arr_time": "13:35"
+    },
+    {
+     "flight_number": "HAT301",
+     "origin": "DEN",
+     "destination": "ORD",
+     "dep_time": "09:15",
+     "arr_time": "12:40"
+    },
+    {
+     "flight_number": "HAT302",
+     "origin": "ORD",
+     "destination": "DEN",
+     "dep_time": "14:00",
+     "arr_time": "15:20"
+    },
+    {
+     "flight_number": "HAT401",
+     "origin": "ORD",
+     "destination": "JFK",
+     "dep_time": "07:45",
+     "arr_time": "10:55"
+    },
+    {
+     "flight_number": "HAT402",
+     "origin": "JFK",
+     "destination": "ORD",
+     "dep_time": "16:00",
+     "arr_time": "17:50"
+    },
+    {
+     "flight_number": "HAT501",
+     "origin": "SFO",
+     "destination": "LAX",
+     "dep_time": "06:30",
+     "arr_time": "08:00"
+    },
+    {
+     "flight_number": "HAT502",
+     "origin": "LAX",
+     "destination": "SFO",
+     "dep_time": "18:00",
+     "arr_time": "19:25"
+    },
+    {
+     "flight_number": "HAT601",
+     "origin": "MIA",
+     "destination": "ATL",
+     "dep_time": "07:00",
+     "arr_time": "08:50"
+    },
+    {
+     "flight_number": "HAT602",
+     "origin": "ATL",
+     "destination": "MIA",
+     "dep_time": "13:00",
+     "arr_time": "14:45"
+    },
+    {
+     "flight_number": "HAT701",
+     "origin": "BOS",
+     "destination": "JFK",
+     "dep_time": "06:00",
+     "arr_time": "07:20"
+    },
+    {
+     "flight_number": "HAT702",
+     "origin": "JFK",
+     "destination": "BOS",
+     "dep_time": "19:00",
+     "arr_time": "20:15"
+    },
+    {
+     "flight_number": "HAT801",
+     "origin": "PHX",
+     "destination": "AUS",
+     "dep_time": "10:00",
+     "arr_time": "12:35"
+    },
+    {
+     "flight_number": "HAT802",
+     "origin": "AUS",
+     "destination": "PHX",
+     "dep_time": "15:30",
+     "arr_time": "17:55"
+    },
+    {
+     "flight_number": "HAT901",
+     "origin": "ORD",
+     "destination": "MIA",
+     "dep_time": "08:00",
+     "arr_time": "11:45"
+    },
+    {
+     "flight_number": "HAT902",
+     "origin": "MIA",
+     "destination": "ORD",
+     "dep_time": "13:15",
+     "arr_time": "15:55"
+    }
+   ]
+  },
+  {
+   "name": "flight_instances",
+   "columns": [
+    {
+     "name": "flight_number",
+     "type": "text"
+    },
+    {
+     "name": "date",
+     "type": "text"
+    },
+    {
+     "name": "status",
+     "type": "text"
+    },
+    {
+     "name": "seats_basic_economy",
+     "type": "int"
+    },
+    {
+     "name": "seats_economy",
+     "type": "int"
+    },
+    {
+     "name": "seats_business",
+     "type": "int"
+    },
+    {
+     "name": "price_basic_economy",
+     "type": "int"
+    },
+    {
+     "name": "price_economy",
+     "type": "int"
+    },
+    {
+     "name": "price_business",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 50,
+     "price_economy": 130,
+     "price_business": 270
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 53,
+     "price_economy": 133,
+     "price_business": 273
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 56,
+     "price_economy": 136,
+     "price_business": 276
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-15",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 59,
+     "price_economy": 139,
+     "price_business": 279
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-16",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 62,
+     "price_economy": 142,
+     "price_business": 282
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 65,
+     "price_economy": 145,
+     "price_business": 285
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 68,
+     "price_economy": 148,
+     "price_business": 288
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-20",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 71,
+     "price_economy": 151,
+     "price_business": 291
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 74,
+     "price_economy": 154,
+     "price_business": 294
+    },
+    {
+     "flight_number": "HAT101",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 77,
+     "price_economy": 157,
+     "price_business": 297
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 57,
+     "price_economy": 137,
+     "price_business": 277
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 60,
+     "price_economy": 140,
+     "price_business": 280
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 63,
+     "price_economy": 143,
+     "price_business": 283
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-15",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 66,
+     "price_economy": 146,
+     "price_business": 286
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 69,
+     "price_economy": 149,
+     "price_business": 289
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-17",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 72,
+     "price_economy": 152,
+     "price_business": 292
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-19",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 75,
+     "price_economy": 155,
+     "price_business": 295
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 78,
+     "price_economy": 158,
+     "price_business": 298
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 81,
+     "price_economy": 161,
+     "price_business": 301
+    },
+    {
+     "flight_number": "HAT102",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 84,
+     "price_economy": 164,
+     "price_business": 304
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 64,
+     "price_economy": 144,
+     "price_business": 284
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 67,
+     "price_economy": 147,
+     "price_business": 287
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-14",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 70,
+     "price_economy": 150,
+     "price_business": 290
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-15",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 73,
+     "price_economy": 153,
+     "price_business": 293
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-16",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 76,
+     "price_economy": 156,
+     "price_business": 296
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 79,
+     "price_economy": 159,
+     "price_business": 299
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 82,
+     "price_economy": 162,
+     "price_business": 302
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 85,
+     "price_economy": 165,
+     "price_business": 305
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 88,
+     "price_economy": 168,
+     "price_business": 308
+    },
+    {
+     "flight_number": "HAT201",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 91,
+     "price_economy": 171,
+     "price_business": 311
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-10",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 71,
+     "price_economy": 151,
+     "price_business": 291
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-12",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 74,
+     "price_economy": 154,
+     "price_business": 294
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-14",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 77,
+     "price_economy": 157,
+     "price_business": 297
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-15",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 80,
+     "price_economy": 160,
+     "price_business": 300
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 83,
+     "price_economy": 163,
+     "price_business": 303
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 86,
+     "price_economy": 166,
+     "price_business": 306
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 89,
+     "price_economy": 169,
+     "price_business": 309
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 92,
+     "price_economy": 172,
+     "price_business": 312
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 95,
+     "price_economy": 175,
+     "price_business": 315
+    },
+    {
+     "flight_number": "HAT202",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 98,
+     "price_economy": 178,
+     "price_business": 318
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 78,
+     "price_economy": 158,
+     "price_business": 298
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 81,
+     "price_economy": 161,
+     "price_business": 301
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 84,
+     "price_economy": 164,
+     "price_business": 304
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-15",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 87,
+     "price_economy": 167,
+     "price_business": 307
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 90,
+     "price_economy": 170,
+     "price_business": 310
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 93,
+     "price_economy": 173,
+     "price_business": 313
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 96,
+     "price_economy": 176,
+     "price_business": 316
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 99,
+     "price_economy": 179,
+     "price_business": 319
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 102,
+     "price_economy": 182,
+     "price_business": 322
+    },
+    {
+     "flight_number": "HAT301",
+     "date": "2024-05-26",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 105,
+     "price_economy": 185,
+     "price_business": 325
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-10",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 85,
+     "price_economy": 165,
+     "price_business": 305
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-12",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 88,
+     "price_economy": 168,
+     "price_business": 308
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 91,
+     "price_economy": 171,
+     "price_business": 311
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 94,
+     "price_economy": 174,
+     "price_business": 314
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 97,
+     "price_economy": 177,
+     "price_business": 317
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 100,
+     "price_economy": 180,
+     "price_business": 320
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 103,
+     "price_economy": 183,
+     "price_business": 323
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 106,
+     "price_economy": 186,
+     "price_business": 326
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 109,
+     "price_economy": 189,
+     "price_business": 329
+    },
+    {
+     "flight_number": "HAT302",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 52,
+     "price_economy": 132,
+     "price_business": 272
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 92,
+     "price_economy": 172,
+     "price_business": 312
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 95,
+     "price_economy": 175,
+     "price_business": 315
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 98,
+     "price_economy": 178,
+     "price_business": 318
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 101,
+     "price_economy": 181,
+     "price_business": 321
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 104,
+     "price_economy": 184,
+     "price_business": 324
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 107,
+     "price_economy": 187,
+     "price_business": 327
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 50,
+     "price_economy": 130,
+     "price_business": 270
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-20",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 53,
+     "price_economy": 133,
+     "price_business": 273
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-24",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 56,
+     "price_economy": 136,
+     "price_business": 276
+    },
+    {
+     "flight_number": "HAT401",
+     "date": "2024-05-26",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 59,
+     "price_economy": 139,
+     "price_business": 279
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-10",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 99,
+     "price_economy": 179,
+     "price_business": 319
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 102,
+     "price_economy": 182,
+     "price_business": 322
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 105,
+     "price_economy": 185,
+     "price_business": 325
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 108,
+     "price_economy": 188,
+     "price_business": 328
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 51,
+     "price_economy": 131,
+     "price_business": 271
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 54,
+     "price_economy": 134,
+     "price_business": 274
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-19",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 57,
+     "price_economy": 137,
+     "price_business": 277
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 60,
+     "price_economy": 140,
+     "price_business": 280
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 63,
+     "price_economy": 143,
+     "price_business": 283
+    },
+    {
+     "flight_number": "HAT402",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 66,
+     "price_economy": 146,
+     "price_business": 286
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 106,
+     "price_economy": 186,
+     "price_business": 326
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 109,
+     "price_economy": 189,
+     "price_business": 329
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 52,
+     "price_economy": 132,
+     "price_business": 272
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 55,
+     "price_economy": 135,
+     "price_business": 275
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 58,
+     "price_economy": 138,
+     "price_business": 278
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-17",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 61,
+     "price_economy": 141,
+     "price_business": 281
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-19",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 64,
+     "price_economy": 144,
+     "price_business": 284
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-20",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 67,
+     "price_economy": 147,
+     "price_business": 287
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-24",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 70,
+     "price_economy": 150,
+     "price_business": 290
+    },
+    {
+     "flight_number": "HAT501",
+     "date": "2024-05-26",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 73,
+     "price_economy": 153,
+     "price_business": 293
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 53,
+     "price_economy": 133,
+     "price_business": 273
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 56,
+     "price_economy": 136,
+     "price_business": 276
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 59,
+     "price_economy": 139,
+     "price_business": 279
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 62,
+     "price_economy": 142,
+     "price_business": 282
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-16",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 65,
+     "price_economy": 145,
+     "price_business": 285
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-17",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 68,
+     "price_economy": 148,
+     "price_business": 288
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-19",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 71,
+     "price_economy": 151,
+     "price_business": 291
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-20",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 74,
+     "price_economy": 154,
+     "price_business": 294
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 77,
+     "price_economy": 157,
+     "price_business": 297
+    },
+    {
+     "flight_number": "HAT502",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 80,
+     "price_economy": 160,
+     "price_business": 300
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 60,
+     "price_economy": 140,
+     "price_business": 280
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 63,
+     "price_economy": 143,
+     "price_business": 283
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 66,
+     "price_economy": 146,
+     "price_business": 286
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-15",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 69,
+     "price_economy": 149,
+     "price_business": 289
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-16",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 72,
+     "price_economy": 152,
+     "price_business": 292
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 75,
+     "price_economy": 155,
+     "price_business": 295
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 78,
+     "price_economy": 158,
+     "price_business": 298
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-20",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 81,
+     "price_economy": 161,
+     "price_business": 301
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 84,
+     "price_economy": 164,
+     "price_business": 304
+    },
+    {
+     "flight_number": "HAT601",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 87,
+     "price_economy": 167,
+     "price_business": 307
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 67,
+     "price_economy": 147,
+     "price_business": 287
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 70,
+     "price_economy": 150,
+     "price_business": 290
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-14",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 73,
+     "price_economy": 153,
+     "price_business": 293
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-15",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 76,
+     "price_economy": 156,
+     "price_business": 296
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 79,
+     "price_economy": 159,
+     "price_business": 299
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-17",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 82,
+     "price_economy": 162,
+     "price_business": 302
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-19",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 85,
+     "price_economy": 165,
+     "price_business": 305
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 88,
+     "price_economy": 168,
+     "price_business": 308
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 91,
+     "price_economy": 171,
+     "price_business": 311
+    },
+    {
+     "flight_number": "HAT602",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 94,
+     "price_economy": 174,
+     "price_business": 314
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 74,
+     "price_economy": 154,
+     "price_business": 294
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 77,
+     "price_economy": 157,
+     "price_business": 297
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-14",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 80,
+     "price_economy": 160,
+     "price_business": 300
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 83,
+     "price_economy": 163,
+     "price_business": 303
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-16",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 86,
+     "price_economy": 166,
+     "price_business": 306
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-17",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 89,
+     "price_economy": 169,
+     "price_business": 309
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 92,
+     "price_economy": 172,
+     "price_business": 312
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 95,
+     "price_economy": 175,
+     "price_business": 315
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 98,
+     "price_economy": 178,
+     "price_business": 318
+    },
+    {
+     "flight_number": "HAT701",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 101,
+     "price_economy": 181,
+     "price_business": 321
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-10",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 81,
+     "price_economy": 161,
+     "price_business": 301
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-12",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 84,
+     "price_economy": 164,
+     "price_business": 304
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 87,
+     "price_economy": 167,
+     "price_business": 307
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-15",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 90,
+     "price_economy": 170,
+     "price_business": 310
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-16",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 93,
+     "price_economy": 173,
+     "price_business": 313
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 96,
+     "price_economy": 176,
+     "price_business": 316
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 99,
+     "price_economy": 179,
+     "price_business": 319
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 102,
+     "price_economy": 182,
+     "price_business": 322
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 105,
+     "price_economy": 185,
+     "price_business": 325
+    },
+    {
+     "flight_number": "HAT702",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 108,
+     "price_economy": 188,
+     "price_business": 328
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 88,
+     "price_economy": 168,
+     "price_business": 308
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 91,
+     "price_economy": 171,
+     "price_business": 311
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-14",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 94,
+     "price_economy": 174,
+     "price_business": 314
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-15",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 97,
+     "price_economy": 177,
+     "price_business": 317
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 100,
+     "price_economy": 180,
+     "price_business": 320
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 103,
+     "price_economy": 183,
+     "price_business": 323
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 106,
+     "price_economy": 186,
+     "price_business": 326
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 109,
+     "price_economy": 189,
+     "price_business": 329
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-24",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 52,
+     "price_economy": 132,
+     "price_business": 272
+    },
+    {
+     "flight_number": "HAT801",
+     "date": "2024-05-26",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 55,
+     "price_economy": 135,
+     "price_business": 275
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-10",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 95,
+     "price_economy": 175,
+     "price_business": 315
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-12",
+     "status": "landed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 98,
+     "price_economy": 178,
+     "price_business": 318
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-14",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 101,
+     "price_economy": 181,
+     "price_business": 321
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 104,
+     "price_economy": 184,
+     "price_business": 324
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 107,
+     "price_economy": 187,
+     "price_business": 327
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 50,
+     "price_economy": 130,
+     "price_business": 270
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 53,
+     "price_economy": 133,
+     "price_business": 273
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 56,
+     "price_economy": 136,
+     "price_business": 276
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 59,
+     "price_economy": 139,
+     "price_business": 279
+    },
+    {
+     "flight_number": "HAT802",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 62,
+     "price_economy": 142,
+     "price_business": 282
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-10",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 102,
+     "price_economy": 182,
+     "price_business": 322
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 105,
+     "price_economy": 185,
+     "price_business": 325
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 108,
+     "price_economy": 188,
+     "price_business": 328
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 51,
+     "price_economy": 131,
+     "price_business": 271
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 54,
+     "price_economy": 134,
+     "price_business": 274
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 57,
+     "price_economy": 137,
+     "price_business": 277
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-19",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 60,
+     "price_economy": 140,
+     "price_business": 280
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-20",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 63,
+     "price_economy": 143,
+     "price_business": 283
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-24",
+     "status": "on_time",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 66,
+     "price_economy": 146,
+     "price_business": 286
+    },
+    {
+     "flight_number": "HAT901",
+     "date": "2024-05-26",
+     "status": "flying",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 69,
+     "price_economy": 149,
+     "price_business": 289
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-10",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 109,
+     "price_economy": 189,
+     "price_business": 329
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-12",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 52,
+     "price_economy": 132,
+     "price_business": 272
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-14",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 55,
+     "price_economy": 135,
+     "price_business": 275
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-15",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 58,
+     "price_economy": 138,
+     "price_business": 278
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-16",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 61,
+     "price_economy": 141,
+     "price_business": 281
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-17",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 64,
+     "price_economy": 144,
+     "price_business": 284
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-19",
+     "status": "delayed",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 67,
+     "price_economy": 147,
+     "price_business": 287
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-20",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 70,
+     "price_economy": 150,
+     "price_business": 290
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-24",
+     "status": "cancelled",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 73,
+     "price_economy": 153,
+     "price_business": 293
+    },
+    {
+     "flight_number": "HAT902",
+     "date": "2024-05-26",
+     "status": "available",
+     "seats_basic_economy": 8,
+     "seats_economy": 6,
+     "seats_business": 4,
+     "price_basic_economy": 76,
+     "price_economy": 156,
+     "price_business": 296
+    }
+   ]
+  },
+  {
+   "name": "reservations",
+   "columns": [
+    {
+     "name": "reservation_id",
+     "type": "text"
+    },
+    {
+     "name": "user_id",
+     "type": "text"
+    },
+    {
+     "name": "origin",
+     "type": "text"
+    },
+    {
+     "name": "destination",
+     "type": "text"
+    },
+    {
+     "name": "flight_type",
+     "type": "text"
+    },
+    {
+     "name": "cabin",
+     "type": "text"
+    },
+    {
+     "name": "created_at",
+     "type": "text"
+    },
+    {
+     "name": "total_baggages",
+     "type": "int"
+    },
+    {
+     "name": "nonfree_baggages",
+     "type": "int"
+    },
+    {
+     "name": "insurance",
+     "type": "text"
+    },
+    {
+     "name": "status",
+     "type": "text"
+    },
+    {
+     "name": "flight_change_status",
+     "type": "text"
+    },
+    {
+     "name": "baggage_status",
+     "type": "text"
+    },
+    {
+     "name": "passenger_update_status",
+     "type": "text"
+    },
+    {
+     "name": "passengers",
+     "type": "json"
+    },
+    {
+     "name": "payment_history",
+     "type": "json"
+    },
+    {
+     "name": "expression",
+     "type": "text"
+    }
+   ],
+   "rows": [
+    {
+     "reservation_id": "MIA01",
+     "user_id": "mia_nguyen_2210",
+     "origin": "PDX",
+     "destination": "SFO",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-15T13:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 162
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "MIA02",
+     "user_id": "mia_nguyen_2210",
+     "origin": "SFO",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-12T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 350
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "MIA03",
+     "user_id": "mia_nguyen_2210",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-25T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 1883
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "MIA04",
+     "user_id": "mia_nguyen_2210",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-04-05T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 1410
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "MIA05",
+     "user_id": "mia_nguyen_2210",
+     "origin": "PDX",
+     "destination": "JFK",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-16T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 2490
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "MIA06",
+     "user_id": "mia_nguyen_2210",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-25T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Nguyen",
+       "dob": "1988-03-11"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1000",
+       "amount": 324
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "LIA01",
+     "user_id": "liam_ortiz_7734",
+     "origin": "DEN",
+     "destination": "ORD",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-15T10:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 176
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "LIA02",
+     "user_id": "liam_ortiz_7734",
+     "origin": "ORD",
+     "destination": "DEN",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-10T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 378
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "LIA03",
+     "user_id": "liam_ortiz_7734",
+     "origin": "DEN",
+     "destination": "DEN",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-22T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 1967
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "LIA04",
+     "user_id": "liam_ortiz_7734",
+     "origin": "DEN",
+     "destination": "DEN",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-04-03T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 1522
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "LIA05",
+     "user_id": "liam_ortiz_7734",
+     "origin": "JFK",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-14T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 2595
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "LIA06",
+     "user_id": "liam_ortiz_7734",
+     "origin": "DEN",
+     "destination": "DEN",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-23T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Liam",
+       "last_name": "Ortiz",
+       "dob": "1975-07-22"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1004",
+       "amount": 260
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "AMA01",
+     "user_id": "amara_khan_5521",
+     "origin": "ORD",
+     "destination": "JFK",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-15T06:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 130
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "AMA02",
+     "user_id": "amara_khan_5521",
+     "origin": "JFK",
+     "destination": "ORD",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-08T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 286
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "AMA03",
+     "user_id": "amara_khan_5521",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-19T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 1871
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "AMA04",
+     "user_id": "amara_khan_5521",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-04-01T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 1394
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "AMA05",
+     "user_id": "amara_khan_5521",
+     "origin": "PDX",
+     "destination": "JFK",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-12T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 2490
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "AMA06",
+     "user_id": "amara_khan_5521",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-21T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Amara",
+       "last_name": "Khan",
+       "dob": "1991-01-05"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1005",
+       "amount": 316
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "RAV01",
+     "user_id": "ravi_shah_6650",
+     "origin": "PHX",
+     "destination": "AUS",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-15T02:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 186
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "RAV02",
+     "user_id": "ravi_shah_6650",
+     "origin": "AUS",
+     "destination": "PHX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-06T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 278
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "RAV03",
+     "user_id": "ravi_shah_6650",
+     "origin": "PHX",
+     "destination": "PHX",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-16T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 1847
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "RAV04",
+     "user_id": "ravi_shah_6650",
+     "origin": "PHX",
+     "destination": "PHX",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-03-30T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 1602
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "RAV05",
+     "user_id": "ravi_shah_6650",
+     "origin": "JFK",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-10T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 2595
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "RAV06",
+     "user_id": "ravi_shah_6650",
+     "origin": "PHX",
+     "destination": "PHX",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-19T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Ravi",
+       "last_name": "Shah",
+       "dob": "1977-04-14"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1012",
+       "amount": 300
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "DAN01",
+     "user_id": "daniel_cohen_5567",
+     "origin": "PDX",
+     "destination": "DEN",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-14T22:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 148
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "DAN02",
+     "user_id": "daniel_cohen_5567",
+     "origin": "DEN",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-04T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 322
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "DAN03",
+     "user_id": "daniel_cohen_5567",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-13T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 1799
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "DAN04",
+     "user_id": "daniel_cohen_5567",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-03-28T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 1298
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "DAN05",
+     "user_id": "daniel_cohen_5567",
+     "origin": "PDX",
+     "destination": "JFK",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-08T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 2490
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "DAN06",
+     "user_id": "daniel_cohen_5567",
+     "origin": "PDX",
+     "destination": "PDX",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-17T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Daniel",
+       "last_name": "Cohen",
+       "dob": "1973-05-27"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1019",
+       "amount": 268
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "CHE01",
+     "user_id": "chen_wu_9081",
+     "origin": "MIA",
+     "destination": "ATL",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-14T18:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 158
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "CHE02",
+     "user_id": "chen_wu_9081",
+     "origin": "ATL",
+     "destination": "MIA",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-02T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 342
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "CHE03",
+     "user_id": "chen_wu_9081",
+     "origin": "MIA",
+     "destination": "MIA",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-10T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 1859
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "CHE04",
+     "user_id": "chen_wu_9081",
+     "origin": "MIA",
+     "destination": "MIA",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-03-26T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 1378
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "CHE05",
+     "user_id": "chen_wu_9081",
+     "origin": "JFK",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-06T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 2595
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "CHE06",
+     "user_id": "chen_wu_9081",
+     "origin": "MIA",
+     "destination": "MIA",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-15T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Chen",
+       "last_name": "Wu",
+       "dob": "1983-06-18"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1008",
+       "amount": 308
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "KWA01",
+     "user_id": "kwame_boateng_8847",
+     "origin": "ORD",
+     "destination": "MIA",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-14T16:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 140
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "KWA02",
+     "user_id": "kwame_boateng_8847",
+     "origin": "MIA",
+     "destination": "ORD",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-04-30T15:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 306
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "KWA03",
+     "user_id": "kwame_boateng_8847",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "business",
+     "created_at": "2024-04-07T15:00:00",
+     "total_baggages": 2,
+     "nonfree_baggages": 1,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 1751
+      }
+     ],
+     "expression": "100 * 3"
+    },
+    {
+     "reservation_id": "KWA04",
+     "user_id": "kwame_boateng_8847",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-03-24T15:00:00",
+     "total_baggages": 3,
+     "nonfree_baggages": 1,
+     "insurance": "yes",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 1474
+      }
+     ],
+     "expression": "100 * 4"
+    },
+    {
+     "reservation_id": "KWA05",
+     "user_id": "kwame_boateng_8847",
+     "origin": "PDX",
+     "destination": "JFK",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-03-04T15:00:00",
+     "total_baggages": 4,
+     "nonfree_baggages": 2,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      },
+      {
+       "first_name": "Riley",
+       "last_name": "Ng",
+       "dob": "1973-04-13"
+      },
+      {
+       "first_name": "Casey",
+       "last_name": "Diaz",
+       "dob": "1974-05-14"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 2490
+      }
+     ],
+     "expression": "50 * 5"
+    },
+    {
+     "reservation_id": "KWA06",
+     "user_id": "kwame_boateng_8847",
+     "origin": "ORD",
+     "destination": "ORD",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-02-13T15:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Kwame",
+       "last_name": "Boateng",
+       "dob": "1992-02-17"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1015",
+       "amount": 356
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "NOA301",
+     "user_id": "noah_petrov_3390",
+     "origin": "SFO",
+     "destination": "LAX",
+     "flight_type": "one_way",
+     "cabin": "basic_economy",
+     "created_at": "2024-05-05T07:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Noah",
+       "last_name": "Petrov",
+       "dob": "1969-11-30"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1006",
+       "amount": 58
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "SOF501",
+     "user_id": "sofia_reyes_4412",
+     "origin": "BOS",
+     "destination": "BOS",
+     "flight_type": "round_trip",
+     "cabin": "economy",
+     "created_at": "2024-05-07T14:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Sofia",
+       "last_name": "Reyes",
+       "dob": "1995-09-02"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1010",
+       "amount": 684
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "EMM701",
+     "user_id": "emma_dubois_1123",
+     "origin": "BOS",
+     "destination": "BOS",
+     "flight_type": "round_trip",
+     "cabin": "basic_economy",
+     "created_at": "2024-05-09T16:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Emma",
+       "last_name": "Dubois",
+       "dob": "1986-12-25"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1014",
+       "amount": 164
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "YUK901",
+     "user_id": "yuki_tanaka_2299",
+     "origin": "SFO",
+     "destination": "PDX",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-11T10:30:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Yuki",
+       "last_name": "Tanaka",
+       "dob": "1980-08-09"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1017",
+       "amount": 338
+      }
+     ],
+     "expression": "50 * 2"
+    },
+    {
+     "reservation_id": "PRI211",
+     "user_id": "priya_iyer_3348",
+     "origin": "AUS",
+     "destination": "PHX",
+     "flight_type": "one_way",
+     "cabin": "basic_economy",
+     "created_at": "2024-05-04T09:00:00",
+     "total_baggages": 0,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Priya",
+       "last_name": "Iyer",
+       "dob": "1998-10-03"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1021",
+       "amount": 62
+      }
+     ],
+     "expression": "50 * 1"
+    },
+    {
+     "reservation_id": "PRI212",
+     "user_id": "priya_iyer_3348",
+     "origin": "PHX",
+     "destination": "AUS",
+     "flight_type": "one_way",
+     "cabin": "economy",
+     "created_at": "2024-05-06T09:00:00",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "insurance": "no",
+     "status": "confirmed",
+     "flight_change_status": "unchanged",
+     "baggage_status": "unchanged",
+     "passenger_update_status": "unchanged",
+     "passengers": [
+      {
+       "first_name": "Priya",
+       "last_name": "Iyer",
+       "dob": "1998-10-03"
+      },
+      {
+       "first_name": "Jordan",
+       "last_name": "Lee",
+       "dob": "1971-02-11"
+      },
+      {
+       "first_name": "Sam",
+       "last_name": "Patel",
+       "dob": "1972-03-12"
+      }
+     ],
+     "payment_history": [
+      {
+       "payment_id": "credit_card_1021",
+       "amount": 540
+      }
+     ],
+     "expression": "50 * 3"
+    }
+   ]
+  },
+  {
+   "name": "reservation_segments",
+   "columns": [
+    {
+     "name": "reservation_id",
+     "type": "text"
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    },
+    {
+     "name": "flight_number",
+     "type": "text"
+    },
+    {
+     "name": "date",
+     "type": "text"
+    },
+    {
+     "name": "origin",
+     "type": "text"
+    },
+    {
+     "name": "destination",
+     "type": "text"
+    },
+    {
+     "name": "price",
+     "type": "int"
+    }
+   ],
+   "rows": [
+    {
+     "reservation_id": "MIA01",
+     "seq": 0,
+     "flight_number": "HAT201",
+     "date": "2024-05-19",
+     "origin": "PDX",
+     "destination": "SFO",
+     "price": 162
+    },
+    {
+     "reservation_id": "MIA02",
+     "seq": 0,
+     "flight_number": "HAT202",
+     "date": "2024-05-24",
+     "origin": "SFO",
+     "destination": "PDX",
+     "price": 175
+    },
+    {
+     "reservation_id": "MIA03",
+     "seq": 0,
+     "flight_number": "HAT201",
+     "date": "2024-05-17",
+     "origin": "PDX",
+     "destination": "SFO",
+     "price": 299
+    },
+    {
+     "reservation_id": "MIA03",
+     "seq": 1,
+     "flight_number": "HAT202",
+     "date": "2024-05-20",
+     "origin": "SFO",
+     "destination": "PDX",
+     "price": 312
+    },
+    {
+     "reservation_id": "MIA04",
+     "seq": 0,
+     "flight_number": "HAT201",
+     "date": "2024-05-12",
+     "origin": "PDX",
+     "destination": "SFO",
+     "price": 147
+    },
+    {
+     "reservation_id": "MIA04",
+     "seq": 1,
+     "flight_number": "HAT202",
+     "date": "2024-05-16",
+     "origin": "SFO",
+     "destination": "PDX",
+     "price": 163
+    },
+    {
+     "reservation_id": "MIA05",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-14",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 136
+    },
+    {
+     "reservation_id": "MIA05",
+     "seq": 1,
+     "flight_number": "HAT301",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 164
+    },
+    {
+     "reservation_id": "MIA05",
+     "seq": 2,
+     "flight_number": "HAT401",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 178
+    },
+    {
+     "reservation_id": "MIA06",
+     "seq": 0,
+     "flight_number": "HAT201",
+     "date": "2024-05-10",
+     "origin": "PDX",
+     "destination": "SFO",
+     "price": 64
+    },
+    {
+     "reservation_id": "MIA06",
+     "seq": 1,
+     "flight_number": "HAT202",
+     "date": "2024-05-26",
+     "origin": "SFO",
+     "destination": "PDX",
+     "price": 98
+    },
+    {
+     "reservation_id": "LIA01",
+     "seq": 0,
+     "flight_number": "HAT301",
+     "date": "2024-05-19",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 176
+    },
+    {
+     "reservation_id": "LIA02",
+     "seq": 0,
+     "flight_number": "HAT302",
+     "date": "2024-05-24",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 189
+    },
+    {
+     "reservation_id": "LIA03",
+     "seq": 0,
+     "flight_number": "HAT301",
+     "date": "2024-05-17",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 313
+    },
+    {
+     "reservation_id": "LIA03",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-20",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 326
+    },
+    {
+     "reservation_id": "LIA04",
+     "seq": 0,
+     "flight_number": "HAT301",
+     "date": "2024-05-12",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 161
+    },
+    {
+     "reservation_id": "LIA04",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-16",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 177
+    },
+    {
+     "reservation_id": "LIA05",
+     "seq": 0,
+     "flight_number": "HAT402",
+     "date": "2024-05-14",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 185
+    },
+    {
+     "reservation_id": "LIA05",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 171
+    },
+    {
+     "reservation_id": "LIA05",
+     "seq": 2,
+     "flight_number": "HAT102",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 143
+    },
+    {
+     "reservation_id": "LIA06",
+     "seq": 0,
+     "flight_number": "HAT301",
+     "date": "2024-05-10",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 78
+    },
+    {
+     "reservation_id": "LIA06",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-26",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 52
+    },
+    {
+     "reservation_id": "AMA01",
+     "seq": 0,
+     "flight_number": "HAT401",
+     "date": "2024-05-19",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 130
+    },
+    {
+     "reservation_id": "AMA02",
+     "seq": 0,
+     "flight_number": "HAT402",
+     "date": "2024-05-24",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 143
+    },
+    {
+     "reservation_id": "AMA03",
+     "seq": 0,
+     "flight_number": "HAT401",
+     "date": "2024-05-17",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 327
+    },
+    {
+     "reservation_id": "AMA03",
+     "seq": 1,
+     "flight_number": "HAT402",
+     "date": "2024-05-20",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 280
+    },
+    {
+     "reservation_id": "AMA04",
+     "seq": 0,
+     "flight_number": "HAT401",
+     "date": "2024-05-12",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 175
+    },
+    {
+     "reservation_id": "AMA04",
+     "seq": 1,
+     "flight_number": "HAT402",
+     "date": "2024-05-16",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 131
+    },
+    {
+     "reservation_id": "AMA05",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-14",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 136
+    },
+    {
+     "reservation_id": "AMA05",
+     "seq": 1,
+     "flight_number": "HAT301",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 164
+    },
+    {
+     "reservation_id": "AMA05",
+     "seq": 2,
+     "flight_number": "HAT401",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 178
+    },
+    {
+     "reservation_id": "AMA06",
+     "seq": 0,
+     "flight_number": "HAT401",
+     "date": "2024-05-10",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 92
+    },
+    {
+     "reservation_id": "AMA06",
+     "seq": 1,
+     "flight_number": "HAT402",
+     "date": "2024-05-26",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 66
+    },
+    {
+     "reservation_id": "RAV01",
+     "seq": 0,
+     "flight_number": "HAT801",
+     "date": "2024-05-19",
+     "origin": "PHX",
+     "destination": "AUS",
+     "price": 186
+    },
+    {
+     "reservation_id": "RAV02",
+     "seq": 0,
+     "flight_number": "HAT802",
+     "date": "2024-05-24",
+     "origin": "AUS",
+     "destination": "PHX",
+     "price": 139
+    },
+    {
+     "reservation_id": "RAV03",
+     "seq": 0,
+     "flight_number": "HAT801",
+     "date": "2024-05-17",
+     "origin": "PHX",
+     "destination": "AUS",
+     "price": 323
+    },
+    {
+     "reservation_id": "RAV03",
+     "seq": 1,
+     "flight_number": "HAT802",
+     "date": "2024-05-20",
+     "origin": "AUS",
+     "destination": "PHX",
+     "price": 276
+    },
+    {
+     "reservation_id": "RAV04",
+     "seq": 0,
+     "flight_number": "HAT801",
+     "date": "2024-05-12",
+     "origin": "PHX",
+     "destination": "AUS",
+     "price": 171
+    },
+    {
+     "reservation_id": "RAV04",
+     "seq": 1,
+     "flight_number": "HAT802",
+     "date": "2024-05-16",
+     "origin": "AUS",
+     "destination": "PHX",
+     "price": 187
+    },
+    {
+     "reservation_id": "RAV05",
+     "seq": 0,
+     "flight_number": "HAT402",
+     "date": "2024-05-14",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 185
+    },
+    {
+     "reservation_id": "RAV05",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 171
+    },
+    {
+     "reservation_id": "RAV05",
+     "seq": 2,
+     "flight_number": "HAT102",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 143
+    },
+    {
+     "reservation_id": "RAV06",
+     "seq": 0,
+     "flight_number": "HAT801",
+     "date": "2024-05-10",
+     "origin": "PHX",
+     "destination": "AUS",
+     "price": 88
+    },
+    {
+     "reservation_id": "RAV06",
+     "seq": 1,
+     "flight_number": "HAT802",
+     "date": "2024-05-26",
+     "origin": "AUS",
+     "destination": "PHX",
+     "price": 62
+    },
+    {
+     "reservation_id": "DAN01",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-19",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 148
+    },
+    {
+     "reservation_id": "DAN02",
+     "seq": 0,
+     "flight_number": "HAT102",
+     "date": "2024-05-24",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 161
+    },
+    {
+     "reservation_id": "DAN03",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-17",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 285
+    },
+    {
+     "reservation_id": "DAN03",
+     "seq": 1,
+     "flight_number": "HAT102",
+     "date": "2024-05-20",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 298
+    },
+    {
+     "reservation_id": "DAN04",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-12",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 133
+    },
+    {
+     "reservation_id": "DAN04",
+     "seq": 1,
+     "flight_number": "HAT102",
+     "date": "2024-05-16",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 149
+    },
+    {
+     "reservation_id": "DAN05",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-14",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 136
+    },
+    {
+     "reservation_id": "DAN05",
+     "seq": 1,
+     "flight_number": "HAT301",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 164
+    },
+    {
+     "reservation_id": "DAN05",
+     "seq": 2,
+     "flight_number": "HAT401",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 178
+    },
+    {
+     "reservation_id": "DAN06",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-10",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 50
+    },
+    {
+     "reservation_id": "DAN06",
+     "seq": 1,
+     "flight_number": "HAT102",
+     "date": "2024-05-26",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 84
+    },
+    {
+     "reservation_id": "CHE01",
+     "seq": 0,
+     "flight_number": "HAT601",
+     "date": "2024-05-19",
+     "origin": "MIA",
+     "destination": "ATL",
+     "price": 158
+    },
+    {
+     "reservation_id": "CHE02",
+     "seq": 0,
+     "flight_number": "HAT602",
+     "date": "2024-05-24",
+     "origin": "ATL",
+     "destination": "MIA",
+     "price": 171
+    },
+    {
+     "reservation_id": "CHE03",
+     "seq": 0,
+     "flight_number": "HAT601",
+     "date": "2024-05-17",
+     "origin": "MIA",
+     "destination": "ATL",
+     "price": 295
+    },
+    {
+     "reservation_id": "CHE03",
+     "seq": 1,
+     "flight_number": "HAT602",
+     "date": "2024-05-20",
+     "origin": "ATL",
+     "destination": "MIA",
+     "price": 308
+    },
+    {
+     "reservation_id": "CHE04",
+     "seq": 0,
+     "flight_number": "HAT601",
+     "date": "2024-05-12",
+     "origin": "MIA",
+     "destination": "ATL",
+     "price": 143
+    },
+    {
+     "reservation_id": "CHE04",
+     "seq": 1,
+     "flight_number": "HAT602",
+     "date": "2024-05-16",
+     "origin": "ATL",
+     "destination": "MIA",
+     "price": 159
+    },
+    {
+     "reservation_id": "CHE05",
+     "seq": 0,
+     "flight_number": "HAT402",
+     "date": "2024-05-14",
+     "origin": "JFK",
+     "destination": "ORD",
+     "price": 185
+    },
+    {
+     "reservation_id": "CHE05",
+     "seq": 1,
+     "flight_number": "HAT302",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "DEN",
+     "price": 171
+    },
+    {
+     "reservation_id": "CHE05",
+     "seq": 2,
+     "flight_number": "HAT102",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "PDX",
+     "price": 143
+    },
+    {
+     "reservation_id": "CHE06",
+     "seq": 0,
+     "flight_number": "HAT601",
+     "date": "2024-05-10",
+     "origin": "MIA",
+     "destination": "ATL",
+     "price": 60
+    },
+    {
+     "reservation_id": "CHE06",
+     "seq": 1,
+     "flight_number": "HAT602",
+     "date": "2024-05-26",
+     "origin": "ATL",
+     "destination": "MIA",
+     "price": 94
+    },
+    {
+     "reservation_id": "KWA01",
+     "seq": 0,
+     "flight_number": "HAT901",
+     "date": "2024-05-19",
+     "origin": "ORD",
+     "destination": "MIA",
+     "price": 140
+    },
+    {
+     "reservation_id": "KWA02",
+     "seq": 0,
+     "flight_number": "HAT902",
+     "date": "2024-05-24",
+     "origin": "MIA",
+     "destination": "ORD",
+     "price": 153
+    },
+    {
+     "reservation_id": "KWA03",
+     "seq": 0,
+     "flight_number": "HAT901",
+     "date": "2024-05-17",
+     "origin": "ORD",
+     "destination": "MIA",
+     "price": 277
+    },
+    {
+     "reservation_id": "KWA03",
+     "seq": 1,
+     "flight_number": "HAT902",
+     "date": "2024-05-20",
+     "origin": "MIA",
+     "destination": "ORD",
+     "price": 290
+    },
+    {
+     "reservation_id": "KWA04",
+     "seq": 0,
+     "flight_number": "HAT901",
+     "date": "2024-05-12",
+     "origin": "ORD",
+     "destination": "MIA",
+     "price": 185
+    },
+    {
+     "reservation_id": "KWA04",
+     "seq": 1,
+     "flight_number": "HAT902",
+     "date": "2024-05-16",
+     "origin": "MIA",
+     "destination": "ORD",
+     "price": 141
+    },
+    {
+     "reservation_id": "KWA05",
+     "seq": 0,
+     "flight_number": "HAT101",
+     "date": "2024-05-14",
+     "origin": "PDX",
+     "destination": "DEN",
+     "price": 136
+    },
+    {
+     "reservation_id": "KWA05",
+     "seq": 1,
+     "flight_number": "HAT301",
+     "date": "2024-05-14",
+     "origin": "DEN",
+     "destination": "ORD",
+     "price": 164
+    },
+    {
+     "reservation_id": "KWA05",
+     "seq": 2,
+     "flight_number": "HAT401",
+     "date": "2024-05-14",
+     "origin": "ORD",
+     "destination": "JFK",
+     "price": 178
+    },
+    {
+     "reservation_id": "KWA06",
+     "seq": 0,
+     "flight_number": "HAT901",
+     "date": "2024-05-10",
+     "origin": "ORD",
+     "destination": "MIA",
+     "price": 102
+    },
+    {
+     "reservation_id": "KWA06",
+     "seq": 1,
+     "flight_number": "HAT902",
+     "date": "2024-05-26",
+     "origin": "MIA",
+     "destination": "ORD",
+     "price": 76
+    },
+    {
+     "reservation_id": "NOA301",
+     "seq": 0,
+     "flight_number": "HAT501",
+     "date": "2024-05-16",
+     "origin": "SFO",
+     "destination": "LAX",
+     "price": 58
+    },
+    {
+     "reservation_id": "SOF501",
+     "seq": 0,
+     "flight_number": "HAT701",
+     "date": "2024-05-15",
+     "origin": "BOS",
+     "destination": "JFK",
+     "price": 163
+    },
+    {
+     "reservation_id": "SOF501",
+     "seq": 1,
+     "flight_number": "HAT702",
+     "date": "2024-05-19",
+     "origin": "JFK",
+     "destination": "BOS",
+     "price": 179
+    },
+    {
+     "reservation_id": "EMM701",
+     "seq": 0,
+     "flight_number": "HAT701",
+     "date": "2024-05-12",
+     "origin": "BOS",
+     "destination": "JFK",
+     "price": 77
+    },
+    {
+     "reservation_id": "EMM701",
+     "seq": 1,
+     "flight_number": "HAT702",
+     "date": "2024-05-14",
+     "origin": "JFK",
+     "destination": "BOS",
+     "price": 87
+    },
+    {
+     "reservation_id": "YUK901",
+     "seq": 0,
+     "flight_number": "HAT202",
+     "date": "2024-05-19",
+     "origin": "SFO",
+     "destination": "PDX",
+     "price": 169
+    },
+    {
+     "reservation_id": "PRI211",
+     "seq": 0,
+     "flight_number": "HAT802",
+     "date": "2024-05-26",
+     "origin": "AUS",
+     "destination": "PHX",
+     "price": 62
+    },
+    {
+     "reservation_id": "PRI212",
+     "seq": 0,
+     "flight_number": "HAT801",
+     "date": "2024-05-16",
+     "origin": "PHX",
+     "destination": "AUS",
+     "price": 180
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "get_user_details",
+   "desc": "Look up a user's profile, reservations and payment methods by user id.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    user_id = params.get(\"user_id\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM users WHERE user_id = ?\", (user_id,))\n    row = cur.fetchone()\n    if row is None:\n        return {\"error\": \"Error: user not found\"}\n    user = dict(row)\n    cur.execute(\"SELECT reservation_id FROM reservations WHERE user_id = ?\", (user_id,))\n    reservation_ids = [r[\"reservation_id\"] for r in cur.fetchall()]\n    cur.execute(\"SELECT * FROM payment_methods WHERE user_id = ?\", (user_id,))\n    methods = {}\n    payment_ids = []\n    for r in cur.fetchall():\n        pm = dict(r)\n        pid = pm[\"payment_id\"]\n        payment_ids.append(pid)\n        methods[pid] = {\"payment_id\": pid, \"id\": pid, \"source\": pm[\"type\"],\n                        \"brand\": pm[\"brand\"], \"last_four\": pm[\"last_four\"],\n                        \"balance\": pm[\"balance\"]}\n    address = json.loads(user[\"address\"]) if user[\"address\"] else {}\n    saved = json.loads(user[\"saved_passengers\"]) if user[\"saved_passengers\"] else []\n    return {\n        \"user_id\": user[\"user_id\"],\n        \"email\": user[\"email\"],\n        \"name\": {\"first_name\": user[\"first_name\"], \"last_name\": user[\"last_name\"]},\n        \"first_name\": user[\"first_name\"],\n        \"last_name\": user[\"last_name\"],\n        \"address\": address,\n        \"dob\": user[\"dob\"],\n        \"membership\": user[\"membership\"],\n        \"saved_passengers\": saved,\n        \"payment_methods\": methods,\n        \"payment_id\": payment_ids,\n        \"reservation_id\": reservation_ids,\n        \"reservations\": reservation_ids,\n    }\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_reservation_details",
+   "desc": "Look up a reservation's flights, passengers, payment history and status by reservation id.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    reservation_id = params.get(\"reservation_id\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    row = cur.fetchone()\n    if row is None:\n        return {\"error\": \"Error: reservation not found\"}\n    res = dict(row)\n    cur.execute(\"SELECT * FROM reservation_segments WHERE reservation_id = ? ORDER BY seq\",\n                (reservation_id,))\n    segs = [dict(r) for r in cur.fetchall()]\n    flights = [{\"flight_number\": s[\"flight_number\"], \"origin\": s[\"origin\"],\n                \"destination\": s[\"destination\"], \"date\": s[\"date\"], \"price\": s[\"price\"]}\n               for s in segs]\n    passengers = json.loads(res[\"passengers\"]) if res[\"passengers\"] else []\n    total_price = round(sum(s[\"price\"] for s in segs) * len(passengers)\n                        + 50 * (res[\"nonfree_baggages\"] or 0)\n                        + (30 * len(passengers) if res[\"insurance\"] == \"yes\" else 0), 2)\n    history = json.loads(res[\"payment_history\"]) if res[\"payment_history\"] else []\n    return {\n        \"reservation_id\": res[\"reservation_id\"],\n        \"user_id\": res[\"user_id\"],\n        \"origin\": res[\"origin\"],\n        \"destination\": res[\"destination\"],\n        \"date\": segs[0][\"date\"] if segs else \"\",\n        \"flight_type\": res[\"flight_type\"],\n        \"cabin\": res[\"cabin\"],\n        \"flights\": flights,\n        \"passengers\": passengers,\n        \"payment_history\": history,\n        \"created_at\": res[\"created_at\"],\n        \"total_baggages\": res[\"total_baggages\"],\n        \"nonfree_baggages\": res[\"nonfree_baggages\"],\n        \"insurance\": res[\"insurance\"],\n        \"status\": res[\"status\"],\n        \"total_price\": total_price,\n    }\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "search_direct_flight",
+   "desc": "Search for direct flights between an origin and destination on a date.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "origin": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin",
+     "destination",
+     "date"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    origin = params.get(\"origin\")\n    destination = params.get(\"destination\")\n    date = params.get(\"date\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT flight_number FROM flights WHERE origin = ? AND destination = ?\",\n                (origin, destination))\n    numbers = [r[\"flight_number\"] for r in cur.fetchall()]\n    out = []\n    for fn in numbers:\n        cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                    (fn, date))\n        inst = cur.fetchone()\n        if inst is None or inst[\"status\"] != \"available\":\n            continue\n        out.append({\n            \"flight_number\": fn, \"origin\": origin, \"destination\": destination, \"date\": date,\n            \"status\": inst[\"status\"],\n            \"available_seats\": {\"basic_economy\": inst[\"seats_basic_economy\"],\n                                 \"economy\": inst[\"seats_economy\"],\n                                 \"business\": inst[\"seats_business\"]},\n            \"prices\": {\"basic_economy\": inst[\"price_basic_economy\"],\n                       \"economy\": inst[\"price_economy\"],\n                       \"business\": inst[\"price_business\"]},\n        })\n    return {\"flights\": out}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "search_onestop_flight",
+   "desc": "Search for one-stop connecting flights between an origin and destination on a date.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "origin": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin",
+     "destination",
+     "date"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    origin = params.get(\"origin\")\n    destination = params.get(\"destination\")\n    date = params.get(\"date\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT flight_number, destination FROM flights WHERE origin = ?\", (origin,))\n    legs1 = [dict(r) for r in cur.fetchall()]\n    out = []\n    for leg1 in legs1:\n        mid = leg1[\"destination\"]\n        if mid == destination:\n            continue\n        cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                    (leg1[\"flight_number\"], date))\n        inst1 = cur.fetchone()\n        if inst1 is None or inst1[\"status\"] != \"available\":\n            continue\n        cur.execute(\"SELECT flight_number FROM flights WHERE origin = ? AND destination = ?\",\n                    (mid, destination))\n        for r2 in cur.fetchall():\n            fn2 = r2[\"flight_number\"]\n            cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                        (fn2, date))\n            inst2 = cur.fetchone()\n            if inst2 is None or inst2[\"status\"] != \"available\":\n                continue\n            out.append([\n                {\"flight_number\": leg1[\"flight_number\"], \"origin\": origin, \"destination\": mid,\n                 \"date\": date, \"prices\": {\"basic_economy\": inst1[\"price_basic_economy\"],\n                                           \"economy\": inst1[\"price_economy\"],\n                                           \"business\": inst1[\"price_business\"]}},\n                {\"flight_number\": fn2, \"origin\": mid, \"destination\": destination, \"date\": date,\n                 \"prices\": {\"basic_economy\": inst2[\"price_basic_economy\"],\n                            \"economy\": inst2[\"price_economy\"],\n                            \"business\": inst2[\"price_business\"]}},\n            ])\n    return {\"flights\": out}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "get_flight_status",
+   "desc": "Look up a specific flight's status on a specific date.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "flight_number": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "flight_number",
+     "date"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    flight_number = params.get(\"flight_number\")\n    date = params.get(\"date\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                (flight_number, date))\n    row = cur.fetchone()\n    if row is None:\n        return {\"error\": \"Error: flight not found on that date\"}\n    return {\"flight_number\": flight_number, \"date\": date, \"status\": row[\"status\"]}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "book_reservation",
+   "desc": "Book a new reservation for a user.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     },
+     "flight_type": {
+      "type": "string"
+     },
+     "cabin": {
+      "type": "string"
+     },
+     "flights": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "properties": {
+        "flight_number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "minLength": 1
+        },
+        "origin": {
+         "type": "string",
+         "minLength": 1
+        },
+        "destination": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "flight_number",
+        "date"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "passengers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "properties": {
+        "first_name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "last_name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "dob": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "required": [
+        "first_name",
+        "last_name",
+        "dob"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "payment_methods": {
+      "type": "object"
+     },
+     "total_baggages": {
+      "type": "integer"
+     },
+     "nonfree_baggages": {
+      "type": "integer"
+     },
+     "insurance": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id",
+     "origin",
+     "destination",
+     "flight_type",
+     "cabin",
+     "flights",
+     "passengers",
+     "payment_methods",
+     "total_baggages",
+     "nonfree_baggages",
+     "insurance"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    user_id = params.get(\"user_id\")\n    origin = params.get(\"origin\")\n    destination = params.get(\"destination\")\n    flight_type = params.get(\"flight_type\")\n    cabin = params.get(\"cabin\")\n    flights = params.get(\"flights\") or []\n    passengers = params.get(\"passengers\") or []\n    payment_methods = params.get(\"payment_methods\") or {}\n    total_baggages = params.get(\"total_baggages\") or 0\n    nonfree_baggages = params.get(\"nonfree_baggages\") or 0\n    insurance = params.get(\"insurance\") or \"no\"\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM users WHERE user_id = ?\", (user_id,))\n    user = cur.fetchone()\n    if user is None:\n        return {\"error\": \"Error: user not found\"}\n    if not 1 <= len(passengers) <= 5:\n        return {\"error\": \"Error: a reservation can have at most 5 passengers\"}\n    if not flights or flight_type not in (\"one_way\", \"round_trip\"):\n        return {\"error\": \"Error: nonempty flights and a valid trip type are required\"}\n    if len({(f.get(\"flight_number\"), f.get(\"date\")) for f in flights}) != len(flights):\n        return {\"error\": \"Error: duplicate flight segments\"}\n    if insurance not in (\"yes\", \"no\") or total_baggages < 0 or nonfree_baggages < 0:\n        return {\"error\": \"Error: invalid baggage or insurance selection\"}\n    allowance = {\"regular\": {\"basic_economy\": 0, \"economy\": 1, \"business\": 2},\n                 \"silver\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 3},\n                 \"gold\": {\"basic_economy\": 2, \"economy\": 3, \"business\": 4}}\n    free = allowance.get(user[\"membership\"], allowance[\"regular\"]).get(cabin, 0) * len(passengers)\n    if nonfree_baggages != max(0, total_baggages - free):\n        return {\"error\": \"Error: nonfree baggage count does not match membership and cabin allowance\"}\n    price_col = {\"basic_economy\": \"price_basic_economy\", \"economy\": \"price_economy\",\n                 \"business\": \"price_business\"}.get(cabin)\n    if price_col is None:\n        return {\"error\": \"Error: unknown cabin \" + str(cabin)}\n    segs = []\n    total_price = 0\n    for i, item in enumerate(flights):\n        fn = item.get(\"flight_number\")\n        date = item.get(\"date\")\n        cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                    (fn, date))\n        inst = cur.fetchone()\n        if inst is None or inst[\"status\"] != \"available\":\n            return {\"error\": \"Error: Flight %s not available on date %s\" % (fn, date)}\n        cur.execute(\"SELECT * FROM flights WHERE flight_number = ?\", (fn,))\n        meta = cur.fetchone()\n        if inst[\"seats_\" + cabin] < len(passengers):\n            return {\"error\": \"Error: not enough seats for every passenger\"}\n        price = inst[price_col]\n        total_price += price\n        segs.append({\"seq\": i, \"flight_number\": fn, \"date\": date,\n                     \"origin\": meta[\"origin\"] if meta else origin,\n                     \"destination\": meta[\"destination\"] if meta else destination,\n                     \"price\": price})\n    total_price = round(total_price * len(passengers) + 50 * nonfree_baggages\n                        + (30 * len(passengers) if insurance == \"yes\" else 0), 2)\n    if not isinstance(payment_methods, dict) or not payment_methods:\n        return {\"error\": \"Error: payment_methods must map payment_id to amount\"}\n    paid = 0\n    n_certificates = 0\n    n_gift_cards = 0\n    n_credit_cards = 0\n    for pid, amt in payment_methods.items():\n        cur.execute(\"SELECT * FROM payment_methods WHERE payment_id = ? AND user_id = ?\",\n                    (pid, user_id))\n        pm = cur.fetchone()\n        if pm is None:\n            return {\"error\": \"Error: Payment method %s not found\" % pid}\n        if not isinstance(amt, (int, float)) or isinstance(amt, bool) or amt < 0:\n            return {\"error\": \"Error: payment amounts must be nonnegative numbers\"}\n        if pm[\"type\"] in (\"gift_card\", \"travel_certificate\") and amt > pm[\"balance\"]:\n            return {\"error\": \"Error: stored-value balance is not enough\"}\n        if pm[\"type\"] == \"credit_card\":\n            n_credit_cards += 1\n        if pm[\"type\"] == \"travel_certificate\":\n            n_certificates += 1\n        elif pm[\"type\"] == \"gift_card\":\n            n_gift_cards += 1\n            if amt > pm[\"balance\"]:\n                return {\"error\": \"Error: Gift card balance is not enough\"}\n        paid += amt\n    if n_certificates > 1:\n        return {\"error\": \"Error: at most one travel certificate can be used per reservation\"}\n    if n_gift_cards > 3 or n_credit_cards > 1:\n        return {\"error\": \"Error: at most three gift cards and one credit card per reservation\"}\n    if round(paid, 2) != total_price:\n        return {\"error\": \"Error: Payment amount does not add up, total price is %d, but paid %d\"\n                % (total_price, paid)}\n    for pid, amt in payment_methods.items():\n        cur.execute(\"UPDATE payment_methods SET balance=CASE WHEN type='travel_certificate' THEN 0 ELSE balance-? END WHERE payment_id=? AND type IN ('gift_card','travel_certificate')\", (amt, pid))\n    for seg in segs:\n        cur.execute('UPDATE flight_instances SET \"seats_' + cabin + '\" = \"seats_' + cabin + '\" - ? WHERE flight_number=? AND date=?',\n                    (len(passengers), seg[\"flight_number\"], seg[\"date\"]))\n    cur.execute(\"SELECT COUNT(*) AS n FROM reservations\")\n    n = cur.fetchone()[\"n\"]\n    reservation_id = \"NEWRES%03d\" % (n + 1)\n    payment_history = [{\"payment_id\": pid, \"amount\": amt} for pid, amt in payment_methods.items()]\n    cur.execute(\n        \"INSERT INTO reservations (reservation_id, user_id, origin, destination, flight_type, \"\n        \"cabin, created_at, total_baggages, nonfree_baggages, insurance, status, \"\n        \"flight_change_status, baggage_status, passenger_update_status, passengers, \"\n        \"payment_history, expression) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)\",\n        (reservation_id, user_id, origin, destination, flight_type, cabin,\n         \"2024-05-15T15:00:00\", total_baggages, nonfree_baggages, insurance, \"confirmed\",\n         \"unchanged\", \"unchanged\", \"unchanged\", json.dumps(passengers),\n         json.dumps(payment_history), \"0\"))\n    for s in segs:\n        cur.execute(\n            \"INSERT INTO reservation_segments (reservation_id, seq, flight_number, date, \"\n            \"origin, destination, price) VALUES (?,?,?,?,?,?,?)\",\n            (reservation_id, s[\"seq\"], s[\"flight_number\"], s[\"date\"], s[\"origin\"],\n             s[\"destination\"], s[\"price\"]))\n    return {\"reservation_id\": reservation_id, \"user_id\": user_id, \"origin\": origin,\n            \"destination\": destination, \"flight_type\": flight_type, \"cabin\": cabin,\n            \"flights\": segs, \"passengers\": passengers, \"payment_history\": payment_history,\n            \"total_price\": total_price, \"status\": \"confirmed\"}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_flights",
+   "desc": "Replace a reservation's flights and/or cabin. Does not check eligibility rules (basic economy lock, cabin uniformity, already-flown) -- the agent must.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     },
+     "cabin": {
+      "type": "string"
+     },
+     "flights": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "properties": {
+        "flight_number": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "minLength": 1
+        },
+        "origin": {
+         "type": "string",
+         "minLength": 1
+        },
+        "destination": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "flight_number",
+        "date"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "payment_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id",
+     "cabin",
+     "flights",
+     "payment_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    reservation_id = params.get(\"reservation_id\")\n    cabin = params.get(\"cabin\")\n    flights = params.get(\"flights\") or []\n    payment_id = params.get(\"payment_id\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    res = cur.fetchone()\n    if res is None:\n        return {\"error\": \"Error: reservation not found\"}\n    if res[\"status\"] == \"cancelled\" or not flights:\n        return {\"error\": \"Error: an active reservation and nonempty flights are required\"}\n    if len({(f.get(\"flight_number\"), f.get(\"date\")) for f in flights}) != len(flights):\n        return {\"error\": \"Error: duplicate flight segments\"}\n    passengers = json.loads(res[\"passengers\"])\n    count = len(passengers)\n    old_segments = [dict(r) for r in cur.execute(\"SELECT * FROM reservation_segments WHERE reservation_id=?\", (reservation_id,)).fetchall()]\n    old_prices = {(s[\"flight_number\"], s[\"date\"]): s[\"price\"] for s in old_segments}\n    price_col = {\"basic_economy\": \"price_basic_economy\", \"economy\": \"price_economy\",\n                 \"business\": \"price_business\"}.get(cabin)\n    if price_col is None:\n        return {\"error\": \"Error: unknown cabin \" + str(cabin)}\n    cur.execute(\"SELECT price FROM reservation_segments WHERE reservation_id = ?\", (reservation_id,))\n    existing = cur.fetchall()\n    old_total = sum(r[\"price\"] for r in existing)\n    new_segs = []\n    new_total = 0\n    for i, item in enumerate(flights):\n        fn = item.get(\"flight_number\")\n        date = item.get(\"date\")\n        cur.execute(\"SELECT * FROM flight_instances WHERE flight_number = ? AND date = ?\",\n                    (fn, date))\n        inst = cur.fetchone()\n        kept = (fn, date) in old_prices and cabin == res[\"cabin\"]\n        if inst is None or (not kept and inst[\"status\"] != \"available\"):\n            return {\"error\": \"Error: Flight %s not available on date %s\" % (fn, date)}\n        cur.execute(\"SELECT * FROM flights WHERE flight_number = ?\", (fn,))\n        meta = cur.fetchone()\n        credit = count if (fn, date) in old_prices and cabin == res[\"cabin\"] else 0\n        if inst[\"seats_\" + cabin] + credit < count:\n            return {\"error\": \"Error: not enough seats for every passenger\"}\n        price = old_prices[(fn, date)] if kept else inst[price_col]\n        new_total += price\n        new_segs.append((i, fn, date, meta[\"origin\"] if meta else \"\",\n                         meta[\"destination\"] if meta else \"\", price))\n    membership = cur.execute(\"SELECT membership FROM users WHERE user_id=?\", (res[\"user_id\"],)).fetchone()[0]\n    allowance = {\"regular\": {\"basic_economy\": 0, \"economy\": 1, \"business\": 2},\n                 \"silver\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 3},\n                 \"gold\": {\"basic_economy\": 2, \"economy\": 3, \"business\": 4}}\n    nonfree = max(0, res[\"total_baggages\"] - allowance[membership][cabin] * count)\n    diff = round((new_total - old_total) * count + 50 * (nonfree - res[\"nonfree_baggages\"]), 2)\n    if diff:\n        pm = cur.execute(\"SELECT * FROM payment_methods WHERE payment_id=? AND user_id=?\", (payment_id, res[\"user_id\"])).fetchone()\n        if pm is None or pm[\"type\"] not in (\"credit_card\", \"gift_card\"):\n            return {\"error\": \"Error: use the customer's saved credit card or gift card\"}\n        if pm[\"type\"] == \"gift_card\":\n            if diff > pm[\"balance\"]:\n                return {\"error\": \"Error: insufficient gift card balance\"}\n            cur.execute(\"UPDATE payment_methods SET balance=balance-? WHERE payment_id=?\", (diff, payment_id))\n    for seg in old_segments:\n        cur.execute('UPDATE flight_instances SET \"seats_' + res[\"cabin\"] + '\" = \"seats_' + res[\"cabin\"] + '\" + ? WHERE flight_number=? AND date=?',\n                    (count, seg[\"flight_number\"], seg[\"date\"]))\n    for seg in new_segs:\n        cur.execute('UPDATE flight_instances SET \"seats_' + cabin + '\" = \"seats_' + cabin + '\" - ? WHERE flight_number=? AND date=?',\n                    (count, seg[1], seg[2]))\n    cur.execute(\"UPDATE reservations SET nonfree_baggages=? WHERE reservation_id=?\", (nonfree, reservation_id))\n    cur.execute(\"DELETE FROM reservation_segments WHERE reservation_id = ?\", (reservation_id,))\n    for seq, fn, date, o, d, price in new_segs:\n        cur.execute(\n            \"INSERT INTO reservation_segments (reservation_id, seq, flight_number, date, \"\n            \"origin, destination, price) VALUES (?,?,?,?,?,?,?)\",\n            (reservation_id, seq, fn, date, o, d, price))\n    history = json.loads(res[\"payment_history\"]) if res[\"payment_history\"] else []\n    if diff != 0:\n        history.append({\"payment_id\": payment_id, \"amount\": diff})\n    new_origin = res[\"origin\"]\n    new_destination = res[\"destination\"]\n    cur.execute(\n        \"UPDATE reservations SET cabin = ?, origin = ?, destination = ?, \"\n        \"flight_change_status = ?, payment_history = ? WHERE reservation_id = ?\",\n        (cabin, new_origin, new_destination, \"changed\", json.dumps(history), reservation_id))\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    updated = dict(cur.fetchone())\n    return {\"reservation_id\": reservation_id, \"cabin\": cabin,\n            \"flights\": [{\"flight_number\": f, \"date\": d, \"origin\": o, \"destination\": de, \"price\": p}\n                        for _, f, d, o, de, p in new_segs],\n            \"payment_history\": history, \"status\": updated[\"status\"]}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_passengers",
+   "desc": "Replace the passenger list on a reservation. The number of passengers cannot change.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     },
+     "passengers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "properties": {
+        "first_name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "last_name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "dob": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "required": [
+        "first_name",
+        "last_name",
+        "dob"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "reservation_id",
+     "passengers"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    reservation_id = params.get(\"reservation_id\")\n    passengers = params.get(\"passengers\") or []\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    res = cur.fetchone()\n    if res is None:\n        return {\"error\": \"Error: reservation not found\"}\n    existing = json.loads(res[\"passengers\"]) if res[\"passengers\"] else []\n    if len(passengers) != len(existing):\n        return {\"error\": \"Error: Number of passengers does not match\"}\n    cur.execute(\n        \"UPDATE reservations SET passenger_update_status = ?, passengers = ? WHERE reservation_id = ?\",\n        (\"updated\", json.dumps(passengers), reservation_id))\n    return {\"reservation_id\": reservation_id, \"passengers\": passengers,\n            \"passenger_update_status\": \"updated\"}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "update_reservation_baggages",
+   "desc": "Update the checked baggage count on a reservation. Bags can be added but not removed.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     },
+     "total_baggages": {
+      "type": "integer"
+     },
+     "nonfree_baggages": {
+      "type": "integer"
+     },
+     "payment_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id",
+     "total_baggages",
+     "nonfree_baggages",
+     "payment_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    reservation_id = params.get(\"reservation_id\")\n    total_baggages = params.get(\"total_baggages\")\n    nonfree_baggages = params.get(\"nonfree_baggages\")\n    payment_id = params.get(\"payment_id\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    res = cur.fetchone()\n    if res is None:\n        return {\"error\": \"Error: reservation not found\"}\n    if res[\"status\"] == \"cancelled\":\n        return {\"error\": \"Error: reservation is cancelled\"}\n    if total_baggages is None or nonfree_baggages is None or total_baggages < 0 or nonfree_baggages < 0:\n        return {\"error\": \"Error: nonnegative baggage counts are required\"}\n    if (total_baggages is not None and res[\"total_baggages\"] is not None\n            and total_baggages < res[\"total_baggages\"]):\n        return {\"error\": \"Error: cannot remove checked bags, only add\"}\n    cur.execute(\"SELECT membership FROM users WHERE user_id = ?\", (res[\"user_id\"],))\n    urow = cur.fetchone()\n    membership = urow[\"membership\"] if urow else \"regular\"\n    allowance_table = {\n        \"regular\": {\"basic_economy\": 0, \"economy\": 1, \"business\": 2},\n        \"silver\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 3},\n        \"gold\": {\"basic_economy\": 2, \"economy\": 3, \"business\": 4},\n    }\n    per_passenger = allowance_table.get(membership, {}).get(res[\"cabin\"], 0)\n    passengers = json.loads(res[\"passengers\"]) if res[\"passengers\"] else []\n    n_passengers = len(passengers) if passengers else 1\n    free_allowance = per_passenger * n_passengers\n    total = total_baggages if total_baggages is not None else 0\n    expected_nonfree = max(0, total - free_allowance)\n    if (nonfree_baggages or 0) != expected_nonfree:\n        return {\"error\": \"Error: %s member flying %s gets %d free checked bag(s) per \"\n                \"passenger (%d passenger(s), %d free total); nonfree_baggages should be %d\"\n                % (membership, res[\"cabin\"], per_passenger, n_passengers, free_allowance,\n                   expected_nonfree)}\n    history = json.loads(res[\"payment_history\"]) if res[\"payment_history\"] else []\n    extra = max(0, (nonfree_baggages or 0) - (res[\"nonfree_baggages\"] or 0))\n    charge = extra * 50\n    if charge:\n        pm = cur.execute(\"SELECT * FROM payment_methods WHERE payment_id=? AND user_id=?\", (payment_id, res[\"user_id\"])).fetchone()\n        if pm is None or pm[\"type\"] not in (\"credit_card\", \"gift_card\"):\n            return {\"error\": \"Error: use the customer's saved credit card or gift card\"}\n        if pm[\"type\"] == \"gift_card\":\n            if charge > pm[\"balance\"]:\n                return {\"error\": \"Error: insufficient gift card balance\"}\n            cur.execute(\"UPDATE payment_methods SET balance=balance-? WHERE payment_id=?\", (charge, payment_id))\n        history.append({\"payment_id\": payment_id, \"amount\": charge})\n    cur.execute(\n        \"UPDATE reservations SET total_baggages = ?, nonfree_baggages = ?, \"\n        \"baggage_status = ?, payment_history = ? WHERE reservation_id = ?\",\n        (total_baggages, nonfree_baggages, \"updated\", json.dumps(history), reservation_id))\n    return {\"reservation_id\": reservation_id, \"total_baggages\": total_baggages,\n            \"nonfree_baggages\": nonfree_baggages, \"baggage_status\": \"updated\"}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "cancel_reservation",
+   "desc": "Cancel a reservation. Does not check eligibility rules -- the agent must confirm the rules apply before calling this.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "reservation_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "reservation_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    reservation_id = params.get(\"reservation_id\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM reservations WHERE reservation_id = ?\", (reservation_id,))\n    res = cur.fetchone()\n    if res is None:\n        return {\"error\": \"Error: reservation not found\"}\n    if res[\"status\"] != \"cancelled\":\n        passengers = json.loads(res[\"passengers\"])\n        for segment in cur.execute(\"SELECT * FROM reservation_segments WHERE reservation_id=?\", (reservation_id,)).fetchall():\n            cur.execute('UPDATE flight_instances SET \"seats_' + res[\"cabin\"] + '\" = \"seats_' + res[\"cabin\"] + '\" + ? WHERE flight_number=? AND date=?',\n                        (len(passengers), segment[\"flight_number\"], segment[\"date\"]))\n        history = json.loads(res[\"payment_history\"]) if res[\"payment_history\"] else []\n        amounts = {}\n        for item in history:\n            if item.get(\"status\") != \"refund_pending\":\n                amounts[item[\"payment_id\"]] = amounts.get(item[\"payment_id\"], 0) + item[\"amount\"]\n        for pid, amount in amounts.items():\n            pm = cur.execute(\"SELECT type FROM payment_methods WHERE payment_id=?\", (pid,)).fetchone()\n            if amount > 0 and pm and pm[0] != \"travel_certificate\":\n                history.append({\"payment_id\": pid, \"amount\": -round(amount, 2), \"status\": \"refund_pending\"})\n        cur.execute(\"UPDATE reservations SET payment_history=? WHERE reservation_id=?\", (json.dumps(history), reservation_id))\n    cur.execute(\"UPDATE reservations SET status = ? WHERE reservation_id = ?\",\n                (\"cancelled\", reservation_id))\n    cur.execute(\"SELECT * FROM reservation_segments WHERE reservation_id = ? ORDER BY seq\",\n                (reservation_id,))\n    segs = [dict(r) for r in cur.fetchall()]\n    return {\"reservation_id\": reservation_id, \"user_id\": res[\"user_id\"], \"origin\": res[\"origin\"],\n            \"destination\": res[\"destination\"], \"flight_type\": res[\"flight_type\"],\n            \"cabin\": res[\"cabin\"], \"flights\": segs, \"status\": \"cancelled\"}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "send_certificate",
+   "desc": "Send a travel certificate of a given amount to a user as compensation.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "user_id",
+     "amount"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    user_id = params.get(\"user_id\")\n    amount = params.get(\"amount\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM users WHERE user_id = ?\", (user_id,))\n    user = cur.fetchone()\n    if user is None:\n        return {\"error\": \"Error: user not found\"}\n    if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:\n        return {\"error\": \"Error: certificate amount must be positive\"}\n    n = cur.execute(\"SELECT COUNT(*) AS n FROM payment_methods\").fetchone()[\"n\"]\n    certificate_id = \"certificate_%d\" % (1000 + n)\n    while cur.execute(\"SELECT 1 FROM payment_methods WHERE payment_id=?\", (certificate_id,)).fetchone():\n        n += 1\n        certificate_id = \"certificate_%d\" % (1000 + n)\n    cur.execute(\"INSERT INTO payment_methods (payment_id,user_id,type,brand,last_four,balance) VALUES (?,?,?,?,?,?)\",\n                (certificate_id,user_id,\"travel_certificate\",None,None,round(amount,2)))\n    cur.execute(\n        \"UPDATE users SET last_certificate_status = ?, last_certificate_amount = ? WHERE user_id = ?\",\n        (\"sent\", amount, user_id))\n    return {\"user_id\": user_id, \"amount\": amount, \"certificate_id\": certificate_id,\n            \"last_certificate_status\": \"sent\"}\n",
+   "holder": "agent",
+   "writes": true
+  },
+  {
+   "name": "calculate",
+   "desc": "Evaluate a basic arithmetic expression (+, -, *, /) and return the result.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "expression": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "expression"
+    ]
+   },
+   "code": "def arithmetic(text):\n    text = text.replace(\" \", \"\")\n    if not text or len(text) > 512 or any(ch not in \"0123456789+-*/().\" for ch in text):\n        raise ValueError(\"invalid or oversized arithmetic expression\")\n    pos = [0]\n    def peek():\n        return text[pos[0]] if pos[0] < len(text) else \"\"\n    def number():\n        start = pos[0]\n        while peek().isdigit():\n            pos[0] += 1\n        if peek() == \".\":\n            pos[0] += 1\n            while peek().isdigit():\n                pos[0] += 1\n        return float(text[start:pos[0]])\n    def factor():\n        if peek() == \"(\":\n            pos[0] += 1\n            value = expression()\n            if peek() != \")\":\n                raise ValueError(\"unbalanced parentheses\")\n            pos[0] += 1\n            return value\n        if peek() in (\"-\", \"+\"):\n            op = peek()\n            pos[0] += 1\n            return (-1 if op == \"-\" else 1) * factor()\n        return number()\n    def term():\n        value = factor()\n        while peek() in (\"*\", \"/\"):\n            op = peek()\n            pos[0] += 1\n            other = factor()\n            if op == \"/\" and other == 0:\n                raise ValueError(\"division by zero\")\n            value = value * other if op == \"*\" else value / other\n        return value\n    def expression():\n        value = term()\n        while peek() in (\"+\", \"-\"):\n            op = peek()\n            pos[0] += 1\n            other = term()\n            value = value + other if op == \"+\" else value - other\n        return value\n    result = expression()\n    if pos[0] != len(text) or abs(result) > 1e308:\n        raise ValueError(\"trailing characters or non-finite result\")\n    return result\n\ndef run(conn, **params):\n    text = params.get(\"expression\") or \"\"\n    try:\n        result = arithmetic(text)\n    except ValueError as error:\n        return {\"error\": \"Error: \" + str(error)}\n    result = int(result) if result == int(result) else result\n    return {\"expression\": text, \"result\": result, \"amount\": result}\n",
+   "holder": "agent",
+   "writes": false
+  },
+  {
+   "name": "transfer_to_human_agents",
+   "desc": "Escalate the conversation to a human agent with a summary of the request.",
+   "params": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "code": "\ndef run(conn, **params):\n    user_id = params.get(\"user_id\")\n    summary = params.get(\"summary\") or \"\"\n    cur = conn.cursor()\n    cur.execute(\"SELECT user_id FROM users WHERE user_id = ?\", (user_id,))\n    row = cur.fetchone()\n    if row is None:\n        return {\"error\": \"Error: user not found\"}\n    cur.execute(\"UPDATE users SET escalation_status = ? WHERE user_id = ?\",\n                (\"transferred\", user_id))\n    return {\"result\": \"Transfer successful\", \"summary\": summary, \"user_id\": user_id}\n",
+   "holder": "agent",
+   "writes": true
+  }
+ ],
+ "identifies": [
+  "get_user_details",
+  "get_reservation_details"
+ ],
+ "frame": "<instructions>\n{instructions}\n</instructions>\n<policy>\n{policy}\n</policy>",
+ "instructions": "You are a customer service agent that helps the user according to the <policy> provided below.\nIn each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time.\n\nTry to be helpful and always follow the policy. Use the provided tool-call interface for tools and natural language when speaking to the user."
+}

@@ -1,0 +1,7 @@
+{
+  "tau2": ["airline_reservations", "retail_orders", "telecom_support"],
+  "bfcl": ["file_session", "device_ops", "business_ops"],
+  "automation_bench": ["automation_sales", "automation_marketing", "automation_operations", "automation_support", "automation_finance", "automation_hr"],
+  "tau3_banking": ["banking_knowledge"],
+  "mcpatlas": ["research_workspace"]
+}

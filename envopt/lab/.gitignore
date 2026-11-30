@@ -1,0 +1,3 @@
+# Controller-owned job/checkpoint registry, outside mutable run snapshots.
+.jobs/
+.cache/
