@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="./assets/envopt-favicon-v14a.png" />
+    <title>EnvOpt · Identity comparison</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f5f7fa; color: #142034; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      header { max-width: 1600px; padding: 30px 28px 22px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      h1 { margin: 0 0 4px; font-size: 23px; font-weight: 650; letter-spacing: -.025em; }
+      header p { margin: 0; color: #536175; }
+      .modes { display: flex; padding: 4px; gap: 4px; border: 1px solid #dce3ec; border-radius: 12px; background: #fff; }
+      button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 8px; color: #536175; font: inherit; cursor: pointer; background: transparent; }
+      button[aria-pressed="true"] { color: #fff; background: #142034; }
+      a { color: #264fc5; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+      main { max-width: 1600px; padding: 0 28px 36px; margin: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+      article { min-width: 0; }
+      .label { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin: 0 0 12px; }
+      h2 { font-size: 17px; margin: 0 0 3px; font-weight: 650; }
+      .label p { font-size: 13px; margin: 0; color: #536175; }
+      .label a { flex-shrink: 0; padding: 4px 0; font-size: 13px; }
+      .viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #dce3ec; background: #fff; }
+      body[data-preview-mode="mobile"] .viewport { max-width: 390px; margin-inline: auto; }
+      iframe { position: absolute; top: 0; left: 0; display: block; border: 0; transform-origin: top left; background: #fff; }
+      .artwork { display: grid; place-items: center; height: 160px; margin: 0 0 12px; padding: 24px; border: 1px solid #dce3ec; border-radius: 12px; background: #fff; }
+      .artwork img { display: block; width: auto; height: 70px; max-width: 100%; object-fit: contain; }
+      @media (max-width: 760px) {
+        header { padding: 24px 16px 20px; }
+        main { padding: 0 16px 30px; grid-template-columns: 1fr; gap: 30px; }
+        h1 { font-size: 21px; }
+        .label { flex-wrap: wrap; gap: 4px 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>EnvOpt · 字标设计预览</h1>
+        <p>保留已确认的图标，以连续粗笔画重做字标；颜色集中在 O 的回环下沿。</p>
+      </div>
+      <div class="modes" role="group" aria-label="预览尺寸">
+        <button type="button" data-mode="desktop" aria-pressed="true">桌面</button>
+        <button type="button" data-mode="mobile" aria-pressed="false">手机</button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <div class="label">
+          <div><h2>A · 宽体粗字（当前首页）</h2><p>六个独立字形，厚实笔画与 O 的四色回环。</p></div>
+          <a href="./?identity=variant-a" target="_blank" rel="noopener">单独看首页 ↗</a>
+        </div>
+        <figure class="artwork"><img src="./assets/envopt-wordmark-image2-v19a.png" width="2130" height="535" alt="EnvOpt：已确认的智能体图标与深蓝粗体字标，O 带四色回环下沿" /></figure>
+        <div class="viewport"><iframe src="./?identity=variant-a" title="宽体粗字的首页效果"></iframe></div>
+      </article>
+      <article>
+        <div class="label">
+          <div><h2>B · 紧凑粗字</h2><p>相同图标与配色，字面比例略窄。</p></div>
+          <a href="./?identity=variant-b" target="_blank" rel="noopener">单独看首页 ↗</a>
+        </div>
+        <figure class="artwork"><img src="./assets/envopt-wordmark-image2-v19b.png" width="2454" height="640" alt="EnvOpt：相同智能体图标与紧凑粗体字标" /></figure>
+        <div class="viewport"><iframe src="./?identity=variant-b" title="紧凑粗字的首页效果"></iframe></div>
+      </article>
+    </main>
+    <script>
+      const buttons = [...document.querySelectorAll('[data-mode]')]
+      const frames = [...document.querySelectorAll('.viewport')]
+      let mode = 'desktop'
+      function fitFrames() {
+        document.body.dataset.previewMode = mode
+        const width = mode === 'desktop' ? 1120 : 390
+        const height = mode === 'desktop' ? 1030 : 1050
+        frames.forEach(container => {
+          const available = container.clientWidth
+          const scale = Math.min(1, available / width)
+          const frame = container.querySelector('iframe')
+          frame.style.width = width + 'px'
+          frame.style.height = height + 'px'
+          frame.style.transform = 'scale(' + scale + ')'
+          frame.style.left = Math.max(0, (available - width * scale) / 2) + 'px'
+          container.style.height = height * scale + 'px'
+        })
+      }
+      buttons.forEach(button => button.addEventListener('click', () => {
+        mode = button.dataset.mode
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+        fitFrames()
+      }))
+      window.addEventListener('resize', fitFrames)
+      fitFrames()
+    </script>
+  </body>
+</html>
