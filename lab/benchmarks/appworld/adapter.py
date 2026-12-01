@@ -27,7 +27,7 @@ def write(path, value):
 
 def source_root(cfg):
     return Path(cfg.get('upstream_root') or os.environ.get('APPWORLD_HOME',
-        str(HERE.parents[4] / 'benchmark-sources/appworld'))).resolve()
+        str(HERE.parents[3] / 'benchmark-sources/appworld'))).resolve()
 
 
 def normalize_case(record):

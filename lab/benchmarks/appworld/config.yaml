@@ -1,5 +1,5 @@
 environment:
-  APPWORLD_HOME: "{envopt_dir}/../../benchmark-sources/appworld"
+  APPWORLD_HOME: "{envopt_dir}/../benchmark-sources/appworld"
   APPWORLD_PYTHON: ${ENVOPT_CONDA_ENVS_DIR}/appworld/bin/python
 
 preflight:

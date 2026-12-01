@@ -1,5 +1,5 @@
 environment:
-  BFCL_HOME: "{envopt_dir}/../../benchmark-sources/bfcl"
+  BFCL_HOME: "{envopt_dir}/../benchmark-sources/bfcl"
 
 preflight:
   files:

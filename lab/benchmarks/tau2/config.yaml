@@ -1,5 +1,5 @@
 environment:
-  TAU2_UPSTREAM_ROOT: "{envopt_dir}/../../benchmark-sources/tau2-bench"
+  TAU2_UPSTREAM_ROOT: "{envopt_dir}/../benchmark-sources/tau2-bench"
   TAU2_PYTHON: ${ENVOPT_CONDA_ENVS_DIR}/tau2-bench/bin/python
 
 preflight:

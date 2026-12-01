@@ -42,7 +42,6 @@ export ENVOPT_CONDA_ENVS_DIR=/path/to/conda/envs
 ### Run
 
 ```bash
-cd envopt
 python -m lab.runtime.api_proxy &
 python -m lab.baseline --benchmarks tau2 --splits dev --out runs/baseline-tau2
 python -m control.evolve --benchmark tau2 --baseline runs/baseline-tau2/dev/tau2 \
@@ -97,18 +96,19 @@ Benchmark sources default to `../../benchmark-sources/<name>` relative to the re
 | `ENVOPT_CONDA_ENVS_DIR` | Directory with the vLLM and benchmark environments |
 | `ENVOPT_RUNS_ROOT` | Output directory for runs (default `runs/`) |
 
-All model requests go through the local forwarder on `127.0.0.1:$ENVOPT_PROXY_PORT`. The API key stays in that process and is never mounted into agent containers. Lab, RL and serving defaults are in `envopt/lab/config.yaml`, `envopt/lab/rl/config.yaml` and `envopt/lab/serving/`.
+All model requests go through the local forwarder on `127.0.0.1:$ENVOPT_PROXY_PORT`. The API key stays in that process and is never mounted into agent containers. Lab, RL and serving defaults are in `lab/config.yaml`, `lab/rl/config.yaml` and `lab/serving/`.
 
 ### Layout
 
 ```
 README.md      this file
-envopt/        source code
-  control/     iteration loop, planner, builder/reviewer sessions, behavior probe
-  evolution/   API client, behavior map, agent guides and prompts
-  generation/  environment runtime, task episodes and verification
-  lab/         lab service, RL training, evaluation, benchmark adapters, serving
-  seed/        seed environments and worlds
+control/       iteration loop, planner, builder/reviewer sessions, behavior probe
+evolution/     API client, behavior map, agent guides and prompts
+generation/    environment runtime, task episodes and verification
+lab/           lab service, RL training, evaluation, benchmark adapters, serving
+seed/          seed environments and worlds
+configs/       example run configurations
+examples/      example inputs
 ```
 
 ## 📄 Citation
