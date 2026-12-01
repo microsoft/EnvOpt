@@ -4,7 +4,7 @@
 
 **Improving agent policies by building the training environments they need**
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://microsoft.github.io/EnvOpt/assets/envopt-paper.pdf) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-coming%20soon-ffd21e)](#-news)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![arXiv](https://img.shields.io/badge/arXiv-2611.41901-b31b1b)](https://arxiv.org/abs/2611.41901) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-coming%20soon-ffd21e)](#-news)
 
 </div>
 
@@ -12,10 +12,10 @@
 > 🧭 **EnvOpt is part of the AgentOpt series**, which optimizes each part of an agent system: [SkillOpt](https://microsoft.github.io/SkillOpt/) · **EnvOpt** · [EvalOpt](https://microsoft.github.io/EvalOpt/). See [AgentOpt series](#-agentopt-series).
 <!-- agentopt-series-line:end -->
 
-<!-- envopt-readme-overlay -->
+<!-- envopt-readme-overlay v2 -->
 ## 📰 News
 
-- **[2026-12]** Code and [project page](https://microsoft.github.io/EnvOpt/) released.
+- **[2026-12]** Paper on [arXiv](https://arxiv.org/abs/2611.41901); code and [project page](https://microsoft.github.io/EnvOpt/) released.
 - 🤗 **Hugging Face checkpoints: coming soon.** The policy checkpoints trained with EnvOpt will be released on Hugging Face.
 
 ## ✨ Overview
@@ -47,7 +47,7 @@ EnvOpt improves a policy model by building training environments for it. Each it
   <img src="docs/assets/joint_optimization.png" alt="Joint optimization: in-domain results and OOD generalization" width="100%">
 </p>
 
-See the [paper](https://microsoft.github.io/EnvOpt/assets/envopt-paper.pdf) for the full setup and numbers.
+See the [paper (arXiv)](https://arxiv.org/abs/2611.41901) for the full setup and numbers.
 
 ## 🚀 Quick Start
 
@@ -158,9 +158,10 @@ More AgentOpt projects are on the way.
 ## 📄 Citation
 
 ```bibtex
-@misc{huang2026envopt,
+@article{huang2026envopt,
   title  = {EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training},
   author = {Huang, Zisu and Zhang, Zicong and Xu, Jingwen and Wang, Rui and Yang, Yifan and Tian, Muzhao and Gao, Xuemei and Dai, Qi and Liu, Bei and Qiu, Kai and Chen, Dongdong and Zheng, Xiaoqing and Luo, Chong},
+  journal = {arXiv preprint arXiv:2611.41901},
   year   = {2026}
 }
 ```
