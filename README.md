@@ -146,11 +146,11 @@ examples/      example inputs
 
 EnvOpt is part of the **AgentOpt** series from Microsoft Research. Each project treats one part of an agent system as something to optimize: its skills, its training environments, or the evaluator that judges it.
 
-| Project | What it optimizes | Code | Project page |
+| Project | What it does | Code | Project page |
 |---|---|---|---|
-| SkillOpt | Reusable natural-language skills for frozen agents | [Code](https://github.com/microsoft/SkillOpt) | [Project page](https://microsoft.github.io/SkillOpt/) |
-| **EnvOpt** (this repo) | Training environments for agent post-training | [Code](https://github.com/microsoft/EnvOpt) | [Project page](https://microsoft.github.io/EnvOpt/) |
-| EvalOpt | Evaluators for open-ended tasks, learned from human feedback | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
+| SkillOpt | Trains reusable natural-language skills for frozen agents | [Code](https://github.com/microsoft/SkillOpt) | [Project page](https://microsoft.github.io/SkillOpt/) |
+| **EnvOpt** (this repo) | Builds the training environments an agent needs | [Code](https://github.com/microsoft/EnvOpt) | [Project page](https://microsoft.github.io/EnvOpt/) |
+| EvalOpt | Evolves evaluators for open-ended tasks from human feedback | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
 
 More AgentOpt projects are on the way.
 <!-- agentopt-series:end -->
