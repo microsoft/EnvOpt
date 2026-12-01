@@ -4,10 +4,19 @@
 
 **Improving agent policies by building the training environments they need**
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://microsoft.github.io/EnvOpt/assets/envopt-paper.pdf) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-coming%20soon-ffd21e)](#-news)
 
 </div>
+
+<!-- agentopt-series-line:start -->
+> 🧭 **EnvOpt is part of the AgentOpt series**, which optimizes each part of an agent system: [SkillOpt](https://microsoft.github.io/SkillOpt/) · **EnvOpt** · [EvalOpt](https://microsoft.github.io/EvalOpt/). See [AgentOpt series](#-agentopt-series).
+<!-- agentopt-series-line:end -->
+
+<!-- envopt-readme-overlay -->
+## 📰 News
+
+- **[2026-12]** Code and [project page](https://microsoft.github.io/EnvOpt/) released.
+- 🤗 **Hugging Face checkpoints: coming soon.** The policy checkpoints trained with EnvOpt will be released on Hugging Face.
 
 ## ✨ Overview
 
@@ -18,6 +27,27 @@ EnvOpt improves a policy model by building training environments for it. Each it
 3. builds, reviews and probes the environments with coding agents;
 4. trains the policy with RL on the accepted tasks;
 5. evaluates the new checkpoint on the dev split and feeds the result into the next iteration.
+
+<p align="center">
+  <img src="docs/assets/framework.png" alt="EnvOpt framework: an outer loop of research context, planning, data generation (with an inner build-review loop) and RL training & evaluation" width="100%">
+</p>
+<p align="center"><em>The EnvOpt loop. A data agent turns the policy's behavior into a traceable behavioral map, plans environments for the training targets, builds and reviews them in an inner loop, trains the policy with online RL, and feeds the results into the next round.</em></p>
+
+## 📊 Results
+
+**Independent evolution.** Starting from the same policy, EnvOpt keeps improving over 10 rounds on τ²-Bench, BFCL-v4 (multi-turn) and AppWorld for Qwen3-4B, Qwen3-8B and Qwen3-30B-A3B, while a vanilla Codex data agent stalls or regresses.
+
+<p align="center">
+  <img src="docs/assets/evolution.png" alt="Evolution curves of EnvOpt vs. Codex-Vanilla across rounds" width="85%">
+</p>
+
+**Joint optimization.** One policy trained on environments built for all three benchmarks at once improves on every in-domain benchmark (a) and transfers to unseen tool-use benchmarks, ACEBench and API-Bank (b).
+
+<p align="center">
+  <img src="docs/assets/joint_optimization.png" alt="Joint optimization: in-domain results and OOD generalization" width="100%">
+</p>
+
+See the [paper](https://microsoft.github.io/EnvOpt/assets/envopt-paper.pdf) for the full setup and numbers.
 
 ## 🚀 Quick Start
 
@@ -110,6 +140,20 @@ seed/          seed environments and worlds
 configs/       example run configurations
 examples/      example inputs
 ```
+
+<!-- agentopt-series:start -->
+## 🧭 AgentOpt Series
+
+EnvOpt is part of the **AgentOpt** series from Microsoft Research. Each project treats one part of an agent system as something to optimize: its skills, its training environments, or the evaluator that judges it.
+
+| Project | What it optimizes | Code | Project page |
+|---|---|---|---|
+| SkillOpt | Reusable natural-language skills for frozen agents | [Code](https://github.com/microsoft/SkillOpt) | [Project page](https://microsoft.github.io/SkillOpt/) |
+| **EnvOpt** (this repo) | Training environments for agent post-training | [Code](https://github.com/microsoft/EnvOpt) | [Project page](https://microsoft.github.io/EnvOpt/) |
+| EvalOpt | Evaluators for open-ended tasks, learned from human feedback | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
+
+More AgentOpt projects are on the way.
+<!-- agentopt-series:end -->
 
 ## 📄 Citation
 
