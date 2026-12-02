@@ -9,7 +9,7 @@
 </div>
 
 <!-- agentopt-series-line:start -->
-> 🧭 **EnvOpt is part of the AgentOpt series**, which optimizes each part of an agent system: [SkillOpt](https://microsoft.github.io/SkillOpt/) · **EnvOpt** · [EvalOpt](https://microsoft.github.io/EvalOpt/). See [AgentOpt series](#-agentopt-series).
+> 🧭 **EnvOpt is part of the AgentOpt series**, which optimizes each part of an agent system: [SkillOpt](https://microsoft.github.io/SkillOpt/) · **EnvOpt** · [EvalOpt](https://microsoft.github.io/EvalOpt/) · [Freehand](https://microsoft.github.io/FreeHand/). See [AgentOpt series](#-agentopt-series).
 <!-- agentopt-series-line:end -->
 
 <!-- envopt-readme-overlay v2 -->
@@ -144,13 +144,14 @@ examples/      example inputs
 <!-- agentopt-series:start -->
 ## 🧭 AgentOpt Series
 
-EnvOpt is part of the **AgentOpt** series from Microsoft Research. Each project treats one part of an agent system as something to optimize: its skills, its training environments, or the evaluator that judges it.
+EnvOpt is part of the **AgentOpt** series from Microsoft Research. Each project treats one part of an agent system as something to optimize: its skills, its training environments, the evaluator that judges it, or the harness it runs in.
 
 | Project | What it does | Paper | Code | Project page |
 |---|---|---|---|---|
 | SkillOpt | Trains reusable natural-language skills for frozen agents | [arXiv](https://arxiv.org/abs/2605.23904) | [Code](https://github.com/microsoft/SkillOpt) | [Project page](https://microsoft.github.io/SkillOpt/) |
 | **EnvOpt** (this repo) | Builds the training environments an agent needs | [arXiv](https://arxiv.org/abs/2611.41901) | [Code](https://github.com/microsoft/EnvOpt) | [Project page](https://microsoft.github.io/EnvOpt/) |
-| EvalOpt | Evolves evaluators for open-ended tasks from human feedback | Coming soon | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
+| EvalOpt | Evolves evaluators for open-ended tasks from human feedback | [arXiv](https://arxiv.org/abs/2612.02431) | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
+| Freehand | An agent harness that leaves the decisions to the model | [arXiv](https://arxiv.org/abs/2612.02442) | [Code](https://github.com/microsoft/FreeHand) | [Project page](https://microsoft.github.io/FreeHand/) |
 
 More AgentOpt projects are on the way.
 <!-- agentopt-series:end -->
