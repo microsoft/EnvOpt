@@ -4,7 +4,7 @@
 
 **Improving agent policies by building the training environments they need**
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![arXiv](https://img.shields.io/badge/arXiv-2611.41901-b31b1b)](https://arxiv.org/abs/2611.41901) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-coming%20soon-ffd21e)](#-news)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![arXiv](https://img.shields.io/badge/arXiv-2611.41901-b31b1b)](https://arxiv.org/abs/2611.41901) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints%20%26%20Logs-EnvOpt-ffd21e)](https://huggingface.co/collections/zisuh/envopt-4b-6b2e42d96ccbdabf315033ab)
 
 </div>
 
@@ -15,8 +15,8 @@
 <!-- envopt-readme-overlay v2 -->
 ## 📰 News
 
+- **[2026-12]** 🤗 Checkpoints and experiment logs released on [Hugging Face](https://huggingface.co/collections/zisuh/envopt-4b-6b2e42d96ccbdabf315033ab): Qwen3-4B trained with EnvOpt on [τ²-bench](https://huggingface.co/zisuh/EnvOpt-Qwen3-4B-Tau2), [BFCL](https://huggingface.co/zisuh/EnvOpt-Qwen3-4B-BFCL) and [AppWorld](https://huggingface.co/zisuh/EnvOpt-Qwen3-4B-AppWorld). Each repository includes the final and intermediate checkpoints and the complete experiment log of the run.
 - **[2026-12]** Paper on [arXiv](https://arxiv.org/abs/2611.41901); code and [project page](https://microsoft.github.io/EnvOpt/) released.
-- 🤗 **Hugging Face checkpoints: coming soon.** The policy checkpoints trained with EnvOpt will be released on Hugging Face.
 
 ## ✨ Overview
 
