@@ -4,7 +4,7 @@
 
 **Improving agent policies by building the training environments they need**
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![arXiv](https://img.shields.io/badge/arXiv-2611.41901-b31b1b)](https://arxiv.org/abs/2611.41901) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints%20%26%20Logs-EnvOpt-ffd21e)](https://huggingface.co/collections/zisuh/envopt-4b-6b2e42d96ccbdabf315033ab)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://microsoft.github.io/EnvOpt/) [![arXiv](https://img.shields.io/badge/arXiv-2611.41901-b31b1b)](https://arxiv.org/abs/2611.41901) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Checkpoints%20%26%20Logs-ffd21e?logo=huggingface)](https://huggingface.co/collections/zisuh/envopt-4b-6b2e42d96ccbdabf315033ab)
 
 </div>
 
